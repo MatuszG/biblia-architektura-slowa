@@ -15,7 +15,7 @@
       <div class="brand-icon">✦</div>
       <div>
         <h1 data-i18n="appTitle">Biblia — Architektura Słowa</h1>
-        <p class="subtitle" data-i18n="appSubtitle">Graf 341 528 powiązań · Analiza porównawcza · 11 wydań językowych</p>
+        <p class="subtitle" data-i18n="appSubtitle">Graf 341 528 powiązań · Analiza porównawcza · 15 wydań językowych</p>
       </div>
     </div>
 
@@ -25,6 +25,7 @@
       <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik Wielojęzyczny</button>
       <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie z Książkami</button>
       <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu (Apokryfy)</button>
+      <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt Przekładów</button>
       <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Proroctwa i Węzły</button>
     </nav>
 
@@ -326,7 +327,18 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: PROPHECIES & HUBS ==================== -->
+    <!-- ==================== TAB 6: TRANSLATION AUDIT ==================== -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="auditTitle">Audyt Przekładów: Oryginał Grecko-Hebrajski vs. Klasyczne Przekłady vs. Przekład Nowego Świata (NWT)</h2>
+        <p class="muted" data-i18n="auditIntro">
+          Porównanie kluczowych wersetów bezpośrednio z tekstem oryginalnym (hebrajski WLC / grecki Textus Receptus), dosłownym przekładem Younga (YLT), polską UBG oraz angielskim KJV/WEB — zestawione ze znanymi zmianami doktrynalnymi w Przekładzie Nowego Świata (Świadkowie Jehowy). Kliknij dowolny werset, aby zbadać jego kontekst w 15 przekładach i zobaczyć wszystkie odsyłacze.
+        </p>
+        <div id="auditCardsGrid" class="audit-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: PROPHECIES & HUBS ==================== -->
     <section id="tab-hubs" class="tab-panel">
       <div class="info-grid-2">
         <div class="card">

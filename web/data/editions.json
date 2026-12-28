@@ -1,19 +1,37 @@
 [
   {
     "code": "pl_ubg",
-    "label": "Polski — Uwspółcześniona Biblia Gdańska",
+    "label": "Polski — Uwspółcześniona Biblia Gdańska (UBG)",
     "lang": "PL",
     "rtl": false
   },
   {
     "code": "en_kjv",
-    "label": "English — King James Version",
+    "label": "English — King James Version (KJV)",
+    "lang": "EN",
+    "rtl": false
+  },
+  {
+    "code": "en_ylt98",
+    "label": "English — Young's Literal Translation (Dosłowny)",
+    "lang": "EN",
+    "rtl": false
+  },
+  {
+    "code": "en_web",
+    "label": "English — World English Bible (WEB)",
+    "lang": "EN",
+    "rtl": false
+  },
+  {
+    "code": "en_asv",
+    "label": "English — American Standard Version (ASV 1901)",
     "lang": "EN",
     "rtl": false
   },
   {
     "code": "en_bbe",
-    "label": "English — Basic English",
+    "label": "English — Basic English (BBE)",
     "lang": "EN",
     "rtl": false
   },
@@ -45,6 +63,12 @@
     "code": "pt_nvi",
     "label": "Português — Nova Versão Internacional",
     "lang": "PT",
+    "rtl": false
+  },
+  {
+    "code": "cs_bkr",
+    "label": "Čeština — Bible kralická",
+    "lang": "CS",
     "rtl": false
   },
   {

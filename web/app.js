@@ -3,13 +3,16 @@
 const I18N = {
   pl: {
     appTitle: "Biblia — Architektura Słowa",
-    appSubtitle: "Graf 341 528 powiązań · Analiza porównawcza · 11 wydań językowych",
+    appSubtitle: "Graf 341 528 powiązań · Analiza porównawcza · 15 wydań językowych",
     tabArc: "Tęcza Powiązań",
     tabNetwork: "Graf 66 Ksiąg",
     tabReader: "Czytnik Wielojęzyczny",
     tabCompare: "Porównanie z Książkami",
     tabCanon: "Test Kanonu (Apokryfy)",
+    tabAudit: "Audyt Przekładów",
     tabHubs: "Proroctwa i Węzły",
+    auditTitle: "Audyt Przekładów: Oryginał Grecko-Hebrajski vs. Klasyczne Przekłady vs. Przekład Nowego Świata (NWT)",
+    auditIntro: "Porównanie kluczowych wersetów bezpośrednio z tekstem oryginalnym (hebrajski WLC / grecki Textus Receptus), dosłownym przekładem Younga (YLT), polską UBG oraz angielskim KJV/WEB — zestawione ze znanymi zmianami doktrynalnymi w Przekładzie Nowego Świata (Świadkowie Jehowy). Kliknij dowolny werset, aby zbadać jego kontekst w 15 przekładach i zobaczyć wszystkie odsyłacze.",
     canonTitle: "Eksperyment Kanonu: Co się stanie, gdy dodamy apokryfy?",
     canonIntro: "Przeprowadziliśmy test nienadzorowany (TF-IDF po normalizacji archaizmów, 81 ksiąg we wspólnej przestrzeni 40 664 pojęć): do 66 ksiąg kanonu wstrzyknęliśmy oddzielnie księgi deuterokanoniczne (ST / Septuaginta), 1 Księgę Henocha oraz 7 odrzuconych ewangelii gnostyckich i apokryficznych NT.",
     thScenario: "Scenariusz eksperymentu",
@@ -92,13 +95,16 @@ const I18N = {
   },
   en: {
     appTitle: "The Bible — Architecture of the Word",
-    appSubtitle: "341,528 Cross-References · Literature Benchmark · 11 Language Editions",
+    appSubtitle: "341,528 Cross-References · Literature Benchmark · 15 Language Editions",
     tabArc: "Arc Rainbow",
     tabNetwork: "66-Book Graph",
     tabReader: "Multilingual Reader",
     tabCompare: "Book Comparison",
     tabCanon: "Canon Test (Apocrypha)",
+    tabAudit: "Translation Audit",
     tabHubs: "Prophecies & Hubs",
+    auditTitle: "Translation Audit: Original Greek/Hebrew vs. Classic Translations vs. New World Translation (NWT)",
+    auditIntro: "Side-by-side comparison of landmark doctrinal verses against the original Hebrew (WLC) and Koine Greek (TR) manuscripts, Young's Literal Translation (YLT), Polish UBG, and English KJV/WEB — highlighting documented doctrinal alterations in the Jehovah's Witnesses' New World Translation (NWT).",
     canonTitle: "Canon Stress-Test: What Happens When We Inject Apocrypha?",
     canonIntro: "Using an unsupervised TF-IDF space (40,664 shared terms after normalizing archaic forms across 81 texts), we injected Deuterocanonical OT books (Septuagint), 1 Enoch, and 7 rejected Gnostic & NT Apocryphal Gospels into the 66-book Bible graph.",
     thScenario: "Experiment Scenario",
@@ -199,6 +205,7 @@ const state = {
   graph: null,
   comparison: null,
   canonTest: null,
+  translationAudit: null,
   editions: [],
   biblesCache: {},      // code -> 66-book array
   xrefsCache: {},       // bookIdx -> { "c:v": [[tb,tc,tv,votes], ...] }
@@ -249,6 +256,7 @@ function applyUiLang() {
     renderReaderChapter();
     renderComparison();
     renderCanonTest();
+    renderTranslationAudit();
     renderHubsAndProphecies();
   }
 }
@@ -282,16 +290,18 @@ function getVerseText(code, bIdx, chap, verse) {
 // ==================== INITIALIZATION ====================
 async function init() {
   try {
-    const [graphRes, compRes, edRes, canonRes] = await Promise.all([
+    const [graphRes, compRes, edRes, canonRes, auditRes] = await Promise.all([
       fetch("data/bible_graph.json"),
       fetch("data/comparison.json"),
       fetch("data/editions.json"),
       fetch("data/canon_test.json"),
+      fetch("data/translation_compare.json"),
     ]);
     state.graph = await graphRes.json();
     state.comparison = await compRes.json();
     state.editions = await edRes.json();
     state.canonTest = await canonRes.json();
+    state.translationAudit = await auditRes.json();
 
     // Preload Polish + English KJV for instant reader & hub previews
     await Promise.all([
@@ -315,6 +325,7 @@ async function init() {
     renderComparison();
     renderCanonTest();
     setupCanonMapHover();
+    renderTranslationAudit();
     renderHubsAndProphecies();
     renderReaderChapter();
     selectVerseInReader(1);
@@ -1314,7 +1325,55 @@ function setupCanonMapHover() {
   canvas.addEventListener("mouseleave", () => tooltip.classList.add("hidden"));
 }
 
-// ==================== TAB 6: PROPHECIES & HUBS ====================
+// ==================== TAB 6: TRANSLATION AUDIT ====================
+function renderTranslationAudit() {
+  if (!state.translationAudit) return;
+  const isPl = state.uiLang === "pl";
+  const cases = state.translationAudit.cases;
+
+  $("auditCardsGrid").innerHTML = cases.map((c) => {
+    const isRtlOrig = c.b < 39;
+    return `
+      <div class="audit-card">
+        <div class="audit-card-head">
+          <div>
+            <strong style="font-size:1.08rem;color:#e8b86d">${isPl ? c.ref_pl : c.ref_en}</strong>
+            <span class="badge" style="margin-left:8px">${isPl ? c.category_pl : c.category_en}</span>
+            <span class="badge" style="margin-left:6px;border-color:rgba(248,113,113,0.45);color:#fca5a5;background:rgba(239,68,68,0.12)">${isPl ? c.change_type_pl : c.change_type_en}</span>
+          </div>
+          <button class="btn-primary" onclick="jumpToReader(${c.b}, ${c.c}, ${c.v})">${isPl ? "Otwórz w czytniku + odsyłacze" : "Open in Reader + Cross-Refs"}</button>
+        </div>
+
+        <div class="audit-compare-cols">
+          <div class="audit-box is-orig">
+            <span class="audit-box-label">${isPl ? "Oryginał (Hebrajski WLC / Grecki TR)" : "Original (Hebrew WLC / Greek TR)"}</span>
+            <div style="${isRtlOrig ? "direction:rtl;text-align:right;font-size:1.05rem;" : ""}">${c.orig_text}</div>
+            <span class="audit-orig-focus">${c.orig_focus}</span>
+          </div>
+
+          <div class="audit-box">
+            <span class="audit-box-label">${isPl ? "Klasyczne przekłady (UBG · Dosłowny YLT · KJV)" : "Classic Translations (YLT Literal · KJV · UBG)"}</span>
+            <div><strong>UBG:</strong> ${c.ubg_text}</div>
+            <div style="margin-top:6px;color:#cbd5e1"><strong>YLT:</strong> ${c.ylt_text}</div>
+            <div style="margin-top:4px;color:#94a3b8;font-size:0.82rem"><strong>KJV:</strong> ${c.kjv_text}</div>
+          </div>
+
+          <div class="audit-box is-nwt">
+            <span class="audit-box-label">${isPl ? "Przekład Nowego Świata (NWT — Świadkowie Jehowy)" : "New World Translation (NWT — Jehovah's Witnesses)"}</span>
+            <div>${isPl ? c.nwt_pl : c.nwt_en}</div>
+          </div>
+        </div>
+
+        <div class="audit-analysis">
+          <strong>${isPl ? "Analiza rękopiśmienna i gramatyczna:" : "Manuscript & Grammatical Analysis:"}</strong>
+          ${isPl ? c.analysis_pl : c.analysis_en}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ==================== TAB 7: PROPHECIES & HUBS ====================
 function renderHubsAndProphecies() {
   const isPl = state.uiLang === "pl";
   const lang = state.langPrimary;
