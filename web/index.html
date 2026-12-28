@@ -22,6 +22,7 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" id="helpBtn" class="help-btn" title="O projekcie i jak korzystać / About & Guide" aria-label="O projekcie i pomoc">?</button>
         <div class="lang-switch" role="group" aria-label="Wybór języka / Language switcher">
           <button type="button" id="langBtnPl" class="flag-btn active" title="Polski" aria-label="Polski" aria-pressed="true">
             <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
@@ -45,14 +46,15 @@
     </div>
 
     <nav class="nav-tabs" role="tablist" aria-label="Nawigacja główna">
-      <button class="nav-tab active" data-tab="arc" data-i18n="tabArc">Tęcza Powiązań</button>
-      <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">Graf 66 Ksiąg</button>
-      <button class="nav-tab" data-tab="entities" data-i18n="tabEntities">Postacie i Motywy</button>
+      <button class="nav-tab active" data-tab="start" data-i18n="tabStart">Start</button>
+      <button class="nav-tab" data-tab="arc" data-i18n="tabArc">Tęcza</button>
+      <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">66 Ksiąg</button>
+      <button class="nav-tab" data-tab="entities" data-i18n="tabEntities">Motywy</button>
       <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik (15)</button>
       <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie</button>
       <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu</button>
-      <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt Przekładów</button>
-      <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Ścieżki i Węzły</button>
+      <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt</button>
+      <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Ścieżki</button>
       <button class="nav-tab" data-tab="method" data-i18n="tabMethod">Metodologia</button>
     </nav>
   </header>
@@ -63,8 +65,65 @@
       <span data-i18n="loadingData">Ładowanie danych grafu biblijnego, analiz i przekładów...</span>
     </div>
 
+    <!-- ==================== TAB 0: START / HOME ==================== -->
+    <section id="tab-start" class="tab-panel active">
+      <div class="hero-card">
+        <span class="hero-eyebrow" data-i18n="heroEyebrow">Otwarty projekt analityczny i edukacyjny</span>
+        <h2 class="hero-title" data-i18n="heroTitle">Poznaj architekturę Słowa Bożego</h2>
+        <p class="hero-lead" data-i18n="heroLead">
+          Sprawdzamy na twardych danych, jak ściśle powiązana jest cała Biblia — i dajemy proste narzędzie do czytania jej w 15 wydaniach językowych.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-primary btn-lg" onclick="switchTab('arc')" data-i18n="heroCtaArc">Zobacz Tęczę Powiązań</button>
+          <button type="button" class="btn-ghost btn-lg" onclick="jumpToReader(0, 1, 1)" data-i18n="heroCtaReader">Otwórz Czytnik (15 wydań)</button>
+          <button type="button" class="btn-ghost btn-lg" onclick="openHelpModal()" data-i18n="heroCtaHow">Jak czytać te dane? (?)</button>
+        </div>
+
+        <div class="hero-stats-strip">
+          <div class="hero-stat"><strong>341 528</strong><span data-i18n="hs1">powiązań między wersetami</span></div>
+          <div class="hero-stat"><strong>~1 500 lat</strong><span data-i18n="hs2">rozpiętość powstawania (~40 autorów)</span></div>
+          <div class="hero-stat"><strong>15 wydań</strong><span data-i18n="hs3">w tym hebrajski i grecki oryginał</span></div>
+          <div class="hero-stat"><strong>85 tekstów</strong><span data-i18n="hs4">w niezależnym teście kanonu</span></div>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">🎯</div>
+          <h3 data-i18n="pillar1Title">Po co?</h3>
+          <p data-i18n="pillar1Text">Pomóc ludziom odkrywać niezwykłą spójność Biblii, porównywać przekłady z oryginałem i uczyć się Słowa Bożego bez zgadywania.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">🔬</div>
+          <h3 data-i18n="pillar2Title">Jak to działa?</h3>
+          <p data-i18n="pillar2Text">Przeanalizowaliśmy wszystkie 31 102 wersety za pomocą teorii grafów, TF-IDF i modeli losowych. Każdy wynik da się odtworzyć skryptami.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">⚖️</div>
+          <h3 data-i18n="pillar3Title">Uczciwie i bez manipulacji</h3>
+          <p data-i18n="pillar3Text">Pokazujemy też ograniczenia metody, kontrolę długości tekstu oraz miejsca, w których wśród biblistów trwa realny spór.</p>
+        </div>
+      </div>
+
+      <div class="home-section-head">
+        <h3 data-i18n="exploreTitle">Od czego chcesz zacząć?</h3>
+        <p class="muted" data-i18n="exploreSub">Wybierz jeden z 9 modułów — wszystkie są darmowe i działają prosto w przeglądarce.</p>
+      </div>
+      <div id="homeModulesGrid" class="modules-grid"></div>
+
+      <div class="card featured-chain-card">
+        <div class="card-header" style="margin-bottom:8px">
+          <div>
+            <h3 data-i18n="chainTitle">Przykład w 10 sekund: jedna nić przez 1 500 lat</h3>
+            <p class="muted" data-i18n="chainSub">Kliknij dowolny werset poniżej, aby otworzyć go równolegle po polsku, angielsku i w oryginale.</p>
+          </div>
+        </div>
+        <div class="chain-row" id="featuredChain"></div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 1: ARC DIAGRAM & TIMELINE ==================== -->
-    <section id="tab-arc" class="tab-panel active">
+    <section id="tab-arc" class="tab-panel">
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="card">
@@ -72,7 +131,7 @@
           <div>
             <h2 id="arcHeading" data-i18n="arcTitle">Tęcza Powiązań Biblijnych (1 189 rozdziałów)</h2>
             <p class="muted" id="arcDescText" data-i18n="arcDesc">
-              Każdy łuk łączy dwa rozdziały posiadające wzajemne odsyłacze (cytaty, aluzje, proroctwa). Przełącz na „Oś czasu”, aby zobaczyć skoki proroctw przez 1 500 lat historii.
+              Łuki łączą rozdziały ze sobą powiązane cytatami, aluzjami i proroctwami. Przełącz na „Oś czasu”, by zobaczyć skoki przez stulecia.
             </p>
           </div>
           <div class="controls-row">
@@ -327,12 +386,12 @@
     <!-- ==================== TAB 5: LITERATURE COMPARISON ==================== -->
     <section id="tab-compare" class="tab-panel">
       <div class="card">
-        <h2 data-i18n="compTitle">Obiektywne porównanie algorytmiczne: Biblia a literatura światowa</h2>
+        <h2 data-i18n="compTitle">Porównanie z literaturą światową</h2>
         <p class="muted" data-i18n="compIntro">
-          Aby porównanie było w 100% uczciwe (bez używania ręcznych odsyłaczy biblistów), każde dzieło zostało podzielone na dokładnie 120 równych segmentów i przepuszczone przez ten sam algorytm TF-IDF (unigramy + bigramy, analiza grafu semantycznego oraz rzadkich powracających motywów na dystansie ≥ 25% długości tekstu).
+          Wszystkie 7 dzieł (120 segmentów każde) przeszło przez identyczny algorytm TF-IDF — bez ręcznych odsyłaczy biblijnych.
         </p>
 
-        <div class="comp-highlight-box" id="compHighlight"></div>
+        <div class="takeaways-grid" id="compHighlight"></div>
 
         <div class="table-wrap">
           <table class="comp-table" id="compTable">
@@ -379,12 +438,18 @@
     <!-- ==================== TAB 6: CANON TEST (85 BOOKS) ==================== -->
     <section id="tab-canon" class="tab-panel">
       <div class="card">
-        <h2 data-i18n="canonTitle">Eksperyment Kanonu (85 ksiąg): Apokryfy i Ojcowie Apostolscy</h2>
+        <h2 data-i18n="canonTitle">Test Kanonu (85 ksiąg): Apokryfy i Ojcowie Apostolscy</h2>
         <p class="muted" data-i18n="canonIntro">
-          Weryfikowany test nienadzorowany TF-IDF (41 561 wspólnych pojęć) z grupą kontrolną: oprócz 66 ksiąg kanonu, 7 ksiąg deuterokanonicznych ST i 1 Księgi Henocha dodaliśmy <strong>4 wczesne ortodoksyjne pisma Ojców Apostolskich</strong> (Didache, 1 Klemensa, Barnaby, Ignacego) oraz <strong>7 odrzuconych ewangelii gnostyckich / apokryfów NT</strong>. Wynik sprawdziliśmy też niezależnie na współczesnym przekładzie angielskim (WEB).
+          Co się stanie, gdy do 66 ksiąg Biblii dodamy teksty pozakanoniczne? Poniżej wyniki testu nienadzorowanego TF-IDF.
         </p>
+        <details class="more-info">
+          <summary data-i18n="moreHow">Jak dokładnie sprawdziliśmy te 85 tekstów?</summary>
+          <p data-i18n="canonIntroFull">
+            Do 66 ksiąg kanonu wstrzyknęliśmy oddzielnie: 7 ksiąg deuterokanonicznych ST, 1 Księgę Henocha, 4 ortodoksyjne pisma Ojców Apostolskich (Didache, 1 Klemensa, Barnaby, Ignacego) jako grupę kontrolną oraz 7 odrzuconych ewangelii gnostyckich / apokryfów NT. Wszystko policzyliśmy we wspólnej przestrzeni 41 561 pojęć i zweryfikowaliśmy na współczesnym przekładzie angielskim (WEB) oraz w oknach po 340 tokenów.
+          </p>
+        </details>
 
-        <div class="comp-highlight-box" id="canonHighlight"></div>
+        <div class="takeaways-grid" id="canonHighlight"></div>
 
         <div class="table-wrap">
           <table class="comp-table" id="canonScenarioTable">
@@ -464,9 +529,9 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 data-i18n="auditTitle">Audyt Przekładów (18 przypadków): Oryginał vs. Klasyczne vs. NWT</h2>
+            <h2 data-i18n="auditTitle">Audyt Przekładów (18 przypadków)</h2>
             <p class="muted" data-i18n="auditIntro">
-              Porównanie 18 kluczowych wersetów bezpośrednio z tekstem oryginalnym (hebrajski WLC / grecki Textus Receptus), dosłownym przekładem Younga (YLT), polską UBG oraz angielskim KJV — zestawione ze zmianami doktrynalnymi i historyczną ewolucją wydań Przekładu Nowego Świata (Świadkowie Jehowy).
+              Oryginał hebrajski/grecki, klasyczne przekłady (UBG, YLT, KJV) oraz NWT — z jawną oceną, czy różnica jest unikalna dla NWT, czy stanowi spór naukowy.
             </p>
           </div>
           <div class="controls-row">
@@ -534,11 +599,11 @@
     <!-- ==================== TAB 9: METHODOLOGY & ROBUSTNESS ==================== -->
     <section id="tab-method" class="tab-panel">
       <div class="card">
-        <h2 data-i18n="methodPageTitle">Metodologia, modele zerowe i uczciwa weryfikacja twierdzeń</h2>
+        <h2 data-i18n="methodPageTitle">Metodologia i testy odporności</h2>
         <p class="muted" data-i18n="methodPageIntro">
-          Żeby ta strona była naprawdę wiarygodna — zarówno dla wierzących, jak i sceptyków — uruchomiliśmy niezależny zestaw testów odporności (<code>scripts/analyze_robustness.py</code>): modele losowe (Erdős–Rényi i zachowujący stopnie model konfiguracyjny), wykrywanie wspólnot Louvain, test z usunięciem znanych tekstów paralelnych oraz test kanonu ze ścisłą kontrolą długości tekstu (okna po 340 tokenów).
+          Niezależne testy sprawdzające, które wnioski naprawdę się bronią — modele losowe, usunięcie paraleli i kontrola długości tekstu.
         </p>
-        <div class="comp-highlight-box" id="methodSummaryBox"></div>
+        <div class="takeaways-grid" id="methodSummaryBox"></div>
       </div>
 
       <div class="info-grid-2">
@@ -623,6 +688,21 @@
       · <a href="https://github.com/MatuszG/biblia-architektura-slowa" target="_blank" rel="noopener">GitHub</a>
     </p>
   </footer>
+
+  <!-- Quick Help / About Modal (?) -->
+  <div id="helpModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:10px">
+        <h2 id="helpModalTitle" data-i18n="helpTitle">O projekcie — szybko i konkretnie</h2>
+        <button type="button" id="closeHelpBtn" class="btn-ghost" aria-label="Zamknij">✕</button>
+      </div>
+      <div class="help-grid" id="helpGrid"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" onclick="closeHelpModal(); switchTab('method')" data-i18n="helpGoMethod">Zobacz pełną metodologię</button>
+        <button type="button" class="btn-ghost" onclick="closeHelpModal()" data-i18n="helpClose">Zamknij</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast hidden"></div>
   <script src="app.js"></script>

@@ -5,21 +5,46 @@ const I18N = {
   pl: {
     appTitle: "Biblia — Architektura Słowa",
     appSubtitle: "341 528 powiązań · 85 ksiąg w teście kanonu · 15 wydań",
-    tabArc: "Tęcza Powiązań",
-    tabNetwork: "Graf 66 Ksiąg",
-    tabEntities: "Postacie i Motywy",
+    tabStart: "Start",
+    tabArc: "Tęcza",
+    tabNetwork: "66 Ksiąg",
+    tabEntities: "Motywy",
     tabReader: "Czytnik (15)",
     tabCompare: "Porównanie",
     tabCanon: "Test Kanonu",
-    tabAudit: "Audyt Przekładów",
-    tabHubs: "Ścieżki i Węzły",
+    tabAudit: "Audyt",
+    tabHubs: "Ścieżki",
     tabMethod: "Metodologia",
+    heroEyebrow: "Otwarty projekt analityczny i edukacyjny",
+    heroTitle: "Poznaj architekturę Słowa Bożego",
+    heroLead: "Sprawdzamy na twardych danych, jak ściśle powiązana jest cała Biblia — i dajemy proste narzędzie do czytania jej w 15 wydaniach językowych.",
+    heroCtaArc: "Zobacz Tęczę Powiązań",
+    heroCtaReader: "Otwórz Czytnik (15 wydań)",
+    heroCtaHow: "Jak czytać te dane? (?)",
+    hs1: "powiązań między wersetami",
+    hs2: "rozpiętość powstawania (~40 autorów)",
+    hs3: "w tym hebrajski i grecki oryginał",
+    hs4: "w niezależnym teście kanonu",
+    pillar1Title: "Po co?",
+    pillar1Text: "Pomóc ludziom odkrywać niezwykłą spójność Biblii, porównywać przekłady z oryginałem i uczyć się Słowa Bożego bez zgadywania.",
+    pillar2Title: "Jak to działa?",
+    pillar2Text: "Przeanalizowaliśmy wszystkie 31 102 wersety za pomocą teorii grafów, TF-IDF i modeli losowych. Każdy wynik da się odtworzyć skryptami.",
+    pillar3Title: "Uczciwie i bez manipulacji",
+    pillar3Text: "Pokazujemy też ograniczenia metody, kontrolę długości tekstu oraz miejsca, w których wśród biblistów trwa realny spór.",
+    exploreTitle: "Od czego chcesz zacząć?",
+    exploreSub: "Wybierz jeden z 9 modułów — wszystkie są darmowe i działają prosto w przeglądarce.",
+    chainTitle: "Przykład w 10 sekund: jedna nić przez 1 500 lat",
+    chainSub: "Kliknij dowolny werset poniżej, aby otworzyć go równolegle po polsku, angielsku i w oryginale.",
+    moreHow: "Jak dokładnie sprawdziliśmy te 85 tekstów?",
+    helpTitle: "O projekcie — szybko i konkretnie",
+    helpGoMethod: "Zobacz pełną metodologię",
+    helpClose: "Zamknij",
     verdictAll: "Wszystkie oceny (18)",
     verdictDistinctive: "Unikalne dla NWT (6)",
     verdictDebated: "Spór naukowy (11)",
     verdictAgrees: "Zgodne z oryginałem (1)",
-    methodPageTitle: "Metodologia, modele zerowe i uczciwa weryfikacja twierdzeń",
-    methodPageIntro: "Niezależny zestaw testów odporności (scripts/analyze_robustness.py): modele losowe (Erdős–Rényi i model konfiguracyjny zachowujący stopnie), wspólnoty Louvain, usunięcie tekstów paralelnych oraz kontrola długości tekstu w teście kanonu (okna 340 tokenów).",
+    methodPageTitle: "Metodologia i testy odporności",
+    methodPageIntro: "Niezależne testy sprawdzające, które wnioski naprawdę się bronią — modele losowe, usunięcie paraleli i kontrola długości tekstu.",
     nullTitle: "A. Graf rozdziałów kontra modele losowe",
     nullDesc: "Porównanie klasteryzacji (C) i średniej ścieżki (L) z grafami losowymi o identycznej liczbie krawędzi (ER) i stopniach wierzchołków (CFG).",
     louvainTitle: "A2. 7 wspólnot wykrytych bez nadzoru (Louvain, próg ≥3)",
@@ -36,7 +61,7 @@ const I18N = {
     thDelta: "Zmiana",
     loadingData: "Ładowanie danych grafu biblijnego, analiz i przekładów...",
     arcTitle: "Tęcza Powiązań Biblijnych (1 189 rozdziałów)",
-    arcDesc: "Każdy łuk łączy dwa rozdziały posiadające wzajemne odsyłacze (cytaty, aluzje, proroctwa). Przełącz na „Oś czasu”, aby zobaczyć skoki proroctw przez 1 500 lat historii.",
+    arcDesc: "Łuki łączą rozdziały ze sobą powiązane cytatami, aluzjami i proroctwami. Przełącz na „Oś czasu”, by zobaczyć skoki przez stulecia.",
     modeCanon: "Układ kanoniczny",
     modeTimeline: "Oś czasu (~1800 p.n.e.–95 n.e.)",
     filterTestament: "Zakres:",
@@ -90,8 +115,8 @@ const I18N = {
     btnBookmark: "☆ Zakładka",
     btnBookmarked: "★ Zapisano",
     btnSaveNote: "Zapisz notatkę",
-    compTitle: "Obiektywne porównanie algorytmiczne: Biblia a literatura światowa",
-    compIntro: "Aby porównanie było w 100% uczciwe (bez używania ręcznych odsyłaczy biblistów), każde dzieło zostało podzielone na dokładnie 120 równych segmentów i przepuszczone przez ten sam algorytm TF-IDF (unigramy + bigramy, analiza grafu semantycznego oraz rzadkich powracających motywów na dystansie ≥ 25% długości tekstu).",
+    compTitle: "Porównanie z literaturą światową",
+    compIntro: "Wszystkie 7 dzieł (120 segmentów każde) przeszło przez identyczny algorytm TF-IDF — bez ręcznych odsyłaczy biblijnych.",
     thWork: "Dzieło",
     thAuthors: "Autorzy / Epoka",
     thWords: "Słowa",
@@ -104,8 +129,9 @@ const I18N = {
     methodTitle: "Wnioski metodologiczne i uczciwa interpretacja",
     heatmapTitle: "Strukturalne „linie papilarne” (mapy samopodobieństwa 40×40)",
     heatmapDesc: "Każdy kwadrat pokazuje podobieństwo treściowe między częścią X a częścią Y danego dzieła. Jasne punkty daleko od przekątnej oznaczają silne nawiązania między początkiem a końcem księgi.",
-    canonTitle: "Eksperyment Kanonu (85 ksiąg): Apokryfy i Ojcowie Apostolscy",
-    canonIntro: "Weryfikowany test nienadzorowany TF-IDF (41 561 wspólnych pojęć) z grupą kontrolną: oprócz 66 ksiąg kanonu, 7 ksiąg deuterokanonicznych ST i 1 Księgi Henocha dodaliśmy 4 wczesne ortodoksyjne pisma Ojców Apostolskich (Didache, 1 Klemensa, Barnaby, Ignacego) oraz 7 odrzuconych ewangelii gnostyckich / apokryfów NT. Wynik sprawdziliśmy też niezależnie na współczesnym przekładzie angielskim (WEB).",
+    canonTitle: "Test Kanonu (85 ksiąg): Apokryfy i Ojcowie Apostolscy",
+    canonIntro: "Co się stanie, gdy do 66 ksiąg Biblii dodamy teksty pozakanoniczne? Poniżej wyniki testu nienadzorowanego TF-IDF.",
+    canonIntroFull: "Do 66 ksiąg kanonu wstrzyknęliśmy oddzielnie: 7 ksiąg deuterokanonicznych ST, 1 Księgę Henocha, 4 ortodoksyjne pisma Ojców Apostolskich (Didache, 1 Klemensa, Barnaby, Ignacego) jako grupę kontrolną oraz 7 odrzuconych ewangelii gnostyckich / apokryfów NT. Wszystko policzyliśmy we wspólnej przestrzeni 41 561 pojęć i zweryfikowaliśmy na współczesnym przekładzie angielskim (WEB) oraz w oknach po 340 tokenów.",
     thScenario: "Scenariusz eksperymentu",
     thBooksCnt: "Księgi",
     thMeanSim: "Średnia spójność",
@@ -130,8 +156,8 @@ const I18N = {
     thZscore: "Z (KJV / WEB)",
     thOtFit: "Więź ze ST",
     thNeighbors: "Najbliższe księgi",
-    auditTitle: "Audyt Przekładów (18 przypadków): Oryginał vs. Klasyczne vs. NWT",
-    auditIntro: "Porównanie 18 kluczowych wersetów bezpośrednio z tekstem oryginalnym (hebrajski WLC / grecki Textus Receptus), dosłownym przekładem Younga (YLT), polską UBG oraz angielskim KJV — zestawione ze zmianami doktrynalnymi i historyczną ewolucją wydań Przekładu Nowego Świata (Świadkowie Jehowy).",
+    auditTitle: "Audyt Przekładów (18 przypadków)",
+    auditIntro: "Oryginał hebrajski/grecki, klasyczne przekłady (UBG, YLT, KJV) oraz NWT — z jawną oceną, czy dana różnica jest unikalna dla NWT, czy stanowi spór naukowy.",
     auditAll: "Wszystkie (18)",
     auditDeity: "Bóstwo Chrystusa",
     auditName: "Imię Boże i Duch",
@@ -154,21 +180,46 @@ const I18N = {
   en: {
     appTitle: "The Bible — Architecture of the Word",
     appSubtitle: "341,528 links · 85-book canon test · 15 editions",
-    tabArc: "Arc Rainbow",
-    tabNetwork: "66-Book Graph",
-    tabEntities: "People & Themes",
+    tabStart: "Home",
+    tabArc: "Arcs",
+    tabNetwork: "66 Books",
+    tabEntities: "Motifs",
     tabReader: "Reader (15)",
-    tabCompare: "Comparison",
+    tabCompare: "Compare",
     tabCanon: "Canon Test",
-    tabAudit: "Translation Audit",
-    tabHubs: "Paths & Hubs",
+    tabAudit: "Audit",
+    tabHubs: "Paths",
     tabMethod: "Methodology",
+    heroEyebrow: "Open analytical & Bible study project",
+    heroTitle: "Explore the architecture of God's Word",
+    heroLead: "Hard data showing how tightly Scripture connects across 1,500 years — paired with a clean 15-edition multilingual reader.",
+    heroCtaArc: "View the Arc Rainbow",
+    heroCtaReader: "Open Reader (15 editions)",
+    heroCtaHow: "How to read this? (?)",
+    hs1: "verse cross-references",
+    hs2: "composition span (~40 authors)",
+    hs3: "incl. Hebrew & Greek originals",
+    hs4: "in the independent canon test",
+    pillar1Title: "Why?",
+    pillar1Text: "To help anyone explore Scripture's unity, compare translations directly against the original languages, and study God's Word clearly.",
+    pillar2Title: "How?",
+    pillar2Text: "All 31,102 verses run through graph theory, TF-IDF, and random null models. Every number is reproducible from public scripts.",
+    pillar3Title: "Honest & transparent",
+    pillar3Text: "We disclose limitations, length controls, parallel-text removals, and passages where scholars genuinely disagree.",
+    exploreTitle: "Where would you like to start?",
+    exploreSub: "Pick any of the 9 modules — free, open-source, and running right in your browser.",
+    chainTitle: "10-second example: one thread across 1,500 years",
+    chainSub: "Click any verse below to open it side-by-side in Polish, English, and the original text.",
+    moreHow: "How exactly did we test these 85 texts?",
+    helpTitle: "About this project — at a glance",
+    helpGoMethod: "See full methodology",
+    helpClose: "Close",
     verdictAll: "All verdicts (18)",
     verdictDistinctive: "NWT-distinctive (6)",
     verdictDebated: "Scholarly debate (11)",
     verdictAgrees: "Agrees w/ original (1)",
-    methodPageTitle: "Methodology, Null Models & Honest Verification",
-    methodPageIntro: "Independent robustness suite (scripts/analyze_robustness.py): Erdős–Rényi and degree-preserving configuration null models, Louvain communities, parallel-text removal, and a strict length-controlled canon test (340-token windows).",
+    methodPageTitle: "Methodology & Robustness Tests",
+    methodPageIntro: "Independent stress-tests checking which claims truly hold up — random null models, parallel removal, and length control.",
     nullTitle: "A. Chapter Graph vs. Random Null Models",
     nullDesc: "Comparing clustering (C) and average path length (L) against random graphs with the same edge count (ER) and degree sequence (CFG).",
     louvainTitle: "A2. 7 Unsupervised Communities (Louvain, threshold ≥3)",
@@ -185,7 +236,7 @@ const I18N = {
     thDelta: "Shift",
     loadingData: "Loading Bible graph, analytics, and translations...",
     arcTitle: "Bible Cross-Reference Rainbow (1,189 Chapters)",
-    arcDesc: "Each arc links two chapters connected by quotations, allusions, or prophecy. Switch to 'Timeline' to see prophecies leaping across 1,500 years of history.",
+    arcDesc: "Arcs link chapters connected by quotations, allusions, and prophecy. Switch to 'Timeline' to view links leaping across centuries.",
     modeCanon: "Canonical Order",
     modeTimeline: "Timeline (~1800 BC–95 AD)",
     filterTestament: "Scope:",
@@ -239,8 +290,8 @@ const I18N = {
     btnBookmark: "☆ Bookmark",
     btnBookmarked: "★ Saved",
     btnSaveNote: "Save note",
-    compTitle: "Fair Algorithmic Comparison: The Bible vs. World Literature",
-    compIntro: "To keep the comparison 100% fair (without hand-curated Bible cross-references), every work was split into 120 equal segments and analyzed by the exact same unsupervised TF-IDF pipeline (unigrams + bigrams, semantic graph density, and rare long-distance motifs ≥ 25% apart).",
+    compTitle: "World Literature Comparison",
+    compIntro: "All 7 works (120 segments each) ran through the exact same TF-IDF pipeline — with zero hand-curated Bible cross-references.",
     thWork: "Work",
     thAuthors: "Authors / Era",
     thWords: "Words",
@@ -253,8 +304,9 @@ const I18N = {
     methodTitle: "Methodology & Honest Interpretation",
     heatmapTitle: "Structural “DNA Fingerprints” (40×40 Self-Similarity Heatmaps)",
     heatmapDesc: "Each cell shows thematic similarity between section X and section Y. Bright off-diagonal spots reveal long-range callbacks.",
-    canonTitle: "Canon Stress-Test (85 Books): Apocrypha & Apostolic Fathers",
-    canonIntro: "Verified unsupervised TF-IDF experiment (41,561 shared terms) with a control group: alongside the 66 canonical books, 7 Deuterocanonicals and 1 Enoch, we included 4 early orthodox Apostolic Fathers (Didache, 1 Clement, Barnabas, Ignatius) and 7 rejected Gnostic/NT apocryphal gospels. Cross-checked against modern-English WEB.",
+    canonTitle: "Canon Test (85 Books): Apocrypha & Apostolic Fathers",
+    canonIntro: "What happens when extra-canonical writings are added to the 66-book Bible? Below are unsupervised TF-IDF results.",
+    canonIntroFull: "Alongside the 66 canonical books, we separately injected 7 OT Deuterocanonicals, 1 Enoch, 4 orthodox Apostolic Fathers (Didache, 1 Clement, Barnabas, Ignatius) as a control group, and 7 rejected Gnostic/NT apocryphal gospels — all measured in a shared 41,561-term space, cross-checked on modern English (WEB) and equal 340-token windows.",
     thScenario: "Experiment Scenario",
     thBooksCnt: "Books",
     thMeanSim: "Mean Cohesion",
@@ -279,8 +331,8 @@ const I18N = {
     thZscore: "Z (KJV / WEB)",
     thOtFit: "OT Bridge",
     thNeighbors: "Nearest Books",
-    auditTitle: "Translation Audit (18 Cases): Original vs. Classic vs. NWT",
-    auditIntro: "Side-by-side comparison of 18 landmark verses against the original Hebrew (WLC) and Greek (TR) manuscripts, Young's Literal Translation (YLT), Polish UBG, and English KJV — alongside documented doctrinal changes and historical revisions in the Jehovah's Witnesses' New World Translation (NWT).",
+    auditTitle: "Translation Audit (18 Cases)",
+    auditIntro: "Original Hebrew/Greek, classic translations (UBG, YLT, KJV), and NWT — explicitly labeled as NWT-distinctive or genuine scholarly debate.",
     auditAll: "All (18)",
     auditDeity: "Deity of Christ",
     auditName: "Divine Name & Spirit",
@@ -343,7 +395,7 @@ function writeStorage(key, val) {
 
 const state = {
   uiLang: "pl",
-  activeTab: "arc",
+  activeTab: "start",
   graph: null,
   comparison: null,
   canonTest: null,
@@ -416,6 +468,8 @@ function applyUiLang() {
   $("verseNoteInput").placeholder = state.uiLang === "pl" ? "Twoja notatka do tego wersetu..." : "Your personal note on this verse...";
 
   if (state.graph) {
+    renderHome();
+    renderHelpModal();
     renderKPIs();
     renderTopoStats();
     populateBookDropdowns();
@@ -501,6 +555,8 @@ async function init() {
     setupCanonControls();
     setupAuditControls();
 
+    renderHome();
+    renderHelpModal();
     renderKPIs();
     renderTopoStats();
     drawArcDiagram();
@@ -526,7 +582,7 @@ function handleHashRoute() {
   const hash = window.location.hash.replace(/^#/, "");
   if (!hash) return false;
   const parts = hash.split("/");
-  const validTabs = ["arc", "network", "entities", "reader", "compare", "canon", "audit", "hubs", "method"];
+  const validTabs = ["start", "arc", "network", "entities", "reader", "compare", "canon", "audit", "hubs", "method"];
   if (!validTabs.includes(parts[0])) return false;
 
   if (parts[0] === "reader" && parts.length >= 2) {
@@ -542,7 +598,11 @@ function handleHashRoute() {
 }
 
 function setupNavigation() {
-  $("brandHome").addEventListener("click", () => switchTab("arc"));
+  $("brandHome").addEventListener("click", () => switchTab("start"));
+  $("helpBtn").addEventListener("click", openHelpModal);
+  $("closeHelpBtn").addEventListener("click", closeHelpModal);
+  $("helpModal").addEventListener("click", (e) => { if (e.target.id === "helpModal") closeHelpModal(); });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelpModal(); });
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
   });
@@ -1625,8 +1685,38 @@ function renderComparison() {
   const isPl = state.uiLang === "pl";
 
   $("compHighlight").innerHTML = isPl
-    ? `<strong>Kluczowe odkrycie algorytmiczne:</strong> Mimo że Biblia była pisana przez <strong>~40 różnych autorów na przestrzeni ~1 500 lat</strong> (w 3 językach i wielu gatunkach), zawiera <strong>${bible.long_dist_motifs_per_100k}</strong> powracających rzadkich motywów (3-gramów) na dużym dystansie na 100 tys. słów — to aż <strong>${ratio}× więcej</strong> niż antologia kontrolna 4 autorów (${ctrl.long_dist_motifs_per_100k}), ponad <strong>3× więcej</strong> niż Szekspir (${works[1].long_dist_motifs_per_100k}) i więcej niż <em>Wojna i pokój</em> Tołstoja (${works[2].long_dist_motifs_per_100k}).`
-    : `<strong>Key Algorithmic Finding:</strong> Despite being written by <strong>~40 authors across ~1,500 years</strong> (in 3 languages and diverse genres), the Bible achieves <strong>${bible.long_dist_motifs_per_100k}</strong> long-distance recurring rare motifs per 100k words — <strong>${ratio}× higher</strong> than the 4-author control anthology (${ctrl.long_dist_motifs_per_100k}), over <strong>3× higher</strong> than Shakespeare (${works[1].long_dist_motifs_per_100k}), and higher than Tolstoy's <em>War and Peace</em> (${works[2].long_dist_motifs_per_100k}).`;
+    ? `
+      <div class="takeaway-card">
+        <div class="takeaway-metric">${bible.long_dist_motifs_per_100k}</div>
+        <div class="takeaway-label">Biblia (~40 autorów, ~1 500 lat)</div>
+        <div class="takeaway-sub">powracających rzadkich motywów na 100 tys. słów (≥25% dystansu)</div>
+      </div>
+      <div class="takeaway-card is-neg">
+        <div class="takeaway-metric">${ratio}× mniej</div>
+        <div class="takeaway-label">Antologia 4 autorów (${ctrl.long_dist_motifs_per_100k})</div>
+        <div class="takeaway-sub">Platon, Marek Aureliusz, Austen, Darwin — ten sam algorytm</div>
+      </div>
+      <div class="takeaway-card is-info">
+        <div class="takeaway-metric">${works[1].long_dist_motifs_per_100k} / ${works[2].long_dist_motifs_per_100k}</div>
+        <div class="takeaway-label">Szekspir / Wojna i pokój</div>
+        <div class="takeaway-sub">dzieła pojedynczych autorów (bez powiązań między stuleciami)</div>
+      </div>`
+    : `
+      <div class="takeaway-card">
+        <div class="takeaway-metric">${bible.long_dist_motifs_per_100k}</div>
+        <div class="takeaway-label">Bible (~40 authors, ~1,500 yrs)</div>
+        <div class="takeaway-sub">recurring rare motifs per 100k words (≥25% apart)</div>
+      </div>
+      <div class="takeaway-card is-neg">
+        <div class="takeaway-metric">${ratio}× lower</div>
+        <div class="takeaway-label">4-author control (${ctrl.long_dist_motifs_per_100k})</div>
+        <div class="takeaway-sub">Plato, Marcus Aurelius, Austen, Darwin — same algorithm</div>
+      </div>
+      <div class="takeaway-card is-info">
+        <div class="takeaway-metric">${works[1].long_dist_motifs_per_100k} / ${works[2].long_dist_motifs_per_100k}</div>
+        <div class="takeaway-label">Shakespeare / War & Peace</div>
+        <div class="takeaway-sub">single-author classics without multi-century spans</div>
+      </div>`;
 
   $("compTable").querySelector("tbody").innerHTML = works.map((w, idx) => `
     <tr class="${idx === 0 ? "bible-row" : (idx === works.length - 1 ? "ctrl-row" : "")}">
@@ -1727,12 +1817,38 @@ function renderCanonTest() {
   const scFathers = scs[3];
 
   $("canonHighlight").innerHTML = isPl
-    ? `<strong>Kluczowy wniosek z weryfikacji na 85 tekstach (+ ścisła kontrola długości w zakładce Metodologia):</strong><br/>
-       • <strong>Wszystkie 7 odrzuconych ewangelii gnostyckich / apokryfów NT</strong> osiąga <strong>ujemny Z-score</strong> w <em>obu</em> modelach pełnotekstowych (KJV-norm: <code>−0.58σ</code> do <code>−1.88σ</code>; WEB: <code>−0.34σ</code> do <code>−1.80σ</code>) <strong>oraz po wyrównaniu długości tekstu</strong> (okna 340 tokenów: średnia <code>−1.13σ</code>, <em>Apokryf Jana</em> <code>−2.26σ</code>).<br/>
-       • <strong>Ważna poprawka uczciwości:</strong> w surowym modelu <em>1 Księga Henocha</em> (16 769 tok.) wyglądała na dopasowaną (<code>+1.04σ</code>), ale po kontroli długości spada do <strong><code>−1.51σ</code></strong>. Odwrotnie krótki <em>Ignacy do Rzymian</em> (688 tok.) wraca z <code>−1.00σ</code> do <strong><code>+0.01σ</code></strong>. <em>Ojcowie Apostolscy</em> jako grupa dają średnio <code>−0.15σ</code> (wewnątrz normy kanonu) i wzmacniają most ST ↔ NT o <strong>+${scFathers.delta_ot_nt_pct}%</strong>.`
-    : `<strong>Key Result Across 85 Texts (+ Strict Length Control in Methodology tab):</strong><br/>
-       • <strong>All 7 rejected Gnostic / NT apocryphal gospels</strong> score <strong>negative Z-scores</strong> in <em>both</em> full-text models (KJV-norm: <code>−0.58σ</code> to <code>−1.88σ</code>; WEB: <code>−0.34σ</code> to <code>−1.80σ</code>) <strong>and after strict length control</strong> (340-token windows: mean <code>−1.13σ</code>, <em>Apocryphon of John</em> <code>−2.26σ</code>).<br/>
-       • <strong>Important fairness correction:</strong> in the raw model, <em>1 Enoch</em> (16,769 tok.) looked well-aligned (<code>+1.04σ</code>), yet under equal 340-token windows it drops to <strong><code>−1.51σ</code></strong>. Conversely, short <em>Ignatius to the Romans</em> (688 tok.) recovers from <code>−1.00σ</code> to <strong><code>+0.01σ</code></strong>. The <em>Apostolic Fathers</em> average <code>−0.15σ</code> (inside the canonical range) and lift the OT ↔ NT bridge by <strong>+${scFathers.delta_ot_nt_pct}%</strong>.`;
+    ? `
+      <div class="takeaway-card is-neg">
+        <div class="takeaway-metric">−1,13σ (${scGnostic.delta_dens_pct}%)</div>
+        <div class="takeaway-label">7 ewangelii gnostyckich / NT</div>
+        <div class="takeaway-sub">Wszystkie 7 ma ujemny wynik także po kontroli długości (340 tok.)</div>
+      </div>
+      <div class="takeaway-card is-pos">
+        <div class="takeaway-metric">−0,15σ (+${scFathers.delta_ot_nt_pct}%)</div>
+        <div class="takeaway-label">Ojcowie Apostolscy (kontrola)</div>
+        <div class="takeaway-sub">Blisko kanonu; 1 Klemens i Barnaba wzmacniają most ST ↔ NT</div>
+      </div>
+      <div class="takeaway-card is-info">
+        <div class="takeaway-metric">+1,04σ → −1,51σ</div>
+        <div class="takeaway-label">Poprawka długości: 1 Henoch</div>
+        <div class="takeaway-sub">Ignacy (688 tok.) wraca z −1,00σ do +0,01σ — szczegóły w Metodologii</div>
+      </div>`
+    : `
+      <div class="takeaway-card is-neg">
+        <div class="takeaway-metric">−1.13σ (${scGnostic.delta_dens_pct}%)</div>
+        <div class="takeaway-label">7 Gnostic / NT apocrypha</div>
+        <div class="takeaway-sub">All 7 remain negative even under 340-token length control</div>
+      </div>
+      <div class="takeaway-card is-pos">
+        <div class="takeaway-metric">−0.15σ (+${scFathers.delta_ot_nt_pct}%)</div>
+        <div class="takeaway-label">Apostolic Fathers (control)</div>
+        <div class="takeaway-sub">Inside canonical range; 1 Clement & Barnabas lift OT ↔ NT</div>
+      </div>
+      <div class="takeaway-card is-info">
+        <div class="takeaway-metric">+1.04σ → −1.51σ</div>
+        <div class="takeaway-label">Length fix: 1 Enoch</div>
+        <div class="takeaway-sub">Short Ignatius (688 tok.) recovers from −1.00σ to +0.01σ</div>
+      </div>`;
 
   const fmtD = (val) => `<span class="${val > 0 ? "delta-pos" : (val < 0 ? "delta-neg" : "delta-neu")}">${val > 0 ? "+" : ""}${val}%</span>`;
   $("canonScenarioTable").querySelector("tbody").innerHTML = scs.map((sc, i) => `
@@ -2019,14 +2135,38 @@ function renderMethodology() {
   const lc = r.canon_length_control;
 
   $("methodSummaryBox").innerHTML = isPl
-    ? `<strong>Co przetrwało najostrzejsze testy krytyczne?</strong><br/>
-       1. <strong>Sieć rozdziałów:</strong> przy progu ≥10 klasteryzacja rośnie do <strong>${t10.C}</strong> wobec <strong>${t10.C_er}</strong> (ER) i <strong>${t10.C_config}</strong> (CFG) — σ = <strong>${t10.sigma_er}</strong> (ER) / <strong>${t10.sigma_config}</strong> (CFG). Algorytm Louvain bez znajomości spisu treści odtwarza gatunki (NMI = ${r.graph.communities.nmi_genre}) i łączy <strong>Objawienie z Danielem i Zachariaszem</strong> w jedną wspólnotę!<br/>
-       2. <strong>Porównanie literackie po usunięciu paraleli:</strong> nawet bez 1–2 Kronik, Marka, Łukasza i Judy Biblia ma <strong>${noPar.lr_motifs_per_100k}</strong> długodyst. motywów / 100k słów (<strong>${(noPar.lr_motifs_per_100k / ctrl.lr_motifs_per_100k).toFixed(1)}× więcej</strong> niż antologia 4 autorów: ${ctrl.lr_motifs_per_100k}).<br/>
-       3. <strong>Test kanonu po kontroli długości (340 tok.):</strong> <em>wszystkie 7 apokryfów NT</em> pozostaje ujemnych (średnia <code>${lc.group_mean_z.nt_apocrypha}σ</code>), podczas gdy Ojcowie Apostolscy dają <code>${lc.group_mean_z.fathers >= 0 ? "+" : ""}${lc.group_mean_z.fathers}σ</code>, a księgi deuterokanoniczne <code>+${lc.group_mean_z.deutero}σ</code>.`
-    : `<strong>What Survived the Strictest Stress Tests?</strong><br/>
-       1. <strong>Chapter network:</strong> at threshold ≥10, clustering hits <strong>${t10.C}</strong> vs. <strong>${t10.C_er}</strong> (ER) and <strong>${t10.C_config}</strong> (CFG) — σ = <strong>${t10.sigma_er}</strong> (ER) / <strong>${t10.sigma_config}</strong> (CFG). Unsupervised Louvain recovers genres (NMI = ${r.graph.communities.nmi_genre}) and groups <strong>Revelation with Daniel & Zechariah</strong>!<br/>
-       2. <strong>Literature benchmark minus parallels:</strong> even without 1–2 Chronicles, Mark, Luke, and Jude, the Bible retains <strong>${noPar.lr_motifs_per_100k}</strong> long-range motifs / 100k words (<strong>${(noPar.lr_motifs_per_100k / ctrl.lr_motifs_per_100k).toFixed(1)}×</strong> the 4-author anthology: ${ctrl.lr_motifs_per_100k}).<br/>
-       3. <strong>Length-controlled canon test (340 tok.):</strong> <em>all 7 NT apocrypha</em> remain negative (mean <code>${lc.group_mean_z.nt_apocrypha}σ</code>), while Apostolic Fathers average <code>${lc.group_mean_z.fathers >= 0 ? "+" : ""}${lc.group_mean_z.fathers}σ</code> and Deuterocanonicals <code>+${lc.group_mean_z.deutero}σ</code>.`;
+    ? `
+      <div class="takeaway-card is-pos">
+        <div class="takeaway-metric">σ = ${t10.sigma_er} / ${t10.sigma_config}</div>
+        <div class="takeaway-label">Silne powiązania (próg ≥10)</div>
+        <div class="takeaway-sub">Louvain odtwarza gatunki (NMI ${r.graph.communities.nmi_genre}) i łączy Apokalipsę z Danielem</div>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-metric">${noPar.lr_motifs_per_100k} (${(noPar.lr_motifs_per_100k / ctrl.lr_motifs_per_100k).toFixed(1)}×)</div>
+        <div class="takeaway-label">Biblia bez paraleli</div>
+        <div class="takeaway-sub">Bez 1–2 Kronik, Marka, Łukasza i Judy nadal daleko przed antologią (${ctrl.lr_motifs_per_100k})</div>
+      </div>
+      <div class="takeaway-card is-neg">
+        <div class="takeaway-metric">${lc.group_mean_z.nt_apocrypha}σ</div>
+        <div class="takeaway-label">Apokryfy NT (340 tok.)</div>
+        <div class="takeaway-sub">Kontrola długości: Ojcowie Ap. ${lc.group_mean_z.fathers}σ, Deuterok. +${lc.group_mean_z.deutero}σ</div>
+      </div>`
+    : `
+      <div class="takeaway-card is-pos">
+        <div class="takeaway-metric">σ = ${t10.sigma_er} / ${t10.sigma_config}</div>
+        <div class="takeaway-label">Strong links (threshold ≥10)</div>
+        <div class="takeaway-sub">Louvain recovers genres (NMI ${r.graph.communities.nmi_genre}) and joins Rev + Dan</div>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-metric">${noPar.lr_motifs_per_100k} (${(noPar.lr_motifs_per_100k / ctrl.lr_motifs_per_100k).toFixed(1)}×)</div>
+        <div class="takeaway-label">Bible minus parallels</div>
+        <div class="takeaway-sub">Without Chr, Mark, Luke & Jude, still far above the 4-author control (${ctrl.lr_motifs_per_100k})</div>
+      </div>
+      <div class="takeaway-card is-neg">
+        <div class="takeaway-metric">${lc.group_mean_z.nt_apocrypha}σ</div>
+        <div class="takeaway-label">NT apocrypha (340 tok.)</div>
+        <div class="takeaway-sub">Length control: Fathers ${lc.group_mean_z.fathers}σ, Deuteroc. +${lc.group_mean_z.deutero}σ</div>
+      </div>`;
 
   $("nullModelsTable").querySelector("tbody").innerHTML = r.graph.thresholds.map((tRow) => `
     <tr>
@@ -2098,6 +2238,66 @@ function renderMethodology() {
   }).join("");
 }
 
+// ==================== TAB 0: HOME & HELP MODAL (?) ====================
+function openHelpModal() { $("helpModal").classList.remove("hidden"); }
+function closeHelpModal() { $("helpModal").classList.add("hidden"); }
+
+function renderHome() {
+  const isPl = state.uiLang === "pl";
+  const modules = [
+    { tab: "arc", icon: "🌈", badge: "1 189", tPl: "Tęcza i Oś czasu", tEn: "Arcs & Timeline", dPl: "Zobacz wszystkie połączenia między rozdziałami oraz łuki proroctw w czasie.", dEn: "See every chapter link and watch prophecies leap across centuries." },
+    { tab: "network", icon: "🕸️", badge: "66×66", tPl: "Graf 66 Ksiąg", tEn: "66-Book Graph", dPl: "Kołowa sieć i macierz ciepła powiązań między każdą parą ksiąg.", dEn: "Circular network and heatmap matrix across every pair of books." },
+    { tab: "entities", icon: "🧭", badge: "42", tPl: "Postacie i Motywy", tEn: "People & Motifs", dPl: "Dokładne zliczenia kluczowych pojęć (Bóg, Przymierze, Baranek, Łaska…).", dEn: "Exact counts for 42 key people, places, and theological themes." },
+    { tab: "reader", icon: "📖", badge: "15", tPl: "Czytnik Wielojęzyczny", tEn: "Multilingual Reader", dPl: "Czytaj do 3 przekładów naraz (w tym hebrajski i grecki), z odsyłaczami i notatkami.", dEn: "Read up to 3 editions side-by-side (incl. Hebrew & Greek) with cross-refs." },
+    { tab: "compare", icon: "📊", badge: "7", tPl: "Porównanie z książkami", tEn: "Book Comparison", dPl: "Biblia vs. Szekspir, Tołstoj, Homer, Koran, Dante i antologia kontrolna.", dEn: "Bible vs. Shakespeare, Tolstoy, Homer, Quran, Dante & a control anthology." },
+    { tab: "canon", icon: "🧪", badge: "85", tPl: "Test Kanonu", tEn: "Canon Test", dPl: "Co się dzieje, gdy dodamy apokryfy gnostyckie i pisma Ojców Apostolskich.", dEn: "What happens when Gnostic apocrypha and Apostolic Fathers are injected." },
+    { tab: "audit", icon: "🔍", badge: "18", tPl: "Audyt Przekładów", tEn: "Translation Audit", dPl: "Oryginał vs. UBG/YLT/KJV vs. NWT — uczciwie oznaczone różnice i spory.", dEn: "Original vs. UBG/YLT/KJV vs. NWT with transparent scholarly verdicts." },
+    { tab: "hubs", icon: "✨", badge: "29", tPl: "Ścieżki i Węzły", tEn: "Paths & Hubs", dPl: "5 krótkich ścieżek nauki oraz najsilniejsze mosty ST ↔ NT.", dEn: "5 guided study paths plus the strongest OT ↔ NT bridges." },
+    { tab: "method", icon: "📐", badge: "σ", tPl: "Metodologia", tEn: "Methodology", dPl: "Modele losowe, Louvain, test bez paraleli i kontrola długości tekstu.", dEn: "Null models, Louvain communities, parallel-free & length-controlled tests." },
+  ];
+
+  $("homeModulesGrid").innerHTML = modules.map((m) => `
+    <div class="module-card" onclick="switchTab('${m.tab}')">
+      <div class="module-card-top">
+        <span class="module-card-title">${m.icon} ${isPl ? m.tPl : m.tEn}</span>
+        <span class="badge">${m.badge}</span>
+      </div>
+      <p>${isPl ? m.dPl : m.dEn}</p>
+    </div>`).join("");
+
+  const chain = [
+    { b: 0, c: 1, v: 1, label: isPl ? "~1440 p.n.e." : "~1440 BC", hintPl: "Początek stworzenia nieba i ziemi", hintEn: "Beginning of heaven and earth" },
+    { b: 18, c: 33, v: 6, label: isPl ? "~1000 p.n.e." : "~1000 BC", hintPl: "Stworzone przez Słowo Pana", hintEn: "Made by the Word of the LORD" },
+    { b: 42, c: 1, v: 1, label: isPl ? "~88 n.e." : "~88 AD", hintPl: "Słowo było na początku i było Bogiem", hintEn: "The Word was in the beginning" },
+    { b: 65, c: 21, v: 1, label: isPl ? "~95 n.e." : "~95 AD", hintPl: "Nowe niebo i nowa ziemia", hintEn: "A new heaven and a new earth" },
+  ];
+  $("featuredChain").innerHTML = chain.map((s, i) => `
+    <div class="chain-step" onclick="jumpToReader(${s.b}, ${s.c}, ${s.v})">
+      <strong>${bookName(s.b)} ${s.c}:${s.v} <small class="muted">(${s.label})</small></strong>
+      <span>${isPl ? s.hintPl : s.hintEn}</span>
+    </div>${i < chain.length - 1 ? `<span class="chain-arrow">→</span>` : ""}
+  `).join("");
+}
+
+function renderHelpModal() {
+  const isPl = state.uiLang === "pl";
+  const items = isPl ? [
+    ["🎯 O co tu chodzi?", "Pokazujemy spójność całej Biblii na otwartych danych oraz ułatwiamy jej czytanie równolegle po polsku, angielsku, w innych językach i w oryginale (hebrajski + grecki)."],
+    ["📊 Jak czytać liczbę σ (sigma) i Z-score?", "Z-score mówi, czy dany tekst pasuje do średniej kanonu. 0σ to środek normy; wartości ujemne (np. −1,5σ) oznaczają wyraźne odstawanie od reszty ksiąg."],
+    ["⚖️ Czy wyniki są uczciwe?", "Tak. Do porównań z innymi książkami i apokryfami nie używamy ręcznych odsyłaczy biblistów — wszystko liczy ten sam algorytm TF-IDF, a wyniki sprawdzamy na modelach losowych."],
+    ["📚 Skąd pochodzą dane?", "Odsyłacze: OpenBible.info (CC-BY 4.0). Teksty: domena publiczna / otwarte wydania (UBG, KJV, YLT, WEB, WLC, TR). Książki: Project Gutenberg, Gnosis Archive, Early Christian Writings."],
+  ] : [
+    ["🎯 What is this?", "We explore the internal unity of the Bible using open data, paired with a clean reader across 15 editions including Hebrew and Greek originals."],
+    ["📊 What do σ (sigma) and Z-score mean?", "Z-score shows how close a text sits to the canon average. 0σ is average; negative values (like −1.5σ) mean a clear divergence from the core."],
+    ["⚖️ Is the comparison fair?", "Yes. Literature and canon tests deliberately exclude hand-curated cross-references — everything runs through the same TF-IDF pipeline plus null-model checks."],
+    ["📚 Where do the data come from?", "Cross-references: OpenBible.info (CC-BY 4.0). Bibles: public-domain/open editions. Benchmarks: Project Gutenberg, Gnosis Archive, Early Christian Writings."],
+  ];
+  $("helpGrid").innerHTML = items.map(([h, p]) => `<div class="help-item"><h4>${h}</h4><p>${p}</p></div>`).join("");
+}
+
+window.switchTab = switchTab;
+window.openHelpModal = openHelpModal;
+window.closeHelpModal = closeHelpModal;
 window.jumpToReader = jumpToReader;
 window.selectVerseInReader = selectVerseInReader;
 window.drawNetworkView = drawNetworkView;
