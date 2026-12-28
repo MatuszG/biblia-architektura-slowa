@@ -404,7 +404,13 @@ function applyUiLang() {
     const key = el.getAttribute("data-i18n");
     if (I18N[state.uiLang][key]) el.textContent = I18N[state.uiLang][key];
   });
-  $("uiLangToggle").textContent = state.uiLang === "pl" ? "PL → EN" : "EN → PL";
+  const plBtn = $("langBtnPl"), enBtn = $("langBtnEn");
+  if (plBtn && enBtn) {
+    plBtn.classList.toggle("active", state.uiLang === "pl");
+    plBtn.setAttribute("aria-pressed", String(state.uiLang === "pl"));
+    enBtn.classList.toggle("active", state.uiLang === "en");
+    enBtn.setAttribute("aria-pressed", String(state.uiLang === "en"));
+  }
   $("bibleSearchInput").placeholder = state.uiLang === "pl" ? "Szukaj (np. miłość, pasterz)..." : "Search (e.g. love, shepherd)...";
   $("auditSearchInput").placeholder = state.uiLang === "pl" ? "Filtruj (np. Jana, Kolosan, Bóg)..." : "Filter (e.g. John, Colossians, God)...";
   $("verseNoteInput").placeholder = state.uiLang === "pl" ? "Twoja notatka do tego wersetu..." : "Your personal note on this verse...";
@@ -540,8 +546,14 @@ function setupNavigation() {
   document.querySelectorAll(".nav-tab").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
   });
-  $("uiLangToggle").addEventListener("click", () => {
-    state.uiLang = state.uiLang === "pl" ? "en" : "pl";
+  $("langBtnPl").addEventListener("click", () => {
+    if (state.uiLang === "pl") return;
+    state.uiLang = "pl";
+    applyUiLang();
+  });
+  $("langBtnEn").addEventListener("click", () => {
+    if (state.uiLang === "en") return;
+    state.uiLang = "en";
     applyUiLang();
   });
   window.addEventListener("resize", () => {
@@ -906,7 +918,7 @@ function drawArcDiagram() {
     const lbl = w > 48 ? bookName(b.id) : b.osis;
     ctx.font = isSel ? "bold 10.5px Inter, sans-serif" : "9.5px Inter, sans-serif";
     const textW = ctx.measureText(lbl).width;
-    if (isSel || (w >= 14 && center - textW / 2 > lastLabelRight + 6)) {
+    if (isSel || (w >= 14 && center - textW / 2 > lastLabelRight + 11)) {
       ctx.fillStyle = isSel ? "#fff" : "#94a3b8";
       ctx.textAlign = "center";
       ctx.fillText(lbl, center, baseY + 31);
@@ -1102,7 +1114,7 @@ function drawNetworkView() {
 
   // Circular Network Graph
   const cx = W / 2, cy = H / 2;
-  const R = Math.min(W, H) * 0.33;
+  const R = Math.min(W, H) * 0.295;
   const thresh = parseInt($("netThreshSlider").value, 10);
   const focus = state.netHoveredBook >= 0 ? state.netHoveredBook : state.netSelectedBook;
 
@@ -1155,7 +1167,7 @@ function drawNetworkView() {
     ctx.font = isFocus ? "bold 10.5px Inter, sans-serif" : "9.2px Inter, sans-serif";
     ctx.fillStyle = isFocus ? "#e8b86d" : "#cbd5e1";
     const nm = bookName(i);
-    ctx.fillText(nm.length > 14 ? books[i].osis : nm, 0, 0);
+    ctx.fillText(nm.length > 12 ? books[i].osis : nm, 0, 0);
     ctx.restore();
   });
 }
@@ -1245,7 +1257,7 @@ function drawEntityGraph() {
   const entities = state.extra.entities;
   const visible = entities.map((e, idx) => ({ e, idx })).filter(({ e }) => state.entCategory === "all" || e.category === state.entCategory);
   const visibleSet = new Set(visible.map((v) => v.idx));
-  const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.305;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.28;
   const focus = state.entHoveredIdx >= 0 ? state.entHoveredIdx : state.entSelectedIdx;
 
   entPositions = visible.map(({ e, idx }, k) => {
@@ -1827,7 +1839,7 @@ function drawCanonMap() {
   ctx.font = "bold 9px Inter, sans-serif";
   labelCandidates.forEach(({ b, px, py }) => {
     const lbl = shortLabel(b);
-    const w = ctx.measureText(lbl).width + 4, h = 12;
+    const w = ctx.measureText(lbl).width + 8, h = 14;
     const offsets = [[7, 3], [-w - 5, 3], [7, -9], [-w - 5, -9], [7, 14], [-w - 5, 14], [-w / 2, -11], [-w / 2, 16]];
     for (const [dx, dy] of offsets) {
       const bx = px + dx, by = py + dy - h + 2;
@@ -2065,8 +2077,9 @@ function renderMethodology() {
   const grpLabels = isPl
     ? { canon_ot: "Kanon ST", canon_nt: "Kanon NT", deutero: "Deuterok.", ot_apocrypha: "Henoch (ST)", fathers: "Ojcowie Ap.", nt_apocrypha: "Apokryfy NT" }
     : { canon_ot: "Canon OT", canon_nt: "Canon NT", deutero: "Deuteroc.", ot_apocrypha: "1 Enoch (OT)", fathers: "Apostolic Fathers", nt_apocrypha: "NT Apocrypha" };
+  const fmtZ = (z) => `${z >= 0 ? "+" : ""}${Number(z).toFixed(2)}σ`;
   $("lenGroupMeans").innerHTML = Object.entries(lc.group_mean_z)
-    .map(([g, z]) => `<span class="badge">${grpLabels[g] || g}: ${z >= 0 ? "+" : ""}${z}σ</span>`).join(" ");
+    .map(([g, z]) => `<span class="badge">${grpLabels[g] || g}: ${fmtZ(z)}</span>`).join(" ");
 
   $("canonLenTable").querySelector("tbody").innerHTML = lc.books.slice(66).map((b) => {
     const raw = rawById[b.id];
@@ -2078,9 +2091,9 @@ function renderMethodology() {
         <td><strong>${isPl ? b.name_pl : b.name_en}</strong></td>
         <td><span class="muted">${grpLabels[b.group] || b.group}</span></td>
         <td>${fmt(b.tokens)}</td>
-        <td><span class="${rawZ < 0 ? "delta-neg" : "delta-pos"}">${rawZ >= 0 ? "+" : ""}${rawZ}σ</span></td>
-        <td><strong class="${b.z_len_ctrl < 0 ? "delta-neg" : "delta-pos"}">${b.z_len_ctrl >= 0 ? "+" : ""}${b.z_len_ctrl}σ</strong></td>
-        <td><span class="${diff < 0 ? "delta-neg" : "delta-pos"}">${diff >= 0 ? "+" : ""}${diff}σ</span></td>
+        <td><span class="${rawZ < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(rawZ)}</span></td>
+        <td><strong class="${b.z_len_ctrl < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(b.z_len_ctrl)}</strong></td>
+        <td><span class="${diff < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(diff)}</span></td>
       </tr>`;
   }).join("");
 }

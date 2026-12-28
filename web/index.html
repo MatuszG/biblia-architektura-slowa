@@ -12,7 +12,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="topbar-top">
       <div class="brand" id="brandHome" title="Strona główna">
         <div class="brand-icon">✦</div>
         <div>
@@ -21,22 +21,40 @@
         </div>
       </div>
 
-      <nav class="nav-tabs" role="tablist" aria-label="Nawigacja główna">
-        <button class="nav-tab active" data-tab="arc" data-i18n="tabArc">Tęcza Powiązań</button>
-        <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">Graf 66 Ksiąg</button>
-        <button class="nav-tab" data-tab="entities" data-i18n="tabEntities">Postacie i Motywy</button>
-        <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik (15)</button>
-        <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie</button>
-        <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu</button>
-        <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt Przekładów</button>
-        <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Ścieżki i Węzły</button>
-        <button class="nav-tab" data-tab="method" data-i18n="tabMethod">Metodologia</button>
-      </nav>
-
       <div class="header-actions">
-        <button id="uiLangToggle" class="lang-pill" title="Zmień język interfejsu / Switch UI language">PL → EN</button>
+        <div class="lang-switch" role="group" aria-label="Wybór języka / Language switcher">
+          <button type="button" id="langBtnPl" class="flag-btn active" title="Polski" aria-label="Polski" aria-pressed="true">
+            <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+              <rect width="24" height="8" fill="#ffffff"/>
+              <rect y="8" width="24" height="8" fill="#dc143c"/>
+            </svg>
+            <span>PL</span>
+          </button>
+          <button type="button" id="langBtnEn" class="flag-btn" title="English" aria-label="English" aria-pressed="false">
+            <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
+              <rect width="24" height="16" fill="#012169"/>
+              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#ffffff" stroke-width="3.2"/>
+              <path d="M0,0 L24,16 M24,0 L0,16" stroke="#c8102e" stroke-width="1.6"/>
+              <path d="M12,0 V16 M0,8 H24" stroke="#ffffff" stroke-width="5"/>
+              <path d="M12,0 V16 M0,8 H24" stroke="#c8102e" stroke-width="2.8"/>
+            </svg>
+            <span>EN</span>
+          </button>
+        </div>
       </div>
     </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Nawigacja główna">
+      <button class="nav-tab active" data-tab="arc" data-i18n="tabArc">Tęcza Powiązań</button>
+      <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">Graf 66 Ksiąg</button>
+      <button class="nav-tab" data-tab="entities" data-i18n="tabEntities">Postacie i Motywy</button>
+      <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik (15)</button>
+      <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie</button>
+      <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu</button>
+      <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt Przekładów</button>
+      <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Ścieżki i Węzły</button>
+      <button class="nav-tab" data-tab="method" data-i18n="tabMethod">Metodologia</button>
+    </nav>
   </header>
 
   <main class="container">
@@ -201,25 +219,38 @@
     <!-- ==================== TAB 4: MULTILINGUAL READER ==================== -->
     <section id="tab-reader" class="tab-panel">
       <div class="card reader-toolbar">
-        <div class="reader-nav-group">
-          <select id="readerBook"></select>
-          <select id="readerChapter"></select>
-          <button id="prevChapBtn" class="btn-icon" title="Poprzedni rozdział (←)">◀</button>
-          <button id="nextChapBtn" class="btn-icon" title="Następny rozdział (→)">▶</button>
-          <button id="fontDecBtn" class="btn-icon" title="Zmniejsz czcionkę">A−</button>
-          <button id="fontIncBtn" class="btn-icon" title="Powiększ czcionkę">A+</button>
+        <div class="reader-toolbar-row">
+          <div class="reader-nav-group">
+            <select id="readerBook"></select>
+            <select id="readerChapter"></select>
+            <button id="prevChapBtn" class="btn-icon" title="Poprzedni rozdział (←)">◀</button>
+            <button id="nextChapBtn" class="btn-icon" title="Następny rozdział (→)">▶</button>
+            <button id="fontDecBtn" class="btn-icon" title="Zmniejsz czcionkę">A−</button>
+            <button id="fontIncBtn" class="btn-icon" title="Powiększ czcionkę">A+</button>
+          </div>
+
+          <div class="reader-search-group">
+            <select id="searchScopeSelect" aria-label="Zakres wyszukiwania">
+              <option value="all" data-i18n="scopeAll">Cała Biblia</option>
+              <option value="ot" data-i18n="scopeOt">ST</option>
+              <option value="nt" data-i18n="scopeNt">NT</option>
+            </select>
+            <input type="search" id="bibleSearchInput" placeholder="Szukaj (np. miłość, pasterz)..." />
+            <button id="bibleSearchBtn" class="btn-primary" data-i18n="btnSearch">Szukaj</button>
+            <button id="toggleNotesDrawerBtn" class="btn-ghost" title="Moje zakładki i notatki">★ <span id="bmCountBadge">0</span></button>
+          </div>
         </div>
 
         <div class="reader-lang-group">
-          <label class="control">
+          <label class="control lang-slot">
             <span data-i18n="langPrimary">1:</span>
             <select id="langPrimary"></select>
           </label>
-          <label class="control">
+          <label class="control lang-slot">
             <span data-i18n="langSecondary">2:</span>
             <select id="langSecondary"></select>
           </label>
-          <label class="control">
+          <label class="control lang-slot">
             <span data-i18n="langTertiary">3:</span>
             <select id="langTertiary"></select>
           </label>
@@ -227,17 +258,6 @@
             <input type="checkbox" id="diffModeToggle" />
             <span data-i18n="diffToggle">Podświetl różnice</span>
           </label>
-        </div>
-
-        <div class="reader-search-group">
-          <select id="searchScopeSelect" aria-label="Zakres wyszukiwania">
-            <option value="all" data-i18n="scopeAll">Cała Biblia</option>
-            <option value="ot" data-i18n="scopeOt">ST</option>
-            <option value="nt" data-i18n="scopeNt">NT</option>
-          </select>
-          <input type="search" id="bibleSearchInput" placeholder="Szukaj (np. miłość, pasterz)..." />
-          <button id="bibleSearchBtn" class="btn-primary" data-i18n="btnSearch">Szukaj</button>
-          <button id="toggleNotesDrawerBtn" class="btn-ghost" title="Moje zakładki i notatki">★ <span id="bmCountBadge">0</span></button>
         </div>
       </div>
 
@@ -450,7 +470,7 @@
             </p>
           </div>
           <div class="controls-row">
-            <input type="search" id="auditSearchInput" placeholder="Filtruj (np. Jana, Kolosan, Bóg)..." />
+            <input type="search" id="auditSearchInput" class="audit-search-input" placeholder="Filtruj (np. Jana, Kolosan, Bóg)..." />
           </div>
         </div>
         <div class="chip-row" id="auditFilterChips" style="margin-bottom:8px">
@@ -547,7 +567,7 @@
         <div class="card">
           <h3 data-i18n="louvainTitle">A2. 7 wspólnot wykrytych bez nadzoru (Louvain, próg ≥3)</h3>
           <p class="muted" style="margin-bottom:10px" id="louvainMetrics"></p>
-          <div id="louvainList" class="conn-list" style="max-height:360px"></div>
+          <div id="louvainList" class="conn-list louvain-full"></div>
         </div>
       </div>
 
