@@ -7,6 +7,7 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.csgraph import shortest_path
 import networkx as nx
+from io_utils import read_json, atomic_write_json, compute_data_version
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
@@ -106,8 +107,7 @@ like know knew see saw look looked little great good long old new own part place
 
 
 def load_json_bom(path):
-    with open(path, "r", encoding="utf-8-sig") as f:
-        return json.load(f)
+    return read_json(path)
 
 
 def prepare_multilingual_bibles():
@@ -138,8 +138,7 @@ def prepare_multilingual_bibles():
         compact = [b["chapters"] for b in data]
         assert sum(len(ch) for ch in compact) == 1189, f"Expected 1189 chapters in {code}"
         out_path = os.path.join(WEB_BIBLES, f"{code}.json")
-        with open(out_path, "w", encoding="utf-8") as f:
-            json.dump(compact, f, ensure_ascii=False, separators=(",", ":"))
+        sz = atomic_write_json(out_path, compact)
         manifest.append({
             "code": code,
             "label": label_pl,
@@ -148,7 +147,7 @@ def prepare_multilingual_bibles():
             "lang": lang,
             "rtl": False,
         })
-        print(f"  Exported {code}: 66 books / 1189 chaps ({os.path.getsize(out_path):,} bytes)")
+        print(f"  Exported {code}: 66 books / 1189 chaps ({sz:,} bytes)")
 
     # Combine Original Hebrew (WLC, 39 books) + Original Koine Greek (TR, 27 books)
     # Normalize Masoretic Malachi 3:19–24 -> standard Malachi 4:1–6 so all 1,189 chapters align!
@@ -160,7 +159,11 @@ def prepare_multilingual_bibles():
     he_chapters = [list(b["chapters"]) for b in he_data]
     # Align Hebrew WLC Joel (upstream had [20, 27, 5] dropping Hebrew ch 4 = KJV Joel 3:1-21)
     joel4_path = os.path.join(BIBLES_DIR, "he_wlc_joel4.json")
-    if len(he_chapters[28]) == 3 and len(he_chapters[28][1]) == 27 and len(he_chapters[28][2]) == 5 and os.path.exists(joel4_path):
+    if len(he_chapters[28]) == 3 and len(he_chapters[28][1]) == 27 and len(he_chapters[28][2]) == 5:
+        if not os.path.exists(joel4_path):
+            raise FileNotFoundError(
+                f"Missing {joel4_path}. Run 'python scripts/download_data.py' first to restore Hebrew WLC Joel 4."
+            )
         joel4 = load_json_bom(joel4_path)
         assert len(joel4) == 21
         he_chapters[28] = [he_chapters[28][0], he_chapters[28][1] + he_chapters[28][2], joel4]
@@ -173,8 +176,7 @@ def prepare_multilingual_bibles():
     orig_compact = he_chapters + [b["chapters"] for b in grc_data]
     assert len(orig_compact) == 66 and sum(len(ch) for ch in orig_compact) == 1189
     out_path = os.path.join(WEB_BIBLES, "orig_he_grc.json")
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(orig_compact, f, ensure_ascii=False, separators=(",", ":"))
+    sz = atomic_write_json(out_path, orig_compact)
     manifest.append({
         "code": "orig_he_grc",
         "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)",
@@ -183,17 +185,14 @@ def prepare_multilingual_bibles():
         "lang": "HE/GRC",
         "rtl_ot": True,
     })
-    print(f"  Exported orig_he_grc: 66 books / 1189 chaps ({os.path.getsize(out_path):,} bytes)")
+    print(f"  Exported orig_he_grc: 66 books / 1189 chaps ({sz:,} bytes)")
 
-    with open(os.path.join(WEB_DATA, "editions.json"), "w", encoding="utf-8") as f:
-        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    atomic_write_json(os.path.join(WEB_DATA, "editions.json"), manifest, indent=2)
     return manifest
 
 
-def parse_osis_ref(ref_str):
-    # e.g. "Gen.1.1" or "Rom.1.19-Rom.1.20" -> returns (book_idx, chap, verse) of start
-    first = ref_str.split("-")[0].strip()
-    parts = first.split(".")
+def parse_osis_single(ref_str):
+    parts = ref_str.strip().split(".")
     if len(parts) < 3:
         return None
     b = OSIS_TO_IDX.get(parts[0])
@@ -203,6 +202,23 @@ def parse_osis_ref(ref_str):
         return (b, int(parts[1]), int(parts[2]))
     except ValueError:
         return None
+
+
+def parse_osis_ref(ref_str):
+    # Backwards-compatible start verse tuple helper
+    return parse_osis_single(ref_str.split("-")[0])
+
+
+def parse_osis_range(ref_str):
+    # e.g. "Isa.52.13-Isa.53.12" -> ((22,52,13), (22,53,12)); single -> ((b,c,v), None)
+    halves = ref_str.split("-", 1)
+    start = parse_osis_single(halves[0])
+    if not start:
+        return None, None
+    end = parse_osis_single(halves[1]) if len(halves) > 1 else None
+    if end == start:
+        end = None
+    return start, end
 
 
 def analyze_bible_cross_references():
@@ -263,8 +279,8 @@ def analyze_bible_cross_references():
             parts = line.rstrip("\n").split("\t")
             if len(parts) < 3:
                 continue
-            src = parse_osis_ref(parts[0])
-            dst = parse_osis_ref(parts[1])
+            src, src_end = parse_osis_range(parts[0])
+            dst, dst_end = parse_osis_range(parts[1])
             if not src or not dst:
                 continue
             try:
@@ -281,8 +297,10 @@ def analyze_bible_cross_references():
             if sb == db and sc == dc and sv == dv:
                 continue
 
-            # Clamp chapter/verse just in case
+            # Clamp/validate chapter and verse against KJV versification
             if sc > books_info[sb]["chapters"] or dc > books_info[db]["chapters"]:
+                continue
+            if sv > len(kjv[sb]["chapters"][sc - 1]) or dv > len(kjv[db]["chapters"][dc - 1]):
                 continue
 
             s_test = books_info[sb]["testament"]
@@ -314,9 +332,11 @@ def analyze_bible_cross_references():
             verse_degree[(sb, sc, sv)] += 1
             verse_degree[(db, dc, dv)] += 1
 
-            # Store bidirectional verse xrefs for instant lookup in reader
-            verse_xrefs[sb][f"{sc}:{sv}"].append([db, dc, dv, votes])
-            verse_xrefs[db][f"{dc}:{dv}"].append([sb, sc, sv, votes])
+            # Store bidirectional verse xrefs with optional range end [eb, ec, ev]
+            src_range = [src_end[0], src_end[1], src_end[2]] if src_end else None
+            dst_range = [dst_end[0], dst_end[1], dst_end[2]] if dst_end else None
+            verse_xrefs[sb][f"{sc}:{sv}"].append([db, dc, dv, votes, dst_range])
+            verse_xrefs[db][f"{dc}:{dv}"].append([sb, sc, sv, votes, src_range])
 
     print(f"  Raw rows: {total_raw:,}, Positive-vote links: {positive_links:,}")
     print(f"  OT-OT: {ot_ot:,}, NT-NT: {nt_nt:,}, Cross-Testament (OT<->NT): {ot_nt:,}")
@@ -368,14 +388,14 @@ def analyze_bible_cross_references():
           f"avg_deg={avg_degree:.1f}, clustering={clustering:.3f}, avg_path={avg_path:.2f}, "
           f"diameter={diameter}, small_world_sigma={small_world_sigma:.2f}")
 
-    # Select top arcs for smooth interactive Arc Diagram (keep all strong chapter pairs)
+    # Export ALL chapter arcs with weight >= 3 (eliminates slider dead-zone!)
     sorted_arcs = sorted(
-        [(c1, c2, cnt, max_v) for (c1, c2), (cnt, max_v) in chap_edges.items()],
-        key=lambda x: (x[2], x[3]),
+        [(c1, c2, cnt) for (c1, c2), (cnt, max_v) in chap_edges.items() if cnt >= 3],
+        key=lambda x: x[2],
         reverse=True
     )
-    # Keep top 14,000 chapter arcs (covers the vast majority of visual structure, ~250KB JSON!)
-    arc_list = [[c1, c2, cnt, max_v] for (c1, c2, cnt, max_v) in sorted_arcs[:14000]]
+    arc_list = [[c1, c2, cnt] for (c1, c2, cnt) in sorted_arcs]
+    min_arc_weight = min((a[2] for a in arc_list), default=3)
 
     # Top hub verses
     top_hubs = []
@@ -410,26 +430,32 @@ def analyze_bible_cross_references():
         if len(top_ct) >= 60:
             break
 
-    # Export per-book verse cross-reference lookup files (deduplicated & sorted by votes)
+    # Export per-book verse cross-reference lookup files (ALL positive links, no 25-cap, preserving ranges!)
+    total_stored = 0
     for b_idx in range(66):
         cleaned = {}
         for k, lst in verse_xrefs[b_idx].items():
-            # Deduplicate keeping max vote
             best = {}
-            for tb, tc, tv, v in lst:
+            for tb, tc, tv, v, rng in lst:
                 tk = (tb, tc, tv)
-                if tk not in best or v > best[tk]:
-                    best[tk] = v
+                if tk not in best or v > best[tk][0] or (v == best[tk][0] and rng and not best[tk][1]):
+                    best[tk] = (v, rng)
             sorted_links = sorted(
-                [[tb, tc, tv, v] for (tb, tc, tv), v in best.items()],
+                (
+                    [tb, tc, tv, v, list(rng)] if rng else [tb, tc, tv, v]
+                    for (tb, tc, tv), (v, rng) in best.items()
+                ),
                 key=lambda x: x[3],
                 reverse=True
-            )[:25]
+            )
             cleaned[k] = sorted_links
-        with open(os.path.join(WEB_XREFS, f"book_{b_idx:02d}.json"), "w", encoding="utf-8") as f:
-            json.dump(cleaned, f, separators=(",", ":"))
+            total_stored += len(sorted_links)
+        atomic_write_json(os.path.join(WEB_XREFS, f"book_{b_idx:02d}.json"), cleaned)
+    print(f"  Exported 66 uncapped xref shards ({total_stored:,} directional verse edges with ranges)")
 
+    data_ver = compute_data_version(WEB_DATA)
     bible_graph_data = {
+        "data_version": data_ver,
         "stats": {
             "total_books": 66,
             "total_chapters": total_chapters,
@@ -449,6 +475,7 @@ def analyze_bible_cross_references():
             "avg_shortest_path": round(avg_path, 2),
             "diameter": diameter,
             "small_world_sigma": round(small_world_sigma, 2),
+            "min_arc_weight": min_arc_weight,
         },
         "books": books_info,
         "book_matrix": book_matrix,
@@ -457,9 +484,8 @@ def analyze_bible_cross_references():
         "top_cross_testament": top_ct,
     }
     out_path = os.path.join(WEB_DATA, "bible_graph.json")
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(bible_graph_data, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"  Exported bible_graph.json ({os.path.getsize(out_path):,} bytes)")
+    sz = atomic_write_json(out_path, bible_graph_data)
+    print(f"  Exported bible_graph.json ({sz:,} bytes, data_version={data_ver})")
 
 
 def strip_gutenberg(text):
@@ -635,18 +661,17 @@ def run_benchmark_comparison():
         results.append(res)
 
     out_path = os.path.join(WEB_DATA, "comparison.json")
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "methodology": {
-                "segments": 120,
-                "similarity_threshold": 0.08,
-                "min_segment_distance": 6,
-                "long_range_distance": 30,
-                "features": "TF-IDF unigrams + bigrams (English, standardized stopwords)"
-            },
-            "works": results
-        }, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"  Exported comparison.json ({os.path.getsize(out_path):,} bytes)")
+    sz = atomic_write_json(out_path, {
+        "methodology": {
+            "segments": 120,
+            "similarity_threshold": 0.08,
+            "min_segment_distance": 6,
+            "long_range_distance": 30,
+            "features": "TF-IDF unigrams + bigrams (English, standardized stopwords)"
+        },
+        "works": results
+    })
+    print(f"  Exported comparison.json ({sz:,} bytes)")
 
 
 if __name__ == "__main__":

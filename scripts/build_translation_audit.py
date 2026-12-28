@@ -1,6 +1,8 @@
 import os
 import json
 
+from io_utils import read_json, atomic_write_json
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB_DATA = os.path.join(ROOT, "web", "data")
 WEB_BIBLES = os.path.join(WEB_DATA, "bibles")
@@ -23,11 +25,10 @@ EDITIONS = [
     {"code": "orig_he_grc", "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)", "label_pl": "Oryginał — Hebrajski (WLC) + Grecki (TR)", "label_en": "Original — Hebrew (WLC) + Greek (TR)", "lang": "HE/GRC", "rtl_ot": True},
 ]
 
-with open(os.path.join(WEB_DATA, "editions.json"), "w", encoding="utf-8") as f:
-    json.dump(EDITIONS, f, ensure_ascii=False, indent=2)
+atomic_write_json(os.path.join(WEB_DATA, "editions.json"), EDITIONS, indent=2)
 
 def load_ed(code):
-    return json.load(open(os.path.join(WEB_BIBLES, f"{code}.json"), encoding="utf-8"))
+    return read_json(os.path.join(WEB_BIBLES, f"{code}.json"))
 
 pl_ubg = load_ed("pl_ubg")
 en_kjv = load_ed("en_kjv")
@@ -259,6 +260,54 @@ CASES = [
         "analysis_pl": "W tym wersecie samo tłumaczenie NWT zachowuje oryginalne słowa — co czyni go niezwykle mocnym dowodem wewnętrznej spójności Biblii! W Izajasza 44:6 sam JHWH mówi: „Ja jestem pierwszy i Ja jestem ostatni, a oprócz Mnie nie ma Boga”. W Objawieniu 1:17–18 dokładnie tego samego absolutnego tytułu używa ten, który „był umarły, a oto żyje” — zmartwychwstały Jezus Chrystus.",
         "analysis_en": "Here NWT preserves the wording — making it an even stronger demonstration of Scripture's internal unity! In Isaiah 44:6, YHWH declares: 'I am the First and I am the Last; besides Me there is no God.' In Rev 1:17–18, the exact same title is spoken by the One who 'was dead, and behold, I am alive forevermore' — Jesus Christ."
     },
+    {
+        "b": 22, "c": 9, "v": 6, "kind": "context", "group": "prophecy",
+        "ref_pl": "Izajasza 9:6 (hebr. 9:5)", "ref_en": "Isaiah 9:6",
+        "category_pl": "Bóstwo Mesjasza (ST)", "category_en": "Deity of Messiah (OT)",
+        "change_type_pl": "Tytuł „Potężny Bóg” (El Gibbor) w Iz 9:6 i 10:21",
+        "change_type_en": "Title 'Mighty God' (El Gibbor) in Isa 9:6 & 10:21",
+        "nwt_pl": "„Bo dziecko się nam narodziło (...) A jego imię będzie: Cudowny Doradca, Potężny Bóg, Wiekuisty Ojciec, Książę Pokoju.”",
+        "nwt_en": "“For a child has been born to us... His name will be called Wonderful Counselor, Mighty God, Eternal Father, Prince of Peace.”",
+        "orig_focus": "אֵל גִּבּוֹר (El Gibbor)",
+        "analysis_pl": "Wyjątkowo ważne zestawienie wewnątrz samej księgi Izajasza: dokładnie ten sam hebrajski tytuł „El Gibbor” (אֵל גִּבּוֹר — „Bóg Mocny/Potężny”) pojawia się zaledwie jeden rozdział dalej (Iz 10:21) jako jednoznaczny tytuł samego JHWH! NWT zachowuje tu wiernie brzmienie „Potężny Bóg”, choć w teologii Strażnicy rozróżnia je od „Wszechmocnego Boga”.",
+        "analysis_en": "Crucial intra-book parallel in Isaiah: the exact same Hebrew phrase 'El Gibbor' (אֵל גִּבּוֹר — 'Mighty God') appears just one chapter later (Isa 10:21) explicitly referring to YHWH Himself! NWT preserves 'Mighty God' faithfully here."
+    },
+    {
+        "b": 32, "c": 5, "v": 2, "kind": "context", "group": "prophecy",
+        "ref_pl": "Micheasza 5:2 (hebr. 5:1)", "ref_en": "Micah 5:2",
+        "category_pl": "Odwieczne pochodzenie Mesjasza", "category_en": "Eternal Origin of Messiah",
+        "change_type_pl": "Proroctwo miejsca narodzin (Betlejem) i wieczności",
+        "change_type_en": "Bethlehem birthplace & ancient/eternal origins",
+        "nwt_pl": "„A ty, Betlejem Efrata (...) z ciebie wyjdzie dla mnie ten, który ma zostać władcą w Izraelu, a jego pochodzenie sięga zamierzchłych czasów, dni odwiecznych.”",
+        "nwt_en": "“And you, Bethlehem Ephrathah... from you will come out for me the one to be ruler in Israel, whose origin is from ancient times, from the days of long ago.”",
+        "orig_focus": "וּמוֹצָאֹתָיו מִקֶּדֶם מִימֵי עוֹלָם",
+        "analysis_pl": "Hebrajskie „mimej olam” oznacza „od dni wieczności / zamierzchłych czasów” — dokładnie tego samego słownictwa Biblia używa wobec wieczności Boga (np. Ps 90:2, Ha 1:12). Proroctwo z ok. 700 p.n.e. precyzyjnie wskazuje małe Betlejem Efrata (wypełnione w Mt 2:5–6 i Łk 2:4–7).",
+        "analysis_en": "Hebrew 'mimey olam' denotes 'from days of eternity / everlasting' — the same idiom used for God's eternity (Ps 90:2, Hab 1:12). Written ~700 BC, it pinpoints Bethlehem Ephrathah (fulfilled in Matt 2:5–6)."
+    },
+    {
+        "b": 18, "c": 102, "v": 25, "kind": "context", "group": "prophecy",
+        "ref_pl": "Psalm 102:25–27 (↔ Hbr 1:10–12)", "ref_en": "Psalm 102:25–27 (↔ Heb 1:10–12)",
+        "category_pl": "JHWH jako Stwórca odniesiony do Syna", "category_en": "YHWH as Creator Applied to the Son",
+        "change_type_pl": "Cytat z Ps 102 o JHWH przypisany Jezusowi w Hbr 1:10",
+        "change_type_en": "Ps 102 about YHWH quoted of the Son in Heb 1:10",
+        "nwt_pl": "„Dawno temu położyłeś fundamenty ziemi i niebiosa są dziełem Twoich rąk.” (w Hbr 1:10 odniesione wprost do Syna!)",
+        "nwt_en": "“Long ago you laid the foundations of the earth, and the heavens are the work of your hands.” (Applied to the Son in Heb 1:10!)",
+        "orig_focus": "לְפָנִים הָאָרֶץ יָסַדְתָּ",
+        "analysis_pl": "Jeden z najmocniejszych mostów między ST a NT w całej Biblii: w Psalmie 102 psalmista modli się bezpośrednio do JHWH jako niezmiennego Stwórcy nieba i ziemi. Autor Listu do Hebrajczyków (Hbr 1:10–12) cytuje te same słowa w odniesieniu bezpośrednio do Syna Bożego — Jezusa Chrystusa.",
+        "analysis_en": "One of the strongest OT-to-NT bridges in Scripture: Psalm 102 addresses YHWH directly as the unchanging Creator of heaven and earth. Hebrews 1:10–12 quotes those exact verses directly of the Son, Jesus Christ."
+    },
+    {
+        "b": 0, "c": 1, "v": 26, "kind": "context", "group": "name",
+        "ref_pl": "Rodzaju 1:26", "ref_en": "Genesis 1:26",
+        "category_pl": "Liczba mnoga „Uczyńmy” (Elohim)", "category_en": "Plural 'Let Us Make' (Elohim)",
+        "change_type_pl": "Czasownik w liczbie mnogiej z podmiotem „Bóg”",
+        "change_type_en": "Plural verb with singular 'God' subject",
+        "nwt_pl": "„I Bóg rzekł: Uczyńmy człowieka na nasz obraz, podobnego do nas.”",
+        "nwt_en": "“Then God said: Let us make man in our image, according to our likeness.”",
+        "orig_focus": "וַיֹּאמֶר אֱלֹהִים נַעֲשֶׂה אָדָם בְּצַלְמֵנוּ",
+        "analysis_pl": "W pierwszym zdaniu Biblii o stworzeniu człowieka Bóg używa liczby mnogiej: „naaseh” („uczyńmy”) i „betsalmenu” („na nasz obraz”), a w kolejnym wersecie (Rdz 1:27) wraca do liczby pojedynczej: „stworzył Bóg” (bara). Trad. chrześcijańska widzi tu zapowiedź wielości osób w jednym Bogu (por. J 1:1–3, Kol 1:16), judaizm — radę niebiańską lub pluralis maiestatis.",
+        "analysis_en": "At humanity's creation God speaks in the plural ('naaseh' — 'let us make', 'betsalmenu' — 'in our image'), immediately followed in v. 27 by singular 'bara' ('He created'). Christians see a hint of Trinitarian plurality (cf. John 1:1–3); Jewish commentators often see the heavenly court or plural of majesty."
+    },
 ]
 
 # ---------------------------------------------------------------------------------------
@@ -330,6 +379,14 @@ FAIRNESS = {
         "Classical Greek 'stauros' meant a stake, but 1st-century Roman executions typically used a crossbeam (patibulum). The strongest evidence comes from the earliest Christian literature: Epistle of Barnabas 9:7 (~70–130 AD, included in our corpus!) says the cross has the shape of the letter 'T'. Justin Martyr says the same (Dialogue 91). Plural 'nails' in John 20:25 is supportive, not conclusive."),
     "Revelation 1:17–18": ("agrees",
         "NWT zachowuje tu oryginalne brzmienie.", "NWT preserves the original wording here.", None, None),
+    "Isaiah 9:6": ("agrees",
+        "NWT zachowuje frazę „Potężny Bóg” (El Gibbor) zgodną z oryginałem hebrajskim.", "NWT preserves 'Mighty God' (El Gibbor) matching the Hebrew.", None, None),
+    "Micah 5:2": ("agrees",
+        "NWT oddaje hebrajskie „mimej olam” jako „dni odwiecznych”, podobnie jak inne przekłady.", "NWT renders Hebrew 'mimey olam' similarly to classic versions.", None, None),
+    "Psalm 102:25–27 (↔ Heb 1:10–12)": ("agrees",
+        "NWT zachowuje treść Ps 102:25–27 i cytat w Hbr 1:10–12 — ważny most ST ↔ NT.", "NWT preserves both Ps 102:25–27 and Heb 1:10–12 — a striking OT ↔ NT bridge.", None, None),
+    "Genesis 1:26": ("agrees",
+        "NWT zachowuje liczbę mnogą „Uczyńmy”, zgodną z tekstem masoreckim.", "NWT preserves the plural 'Let us make', matching the Masoretic text.", None, None),
 }
 
 missing = [c["ref_en"] for c in CASES if c["ref_en"] not in FAIRNESS]
@@ -356,6 +413,5 @@ for item in CASES:
     })
 
 out_path = os.path.join(WEB_DATA, "translation_compare.json")
-with open(out_path, "w", encoding="utf-8") as f:
-    json.dump({"cases": out_cases}, f, ensure_ascii=False, separators=(",", ":"))
+atomic_write_json(out_path, {"cases": out_cases})
 print(f"Updated editions.json ({len(EDITIONS)} editions) & exported translation_compare.json ({len(out_cases)} cases)")

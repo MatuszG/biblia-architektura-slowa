@@ -7,6 +7,8 @@ import numpy as np
 from scipy import sparse
 import networkx as nx
 
+from io_utils import read_json, atomic_write_json
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BIBLES_DIR = os.path.join(ROOT, "data", "bibles")
 APO_DIR = os.path.join(ROOT, "data", "apocrypha")
@@ -408,9 +410,8 @@ def run_canon_experiment():
     }
 
     out_path = os.path.join(WEB_DATA, "canon_test.json")
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"\nExported {out_path} ({os.path.getsize(out_path):,} bytes)")
+    sz = atomic_write_json(out_path, out)
+    print(f"\nExported {out_path} ({sz:,} bytes)")
 
 
 if __name__ == "__main__":

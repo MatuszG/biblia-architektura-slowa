@@ -80,13 +80,13 @@ if __name__ == "__main__":
 
     # 4. Rejected Gnostic & Apocryphal NT Gospels (Gnosis Archive)
     gnostic = {
-        "gospel_of_thomas.txt": "http://www.gnosis.org/naghamm/gthlamb.html",
-        "gospel_of_philip.txt": "http://www.gnosis.org/naghamm/gop.html",
-        "gospel_of_truth.txt": "http://www.gnosis.org/naghamm/got.html",
-        "gospel_of_mary.txt": "http://www.gnosis.org/library/marygosp.htm",
-        "apocryphon_of_john.txt": "http://www.gnosis.org/naghamm/apocjn.html",
-        "infancy_thomas.txt": "http://www.gnosis.org/library/inftoma.htm",
-        "gospel_of_peter.txt": "http://www.gnosis.org/library/gospete.htm",
+        "gospel_of_thomas.txt": "https://www.gnosis.org/naghamm/gthlamb.html",
+        "gospel_of_philip.txt": "https://www.gnosis.org/naghamm/gop.html",
+        "gospel_of_truth.txt": "https://www.gnosis.org/naghamm/got.html",
+        "gospel_of_mary.txt": "https://www.gnosis.org/library/marygosp.htm",
+        "apocryphon_of_john.txt": "https://www.gnosis.org/naghamm/apocjn.html",
+        "infancy_thomas.txt": "https://www.gnosis.org/library/inftoma.htm",
+        "gospel_of_peter.txt": "https://www.gnosis.org/library/gospete.htm",
     }
     for fname, url in gnostic.items():
         get_html_as_text(url, os.path.join(APO_DIR, fname))

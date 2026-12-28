@@ -21,6 +21,7 @@ from scipy.sparse.csgraph import shortest_path
 import networkx as nx
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from io_utils import atomic_write_json
 import analyze_all as AA            # noqa: E402
 import analyze_canon_test as ACT    # noqa: E402
 
@@ -373,6 +374,5 @@ if __name__ == "__main__":
         "seed": RNG_SEED,
     }
     path = os.path.join(WEB_DATA, "robustness.json")
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"\nExported {path} ({os.path.getsize(path):,} bytes)")
+    sz = atomic_write_json(path, result)
+    print(f"\nExported {path} ({sz:,} bytes)")

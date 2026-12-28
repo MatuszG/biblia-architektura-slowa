@@ -3,15 +3,16 @@ import re
 import json
 from collections import Counter
 
+from io_utils import read_json, atomic_write_json
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB_DATA = os.path.join(ROOT, "web", "data")
 WEB_BIBLES = os.path.join(WEB_DATA, "bibles")
 
-with open(os.path.join(WEB_DATA, "bible_graph.json"), "r", encoding="utf-8") as f:
-    BIBLE_GRAPH = json.load(f)
+BIBLE_GRAPH = read_json(os.path.join(WEB_DATA, "bible_graph.json"))
 BOOKS = BIBLE_GRAPH["books"]
 
-kjv = json.load(open(os.path.join(WEB_BIBLES, "en_kjv.json"), encoding="utf-8"))
+kjv = read_json(os.path.join(WEB_BIBLES, "en_kjv.json"))
 
 # Curated entities: (id, pl_label, en_label, category, regex_patterns_in_kjv)
 # Categories: "person", "place", "theme"
@@ -30,6 +31,11 @@ ENTITIES = [
     ("paul", "Paweł", "Paul", "person", r"\bpaul\b"),
     ("peter", "Piotr (Kefas)", "Peter", "person", r"\b(?:peter|cephas)\b"),
     ("john", "Jan", "John", "person", r"\bjohn\b"),
+    ("noah", "Noe", "Noah", "person", r"\b(?:noah|noe)\b"),
+    ("joseph", "Józef", "Joseph", "person", r"\bjoseph\b"),
+    ("elijah", "Eliasz", "Elijah", "person", r"\b(?:elijah|elias)\b"),
+    ("daniel", "Daniel", "Daniel", "person", r"\bdaniel\b"),
+    ("mary", "Maria", "Mary", "person", r"\bmary\b"),
     ("israel", "Izrael / Jakub", "Israel / Jacob", "person", r"\b(?:israel|jacob)\b"),
     ("angel", "Anioł", "Angel", "person", r"\bangels?\b"),
     ("satan", "Szatan / Diabeł", "Satan / Devil", "person", r"\b(?:satan|devil)\b"),
@@ -43,6 +49,9 @@ ENTITIES = [
     ("temple", "Świątynia", "Temple", "place", r"\btemple\b"),
     ("heaven", "Niebo / Niebiosa", "Heaven", "place", r"\bheavens?\b"),
     ("galilee", "Galilea", "Galilee", "place", r"\bgalilee\b"),
+    ("sinai", "Synaj", "Sinai", "place", r"\bsinai\b"),
+    ("bethlehem", "Betlejem", "Bethlehem", "place", r"\bbeth-?lehem\b"),
+    ("nazareth", "Nazaret", "Nazareth", "place", r"\bnazareth\b"),
 
     # Core Theological Motifs
     ("covenant", "Przymierze", "Covenant", "theme", r"\bcovenants?\b"),
@@ -63,6 +72,11 @@ ENTITIES = [
     ("cross", "Krzyż", "Cross", "theme", r"\bcross\b|\bcrucifi\w*\b"),
     ("resurrection", "Zmartwychwstanie", "Resurrection", "theme", r"\bresurrection\b|\brisen from the dead\b|\braised from the dead\b|\brose again\b"),
     ("heart", "Serce", "Heart", "theme", r"\bhearts?\b"),
+    ("wisdom", "Mądrość", "Wisdom", "theme", r"\bwisdom\b|\bwise\b"),
+    ("prayer", "Modlitwa", "Prayer", "theme", r"\bprayers?\b|\bprayed?\b"),
+    ("sacrifice", "Ofiara", "Sacrifice", "theme", r"\bsacrifices?\b|\bofferings?\b"),
+    ("forgiveness", "Przebaczenie", "Forgiveness", "theme", r"\bforgive\w*\b"),
+    ("promise", "Obietnica", "Promise", "theme", r"\bpromises?\b"),
 ]
 
 def build_entities():
@@ -77,7 +91,7 @@ def build_entities():
     for b_idx in range(66):
         xp = os.path.join(xref_dir, f"book_{b_idx:02d}.json")
         if os.path.exists(xp):
-            xd = json.load(open(xp, encoding="utf-8"))
+            xd = read_json(xp)
             for cv, links in xd.items():
                 c_s, v_s = cv.split(":")
                 xref_deg[(b_idx, int(c_s), int(v_s))] = len(links) + (links[0][3] if links else 0)
@@ -248,6 +262,50 @@ STUDY_PATHS = [
             {"b": 65, "c": 21, "v": 4, "note_pl": "Obietnica otarcia każdej łzy.", "note_en": "Promise that God will wipe away every tear."},
         ],
     },
+    {
+        "id": "wisdom_and_heart",
+        "title_pl": "Mądrość Boża i bojaźń Pana",
+        "title_en": "Godly Wisdom & Fear of the LORD",
+        "desc_pl": "Od Hioba przez Przysłowia i Kaznodzieję aż po List Jakuba — jedna definicja prawdziwej mądrości.",
+        "desc_en": "From Job through Proverbs and Ecclesiastes to James — one portrait of true wisdom.",
+        "steps": [
+            {"b": 17, "c": 28, "v": 28, "note_pl": "Hiob: bojaźń Pana jest mądrością.", "note_en": "Job: the fear of the Lord, that is wisdom."},
+            {"b": 19, "c": 1, "v": 7, "note_pl": "Przysłowia: początek poznania.", "note_en": "Proverbs: the beginning of knowledge."},
+            {"b": 19, "c": 3, "v": 5, "note_pl": "Zaufaj Panu całym swoim sercem.", "note_en": "Trust in the LORD with all thine heart."},
+            {"b": 20, "c": 12, "v": 13, "note_pl": "Kaznodzieja: konkluzja całego życia człowieka.", "note_en": "Ecclesiastes: the whole duty of man."},
+            {"b": 45, "c": 1, "v": 30, "note_pl": "Chrystus stał się dla nas mądrością od Boga.", "note_en": "Christ made unto us wisdom from God."},
+            {"b": 58, "c": 1, "v": 5, "note_pl": "Jakub: jeśli komu brak mądrości, niech prosi Boga.", "note_en": "James: if any lack wisdom, let him ask of God."},
+        ],
+    },
+    {
+        "id": "covenant_story",
+        "title_pl": "Historia Przymierzy: od Noego do Nowego Przymierza",
+        "title_en": "Story of the Covenants: Noah to the New Covenant",
+        "desc_pl": "Prześledź jedną oś historii zbawienia biegnącą przez 1 500 lat i dwa Testamenty.",
+        "desc_en": "Follow the single backbone of redemption history across 1,500 years and both Testaments.",
+        "steps": [
+            {"b": 0, "c": 9, "v": 13, "note_pl": "Przymierze z Noem — łuk na obłoku.", "note_en": "Noahic covenant — the bow in the cloud."},
+            {"b": 0, "c": 12, "v": 3, "note_pl": "Obietnica dla Abrahama: błogosławieństwo dla narodów.", "note_en": "Abrahamic promise: blessing for all nations."},
+            {"b": 1, "c": 19, "v": 5, "note_pl": "Przymierze na Synaju: królestwo kapłanów.", "note_en": "Sinai covenant: a kingdom of priests."},
+            {"b": 9, "c": 7, "v": 16, "note_pl": "Przymierze z Dawidem: wieczny tron.", "note_en": "Davidic covenant: an everlasting throne."},
+            {"b": 23, "c": 31, "v": 31, "note_pl": "Zapowiedź Nowego Przymierza (Jeremiasz).", "note_en": "The New Covenant foretold (Jeremiah)."},
+            {"b": 57, "c": 8, "v": 6, "note_pl": "Chrystus Pośrednikiem lepszego przymierza.", "note_en": "Christ, Mediator of a better covenant."},
+        ],
+    },
+    {
+        "id": "spirit_and_church",
+        "title_pl": "Duch Święty i narodziny Kościoła",
+        "title_en": "The Holy Spirit & Birth of the Church",
+        "desc_pl": "Od obietnicy proroka Joela przez Pięćdziesiątnicę w Dziejach Apostolskich do owocu Ducha.",
+        "desc_en": "From Joel's prophecy through Pentecost in Acts to the fruit of the Spirit.",
+        "steps": [
+            {"b": 28, "c": 2, "v": 28, "note_pl": "Joel: wyleję mego Ducha na wszelkie ciało.", "note_en": "Joel: I will pour out my Spirit upon all flesh."},
+            {"b": 25, "c": 36, "v": 27, "note_pl": "Ezechiel: nowy duch i serce mięsiste.", "note_en": "Ezekiel: a new spirit within you."},
+            {"b": 43, "c": 2, "v": 16, "note_pl": "Dzieje: Piotr ogłasza wypełnienie Joela w Pięćdziesiątnicę.", "note_en": "Acts: Peter announces Joel fulfilled at Pentecost."},
+            {"b": 47, "c": 5, "v": 22, "note_pl": "Galacjan: owoc Ducha — miłość, radość, pokój.", "note_en": "Galatians: fruit of the Spirit — love, joy, peace."},
+            {"b": 48, "c": 4, "v": 3, "note_pl": "Efezjan: zachowujcie jedność Ducha w spójni pokoju.", "note_en": "Ephesians: keep the unity of the Spirit in peace."},
+        ],
+    },
 ]
 
 # Verify every single study path verse exists!
@@ -273,6 +331,5 @@ out = {
 }
 
 out_path = os.path.join(WEB_DATA, "extra_analytics.json")
-with open(out_path, "w", encoding="utf-8") as f:
-    json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-print(f"\nExported {out_path} ({os.path.getsize(out_path):,} bytes)")
+sz = atomic_write_json(out_path, out)
+print(f"\nExported {out_path} ({sz:,} bytes)")

@@ -2,34 +2,35 @@
 
 🌐 **Wersja online (GitHub Pages):** https://matuszg.github.io/biblia-architektura-slowa/
 
-Interaktywna analiza grafowa całej Biblii (**31 102 wersetów**, **1 189 rozdziałów**, **341 528 powiązań**), porównanie algorytmiczne z literaturą światową, test kanonu na **85 tekstach**, uczciwy audyt przekładów (**18 przypadków**) oraz czytnik wielojęzyczny (**15 pełnych wydań**, w tym oryginał hebrajsko-grecki).
+Interaktywna analiza grafowa całej Biblii (**31 102 wersetów**, **1 189 rozdziałów**, **341 528 powiązań**), porównanie algorytmiczne z literaturą światową, test kanonu na **85 tekstach**, uczciwy audyt przekładów (**22 przypadki**, w tym 6 ST i 16 NT) oraz czytnik wielojęzyczny (**15 pełnych wydań**, w tym oryginał hebrajsko-grecki z wyrównaniem Psalmów i Joela).
 
 ## Struktura aplikacji (od ogółu do szczegółu)
 
 - **🏠 Start:** strona główna z celem projektu, 4 kluczowymi liczbami, **Daily Verse Bridge (ST ↔ NT)** z losowaniem, 10-sekundowym łańcuchem wersetów oraz przyciskiem **`?`** (szybki przewodnik).
 - **1. Cały obraz**
-  - **Tęcza & Oś czasu:** wykres łukowy 1 189 rozdziałów oraz oś historyczna (~1800 p.n.e. – 95 n.e.).
-  - **66 Ksiąg:** graf kołowy i interaktywna macierz ciepła 66×66.
-  - **Motywy:** graf współwystępowania 42 postaci, miejsc i motywów teologicznych (dokładne zliczenia z KJV).
+  - **Tęcza & Oś czasu:** wykres łukowy 1 189 rozdziałów (bez martwej strefy `min=3`, 1-kliknięciowe soczewki filtrujące) oraz oś historyczna (~1800 p.n.e. – 95 n.e.).
+  - **66 Ksiąg:** graf kołowy i interaktywna macierz ciepła 66×66 z przybliżeniem.
+  - **Motywy:** graf współwystępowania **55 postaci, miejsc i motywów teologicznych** (dokładne zliczenia z KJV).
 - **2. Badania i dowody**
   - **Porównanie:** ten sam algorytm TF-IDF zastosowany wobec Biblii, Szekspira, *Wojny i pokoju* Tołstoja, Homera, Koranu, Dantego i antologii 4 autorów + mapy samopodobieństwa 40×40.
   - **Test Kanonu (85 tekstów):** 66 ksiąg kanonu + 7 deuterokanonicznych ST + 1 Księga Henocha + 4 pisma Ojców Apostolskich (*Didache*, *1 Klemensa*, *Barnaby*, *Ignacego*) + 7 odrzuconych ewangelii gnostyckich/NT (modele KJV-norm i współczesny WEB).
   - **Metodologia:** modele zerowe (ER i CFG przy progu ≥1, ≥3, ≥10), 7 wspólnot Louvain, test bez ksiąg paralelnych (`obs / shuffle`) oraz **ścisła kontrola długości tekstu** (okna po 340 tokenów × 25).
 - **3. Tekst i studium**
-  - **Czytnik (15 wydań):** do 3 przekładów naraz + szybkie zestawy (`PL + EN`, `PL + Oryginał`, `3× PL + EN + Oryg.`, `KJV vs YLT`), podświetlanie różnic słownych, filtr odsyłaczy (`Wszystkie / ST / NT`), wyszukiwarka pełnotekstowa i **szybki skok po referencji** (np. `Jana 3:16`, `Rdz 1:1`, `Ps 23`, skrót `/`), lokalny cache wydań (Cache API), zakładki, notatki (`localStorage` + eksport `.md`), historia przejść i pasek powrotu **`← Wróć do: …`**.
-  - **Audyt Przekładów (18 przypadków):** oryginał hebrajski/grecki, klasyczne przekłady (UBG, YLT, KJV) i NWT z jawnym podziałem na `distinctive` / `debated` / `agrees`.
-  - **Ścieżki i Węzły:** 5 tematycznych ścieżek studium z zapisywanym postępem (i przyciskiem resetu), 60 najsilniejszych mostów ST ↔ NT oraz 40 wersetów-zworników.
+  - **Czytnik (15 wydań):** do 3 przekładów naraz, baner różnic numeracji wersetów (wersyfikacja PL vs WLC/LXX), **pełna konkordancja bez limitu 80** z histogramem na 66 ksiąg i wyszukiwaniem bez polskich znaków (`foldText`), **Inspektor Kontekstu 360°** (zakładki `Odsyłacze` / `Radar rozdz.` / `Ślady i not.`), mobilna szuflada *bottom-sheet*, **Omnibox (`Ctrl+K` / `/`)**, zakładki, notatki z kopią zapasową JSON/Markdown oraz PWA offline (`manifest.json` + `sw.js`).
+  - **Audyt Przekładów (22 przypadki):** oryginał hebrajski/grecki, klasyczne przekłady (UBG, YLT, KJV) i NWT z jawnym podziałem na `distinctive` / `debated` / `agrees`.
+  - **Ścieżki i Węzły:** **8 tematycznych ścieżek studium**, **Pathfinder (A → B)** szukający najkrótszej ścieżki między księgami, **Quiz: Skąd pochodzi to powiązanie?**, **Tracker postępu czytania (1 189 rozdziałów)**, 60 najsilniejszych mostów ST ↔ NT oraz 40 wersetów-zworników.
 
 ## Typografia, Motywy i UX
 
 - **Dwa motywy (WCAG 2.1 AA):** domyślny ciemny **Midnight Manuscript** oraz ciepły jasny **Warm Vellum** (`[data-theme="light"]`, przełącznik `☀ / ☾` w nagłówku z pełnym przerysowaniem wykresów Canvas).
 - **Czcionki:** `Lora` (nagłówki i liczby, `text-wrap: balance`), `Literata` (tekst Biblii, `text-wrap: pretty`), `Frank Ruhl Libre` (hebrajski WLC, RTL), `Inter` (interfejs i tabele), `Cinzel` (znak marki).
 - **Nawigacja:** dwupoziomowy pasek kategorii z autorskimi ikonami SVG, pasek powrotu po skokach do wersetów, nawigacja krok po kroku na dole każdej zakładki, obsługa Wstecz/Dalej w przeglądarce.
-- **Dostępność, ruch i bezpieczeństwo:** przełącznik języka z ostrymi **flagami SVG (`PL` / `EN`)**, 28 dwujęzycznych dymków (`[data-tip]`) z inteligentnym opóźnieniem sekwencyjnym i **Słownikiem pojęć prostym językiem**, pełna obsługa klawiatury (`Tab`, focus trap w modalu, link „Przejdź do treści”, `aria-live`, `role="img"` na canvasach), `@media (prefers-reduced-motion: reduce)`, `@media (hover: hover)`, brak `transition: all`, CSP `<meta>`, `0 px` poziomego overflow (`375 / 768 / 1440 px`) oraz tryb druku (`@media print`).
+- **Dostępność, ruch i bezpieczeństwo:** przełącznik języka z ostrymi **flagami SVG (`PL` / `EN`)**, 28 dwujęzycznych dymków (`[data-tip]`) z inteligentnym opóźnieniem sekwencyjnym i **Słownikiem pojęć prostym językiem**, pełna obsługa klawiatury (`Tab`, focus trap w modalu, link „Przejdź do treści”, `aria-live`, `role="img"` na canvasach), `@media (prefers-reduced-motion: reduce)`, `@media (hover: hover)`, brak `transition: all`, **ścisłe CSP (`script-src 'self';`, zero inline'owych handlerów)**, `0 px` poziomego overflow (`320 / 375 / 768 / 1440 px`) oraz tryb druku (`@media print`).
 
 ## Uruchomienie lokalne, odtworzenie analiz i audyt
 
 ```bash
+pip install -r requirements.txt
 python -m http.server 8765 --directory web
 ```
 

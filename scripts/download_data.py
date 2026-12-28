@@ -1,4 +1,5 @@
 import os
+import re
 import zipfile
 import io
 import json
@@ -111,11 +112,43 @@ def download_benchmark_books():
         download_file(url, dest)
 
 
+def download_joel4():
+    """Fetch Hebrew WLC Joel chapter 4 (KJV Joel 3:1-21), missing from upstream getbible wlc.json."""
+    dest = os.path.join(BIBLES_DIR, "he_wlc_joel4.json")
+    if os.path.exists(dest) and os.path.getsize(dest) > 500:
+        print(f"[SKIP] Already exists: {dest}")
+        return True
+    sources = [
+        ("bolls", "https://bolls.life/get-text/WLC/29/4/"),
+        ("sefaria", "https://www.sefaria.org/api/texts/Joel.4?context=0"),
+    ]
+    for kind, url in sources:
+        print(f"[GET]  {url} -> {dest}")
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=30)
+            r.raise_for_status()
+            data = r.json()
+            if kind == "bolls":
+                verses = [re.sub(r"<[^>]+>", "", it["text"]).strip() for it in sorted(data, key=lambda x: x["verse"])]
+            else:
+                verses = [re.sub(r"<[^>]+>", "", v).strip() for v in data["he"]]
+            if len(verses) != 21 or not all(verses):
+                raise ValueError(f"Expected 21 non-empty verses, got {len(verses)}")
+            with open(dest, "w", encoding="utf-8") as f:
+                json.dump(verses, f, ensure_ascii=False, indent=2)
+            print(f"       OK (21 verses)")
+            return True
+        except Exception as e:
+            print(f"       ERR: {e}")
+    return False
+
+
 if __name__ == "__main__":
     print("=== Downloading Cross-References ===")
     download_cross_references()
     print("\n=== Downloading Multilingual Bibles ===")
     download_bibles()
+    download_joel4()
     print("\n=== Downloading Benchmark Books ===")
     download_benchmark_books()
     print("\nDone!")

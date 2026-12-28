@@ -80,7 +80,8 @@ def audit_editions_and_bibles(graph):
         p = os.path.join(WEB_DATA, "bibles", f"{code}.json")
         if not os.path.exists(p):
             continue
-        data = json.load(open(p, "r", encoding="utf-8"))
+        with open(p, "r", encoding="utf-8") as f:
+            data = json.load(f)
         if code in ("pl_ubg", "en_kjv", "orig_he_grc"):
             loaded[code] = data
         if len(data) != 66:
@@ -117,12 +118,18 @@ def audit_xrefs(kjv):
     bad = 0
     total_links = 0
     for bi, p in enumerate(xfiles):
-        d = json.load(open(p, "r", encoding="utf-8"))
+        with open(p, "r", encoding="utf-8") as f:
+            d = json.load(f)
         for k, lst in d.items():
-            for tb, tc, tv, votes in lst:
+            for entry in lst:
+                tb, tc, tv, votes = entry[0], entry[1], entry[2], entry[3]
                 total_links += 1
                 if not (0 <= tb < 66 and 1 <= tc <= len(kjv[tb]) and 1 <= tv <= len(kjv[tb][tc - 1])):
                     bad += 1
+                if len(entry) >= 5 and entry[4]:
+                    eb, ec, ev = entry[4]
+                    if not (0 <= eb < 66 and 1 <= ec <= len(kjv[eb]) and ev >= 1):
+                        bad += 1
     if bad:
         fail(f"{bad} out-of-bounds cross-reference targets")
     else:
@@ -191,7 +198,7 @@ def audit_stats_and_bilingual(graph, comp, canon, audit, extra, rob, pl_ubg, kjv
     )
 
 
-def audit_frontend_html_js():
+def audit_frontend_html_js(graph):
     print("\n=== 4. Frontend HTML <-> JS Audit (I18N, Tooltips, Duplicate Keys) ===")
     html = open(os.path.join(WEB_DIR, "index.html"), "r", encoding="utf-8").read()
     js = open(os.path.join(WEB_DIR, "app.js"), "r", encoding="utf-8").read()
@@ -243,6 +250,24 @@ def audit_frontend_html_js():
     if missing_tips:
         fail(f"data-tip keys missing from TIPS: {missing_tips}")
 
+    if not graph.get("data_version"):
+        fail("bible_graph.json missing data_version field")
+    if not os.path.exists(os.path.join(ROOT, "requirements.txt")):
+        fail("Missing requirements.txt in repo root")
+    da_src = open(os.path.join(ROOT, "scripts", "download_apocrypha.py"), "r", encoding="utf-8").read()
+    if "http://www.gnosis.org" in da_src:
+        fail("scripts/download_apocrypha.py still contains plain http:// gnosis.org URLs")
+    raw_opens = []
+    for fn in sorted(os.listdir(os.path.join(ROOT, "scripts"))):
+        if fn.endswith(".py") and fn != "audit_pipeline.py":
+            src = open(os.path.join(ROOT, "scripts", fn), "r", encoding="utf-8").read()
+            if re.search(r"\bjson\.load\(\s*open\(", src):
+                raw_opens.append(fn)
+    if raw_opens:
+        fail(f"Unclosed json.load(open(...)) found in scripts: {raw_opens}")
+    if not any(x in e for e in ERRORS for x in ("data_version", "requirements.txt", "gnosis.org", "Unclosed")):
+        ok(f"BE reproducibility & safety gates passed (data_version={graph.get('data_version')})")
+
     if not any("I18N" in e or "TIPS" in e or "data-tip" in e for e in ERRORS):
         ok(f"I18N parity verified ({len(pl_keys)} PL == {len(en_keys)} EN keys, 0 duplicates, {len(tip_keys)} tooltips)")
 
@@ -259,13 +284,22 @@ def audit_frontend_html_js():
         fail("styles.css missing light theme ([data-theme=\"light\"]) tokens")
     if "Content-Security-Policy" not in html:
         fail("index.html missing Content-Security-Policy meta tag")
+    m_csp = re.search(r'http-equiv="Content-Security-Policy"\s+content="([^"]+)"', html)
+    if m_csp and re.search(r"script-src[^;]*'unsafe-inline'", m_csp.group(1)):
+        fail("index.html CSP script-src must not allow 'unsafe-inline'")
+    inline_html = re.findall(r'\bon(?:click|change|input|submit|keydown|keyup)="', html)
+    if inline_html:
+        fail(f"index.html contains inline event handlers: {inline_html[:5]}")
+    inline_js = re.findall(r'\bon(?:click|change|input|submit|keydown|keyup)="', js)
+    if inline_js:
+        fail(f"web/app.js contains inline event handlers: {inline_js[:5]}")
     if 'aria-live="polite"' not in html:
         fail("index.html missing aria-live=\"polite\" live region")
     canvases_no_aria = [c for c in re.findall(r"<canvas[^>]*>", html) if "aria-label" not in c]
     if canvases_no_aria:
         fail(f"index.html canvases missing aria-label: {canvases_no_aria}")
-    if not any(x in e for e in ERRORS for x in ("styles.css", "Content-Security-Policy", "aria-live", "canvases")):
-        ok("CSS craft, dual theme, reduced-motion, touch-guard, CSP & canvas a11y gates passed")
+    if not any(x in e for e in ERRORS for x in ("styles.css", "Content-Security-Policy", "CSP script-src", "inline event handlers", "aria-live", "canvases")):
+        ok("CSS craft, dual theme, reduced-motion, touch-guard, strict CSP & canvas a11y gates passed")
 
 
 def main():
@@ -284,7 +318,7 @@ def main():
     if kjv:
         audit_xrefs(kjv)
     audit_stats_and_bilingual(graph, comp, canon, audit, extra, rob, pl_ubg, kjv, orig)
-    audit_frontend_html_js()
+    audit_frontend_html_js(graph)
 
     print("\n===========================================")
     print(f"Audit complete: {len(ERRORS)} error(s), {len(WARNINGS)} warning(s)")
