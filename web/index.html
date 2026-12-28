@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Biblia — Architektura Słowa | Graf Powiązań, Analiza i 15 Wydań</title>
   <meta name="description" content="Interaktywna analiza grafowa całej Biblii (341 528 powiązań), porównanie z literaturą światową, test kanonu na 85 księgach, audyt przekładów i czytnik w 15 wydaniach językowych." />
+  <meta property="og:title" content="Biblia — Architektura Słowa" />
+  <meta property="og:description" content="Graf 341 528 powiązań biblijnych, porównanie z literaturą światową, test kanonu (85 tekstów), audyt przekładów i czytnik w 15 wydaniach (w tym hebrajski i grecki oryginał)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://matuszg.github.io/biblia-architektura-slowa/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e8b86d'/%3E%3Cstop offset='1' stop-color='%23b7791f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M32 12 L37 27 L52 32 L37 37 L32 52 L27 37 L12 32 L27 27 Z' fill='%230b0f19'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap&subset=latin-ext,greek,hebrew" rel="stylesheet" />
@@ -113,6 +118,19 @@
         <p class="muted" data-i18n="exploreSub">Wybierz jeden z 9 modułów — wszystkie są darmowe i działają prosto w przeglądarce.</p>
       </div>
       <div id="homeModulesGrid" class="modules-grid"></div>
+
+      <div class="card featured-chain-card">
+        <div class="card-header" style="margin-bottom:8px">
+          <div>
+            <h3 data-i18n="dailyTitle">Werset i most dnia (ST ↔ NT)</h3>
+            <p class="muted" data-i18n="dailySub">Prawdziwe połączenie z 60 najwyżej ocenianych mostów między Starym a Nowym Testamentem.</p>
+          </div>
+          <div class="controls-row">
+            <button type="button" id="shuffleDailyBtn" class="btn-ghost btn-sm" data-i18n="btnShuffleDaily">🎲 Losuj inny</button>
+          </div>
+        </div>
+        <div id="dailyBridgeBox" class="daily-bridge-box"></div>
+      </div>
 
       <div class="card featured-chain-card">
         <div class="card-header" style="margin-bottom:8px">
@@ -303,6 +321,14 @@
           </div>
         </div>
 
+        <div class="reader-presets-row" id="readerPresets">
+          <span class="muted" style="font-size:0.76rem" data-i18n="presetsLabel">Szybkie zestawy:</span>
+          <button type="button" class="chip" data-preset="pl_en">PL + EN (KJV)</button>
+          <button type="button" class="chip" data-preset="pl_orig">PL + Hebr./Gr.</button>
+          <button type="button" class="chip" data-preset="pl_en_orig">3× PL + EN + Oryg.</button>
+          <button type="button" class="chip" data-preset="kjv_ylt">KJV vs. YLT (diff)</button>
+        </div>
+
         <div class="reader-lang-group">
           <label class="control lang-slot">
             <span data-i18n="langPrimary">1:</span>
@@ -381,6 +407,12 @@
             <button id="saveNoteBtn" class="btn-primary btn-sm" data-i18n="btnSaveNote">Zapisz notatkę</button>
           </div>
 
+          <div class="xref-filter-row" id="xrefFilterChips">
+            <button type="button" class="chip active" data-xfilter="all" data-i18n="xrefAll">Wszystkie</button>
+            <button type="button" class="chip" data-xfilter="OT" data-i18n="xrefOt">Tylko ST</button>
+            <button type="button" class="chip" data-xfilter="NT" data-i18n="xrefNt">Tylko NT</button>
+          </div>
+
           <div id="xrefList" class="xref-list"></div>
         </aside>
       </div>
@@ -392,6 +424,9 @@
         <h2 data-i18n="compTitle">Porównanie z literaturą światową</h2>
         <p class="muted" data-i18n="compIntro">
           Wszystkie 7 dzieł (120 segmentów każde) przeszło przez identyczny algorytm TF-IDF — bez ręcznych odsyłaczy biblijnych.
+        </p>
+        <p class="muted" style="margin-top:4px;font-size:0.8rem">
+          <span data-tip="tfidfTip">TF-IDF</span> · <span data-tip="lrMotifs">3-gramy ≥25%</span> · <span data-tip="graphDensity">Gęstość grafu</span>
         </p>
 
         <div class="takeaways-grid" id="compHighlight"></div>
@@ -568,7 +603,10 @@
               Wyselekcjonowane wędrówki tematyczne przez Stary i Nowy Testament. Odhaczaj przeczytane wersety — Twój postęp zapisuje się lokalnie w przeglądarce.
             </p>
           </div>
-          <span class="badge" id="studyProgressBadge">0 / 0</span>
+          <div class="controls-row">
+            <span class="badge" id="studyProgressBadge">0 / 0</span>
+            <button type="button" id="resetStudyBtn" class="btn-ghost btn-sm" data-i18n="btnResetStudy">Wyczyść postęp</button>
+          </div>
         </div>
         <div id="studyPathsGrid" class="study-paths-grid"></div>
       </div>

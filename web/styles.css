@@ -1113,6 +1113,61 @@ mark { background: rgba(232, 184, 109, 0.35); color: #fff; border-radius: 3px; p
   border-bottom-style: dotted;
   border-bottom-color: rgba(232, 184, 109, 0.72);
 }
+.reader-presets-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.xref-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.xref-filter-row .chip {
+  padding: 3px 10px;
+  font-size: 0.74rem;
+}
+
+.daily-bridge-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+}
+.daily-verse-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 13px 15px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.daily-verse-card:hover { border-color: var(--gold); background: var(--bg-card-hover); }
+.daily-verse-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.daily-verse-head strong { color: var(--gold); font-size: 0.92rem; }
+.daily-verse-text { font-family: var(--font-scripture); font-size: 0.9rem; color: #e2e8f0; line-height: 1.58; }
+.daily-bridge-mid {
+  text-align: center;
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.daily-bridge-mid span { display: block; font-size: 1.25rem; line-height: 1; margin-bottom: 2px; }
+@media (max-width: 760px) {
+  .daily-bridge-box { grid-template-columns: 1fr; }
+  .daily-bridge-mid span { transform: rotate(90deg); display: inline-block; margin-right: 6px; }
+}
+
 .global-tip {
   position: fixed;
   z-index: 150;

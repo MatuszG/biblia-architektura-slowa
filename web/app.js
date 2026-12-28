@@ -37,6 +37,14 @@ const I18N = {
     pillar3Text: "Pokazujemy też ograniczenia metody, kontrolę długości tekstu oraz miejsca, w których wśród biblistów trwa realny spór.",
     exploreTitle: "Od czego chcesz zacząć?",
     exploreSub: "Wybierz jeden z 9 modułów — wszystkie są darmowe i działają prosto w przeglądarce.",
+    dailyTitle: "Werset i most dnia (ST ↔ NT)",
+    dailySub: "Prawdziwe połączenie z 60 najwyżej ocenianych mostów między Starym a Nowym Testamentem.",
+    btnShuffleDaily: "🎲 Losuj inny",
+    presetsLabel: "Szybkie zestawy:",
+    xrefAll: "Wszystkie",
+    xrefOt: "Tylko ST",
+    xrefNt: "Tylko NT",
+    btnResetStudy: "Wyczyść postęp",
     chainTitle: "Przykład w 10 sekund: jedna nić przez 1 500 lat",
     chainSub: "Kliknij dowolny werset poniżej, aby otworzyć go równolegle po polsku, angielsku i w oryginale.",
     moreHow: "Jak dokładnie sprawdziliśmy te 85 tekstów?",
@@ -216,6 +224,14 @@ const I18N = {
     pillar3Text: "We disclose limitations, length controls, parallel-text removals, and passages where scholars genuinely disagree.",
     exploreTitle: "Where would you like to start?",
     exploreSub: "Pick any of the 9 modules — free, open-source, and running right in your browser.",
+    dailyTitle: "Daily Verse Bridge (OT ↔ NT)",
+    dailySub: "A real link from the top 60 highest-voted Old-to-New Testament bridges.",
+    btnShuffleDaily: "🎲 Shuffle",
+    presetsLabel: "Quick presets:",
+    xrefAll: "All",
+    xrefOt: "OT only",
+    xrefNt: "NT only",
+    btnResetStudy: "Reset progress",
     chainTitle: "10-second example: one thread across 1,500 years",
     chainSub: "Click any verse below to open it side-by-side in Polish, English, and the original text.",
     moreHow: "How exactly did we test these 85 texts?",
@@ -430,6 +446,8 @@ const state = {
   langSecondary: "en_kjv",
   langTertiary: "",
   diffMode: false,
+  xrefFilter: "all",
+  dailyBridgeIdx: -1,
   fontSizeRem: readStorage(STORAGE_KEYS.fontSize, 0.98),
   bookmarks: readStorage(STORAGE_KEYS.bookmarks, {}),
   notes: readStorage(STORAGE_KEYS.notes, {}),
@@ -656,6 +674,7 @@ function setupNavigation() {
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     if (e.key === "ArrowLeft") $("prevChapBtn").click();
     if (e.key === "ArrowRight") $("nextChapBtn").click();
+    if (e.key === "/") { e.preventDefault(); $("bibleSearchInput").focus(); }
   });
 }
 
@@ -1149,7 +1168,7 @@ function renderArcBookDetails(bIdx) {
       </div>
       <button class="btn-primary btn-sm" onclick="jumpToReader(${b.id}, 1, 1)">${t("readBookBtn")}</button>
     </div>
-    <p class="muted" style="margin-bottom:10px">${b.author} · <strong>${formatYear(b.year)}</strong> · ${b.chapters} ch. · ${fmt(b.verses)} v.</p>
+    <p class="muted" style="margin-bottom:10px">${b.author} · <strong>${formatYear(b.year)}</strong> · ${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
     <div class="chip-row">${topConns.map((c) => `<span class="badge" style="cursor:pointer" onclick="jumpToReader(${c.i}, 1, 1)">${bookName(c.i)}: ${fmt(c.cnt)}</span>`).join("")}</div>
   `;
 }
@@ -1375,7 +1394,7 @@ function renderNetworkSidebar(bIdx) {
   $("netBookMeta").innerHTML = `
     <div style="margin-bottom:8px"><span class="badge">${b.testament === "OT" ? t("ot") : t("nt")} · ${state.uiLang === "pl" ? b.category_pl : b.category_en}</span></div>
     <p>${b.author} · ${formatYear(b.year)}</p>
-    <p style="margin-top:3px">${b.chapters} ch. · ${fmt(b.verses)} v.</p>
+    <p style="margin-top:3px">${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
     <button class="btn-primary btn-sm" style="margin-top:10px;width:100%" onclick="jumpToReader(${bIdx}, 1, 1)">${t("readBookBtn")}</button>
   `;
   const conns = state.graph.book_matrix[bIdx]
@@ -1591,6 +1610,56 @@ function setupReaderControls() {
     renderReaderChapter();
   });
 
+  // Quick Reader Language Presets
+  document.querySelectorAll("#readerPresets .chip").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const p = btn.getAttribute("data-preset");
+      if (p === "pl_en") {
+        state.langPrimary = "pl_ubg"; state.langSecondary = "en_kjv"; state.langTertiary = ""; state.diffMode = false;
+      } else if (p === "pl_orig") {
+        state.langPrimary = "pl_ubg"; state.langSecondary = "orig_he_grc"; state.langTertiary = ""; state.diffMode = false;
+      } else if (p === "pl_en_orig") {
+        state.langPrimary = "pl_ubg"; state.langSecondary = "en_kjv"; state.langTertiary = "orig_he_grc"; state.diffMode = false;
+      } else if (p === "kjv_ylt") {
+        state.langPrimary = "en_kjv"; state.langSecondary = "en_ylt98"; state.langTertiary = ""; state.diffMode = true;
+      }
+      $("langPrimary").value = state.langPrimary;
+      $("langSecondary").value = state.langSecondary;
+      $("langTertiary").value = state.langTertiary;
+      $("diffModeToggle").checked = state.diffMode;
+      await renderReaderChapter();
+      await selectVerseInReader(state.readerSelectedVerse, false);
+      renderHubsAndProphecies();
+    });
+  });
+
+  // Cross-reference OT/NT filter chips
+  document.querySelectorAll("#xrefFilterChips .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#xrefFilterChips .chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.xrefFilter = btn.getAttribute("data-xfilter");
+      selectVerseInReader(state.readerSelectedVerse, false);
+    });
+  });
+
+  $("shuffleDailyBtn").addEventListener("click", () => {
+    const len = state.graph?.top_cross_testament?.length || 1;
+    state.dailyBridgeIdx = (state.dailyBridgeIdx + 1 + Math.floor(Math.random() * Math.max(len - 2, 1))) % len;
+    renderDailyBridge();
+  });
+
+  $("resetStudyBtn").addEventListener("click", () => {
+    if (Object.keys(state.studyDone).length === 0) return;
+    const msg = state.uiLang === "pl" ? "Czy na pewno wyczyścić cały postęp ścieżek nauki?" : "Clear all study path progress?";
+    if (window.confirm(msg)) {
+      state.studyDone = {};
+      writeStorage(STORAGE_KEYS.study, state.studyDone);
+      renderStudyPaths();
+      showToast(state.uiLang === "pl" ? "Postęp wyczyszczony." : "Progress cleared.");
+    }
+  });
+
   const onLangChange = async () => {
     state.langPrimary = $("langPrimary").value;
     state.langSecondary = $("langSecondary").value;
@@ -1703,7 +1772,8 @@ function renderBookmarksDrawer() {
 function exportNotesMarkdown() {
   const keys = Array.from(new Set([...Object.keys(state.bookmarks), ...Object.keys(state.notes)]));
   if (keys.length === 0) { showToast(state.uiLang === "pl" ? "Brak notatek do eksportu." : "No notes to export."); return; }
-  const lines = ["# Moje Notatki Biblijne\n"];
+  const isPl = state.uiLang === "pl";
+  const lines = [isPl ? "# Moje Notatki Biblijne\n" : "# My Bible Study Notes\n"];
   keys.forEach((k) => {
     const [b, c, v] = k.split(":").map(Number);
     lines.push(`## ${bookName(b)} ${c}:${v}`);
@@ -1713,7 +1783,7 @@ function exportNotesMarkdown() {
   const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "biblia-notatki.md";
+  a.download = isPl ? "biblia-notatki.md" : "bible-study-notes.md";
   a.click();
   URL.revokeObjectURL(a.href);
 }
@@ -1788,12 +1858,15 @@ async function selectVerseInReader(vNum, updateHash = true) {
   }
 
   const xrefs = await loadBookXrefs(state.readerBook);
-  const links = xrefs[`${state.readerChap}:${vNum}`] || [];
+  const allLinks = xrefs[`${state.readerChap}:${vNum}`] || [];
+  const links = state.xrefFilter === "all"
+    ? allLinks
+    : allLinks.filter(([tb]) => state.graph.books[tb].testament === state.xrefFilter);
   const curBook = state.graph.books[state.readerBook];
   const curText = getVerseText(state.langPrimary, state.readerBook, state.readerChap, vNum);
 
   $("xrefTitle").textContent = `${bookName(state.readerBook)} ${state.readerChap}:${vNum}`;
-  $("xrefCountBadge").textContent = String(links.length);
+  $("xrefCountBadge").textContent = state.xrefFilter === "all" ? String(allLinks.length) : `${links.length} / ${allLinks.length}`;
   $("xrefSelectedVerse").innerHTML = `<strong style="color:#e8b86d">${bookName(state.readerBook)} ${state.readerChap}:${vNum}</strong><br/>${escapeHtml(curText)}`;
 
   if (links.length === 0) {
@@ -2218,7 +2291,7 @@ function renderStudyPaths() {
       if (isDone) doneSteps++;
       return `
         <div class="study-step ${isDone ? "done" : ""}">
-          <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleStudyStep('${sid}', this.checked)" aria-label="Zakończ krok" />
+          <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleStudyStep('${sid}', this.checked)" aria-label="${isPl ? "Zakończ krok" : "Complete step"}" />
           <div class="study-step-body" onclick="jumpToReader(${st.b}, ${st.c}, ${st.v})">
             <strong>${bookName(st.b)} ${st.c}:${st.v}</strong> — ${isPl ? st.note_pl : st.note_en}
           </div>
@@ -2324,16 +2397,25 @@ function renderMethodology() {
     ? `<span data-tip="modularity">Modularność:</span> <strong>${cm.modularity}</strong> · <span data-tip="nmiTip">NMI</span> (gatunek): <strong>${cm.nmi_genre}</strong> · NMI (księga): <strong>${cm.nmi_book}</strong> · NMI (Testament): <strong>${cm.nmi_testament}</strong>`
     : `<span data-tip="modularity">Modularity:</span> <strong>${cm.modularity}</strong> · <span data-tip="nmiTip">NMI</span> (genre): <strong>${cm.nmi_genre}</strong> · NMI (book): <strong>${cm.nmi_book}</strong> · NMI (Testament): <strong>${cm.nmi_testament}</strong>`;
 
+  const genrePl = {
+    "Historical": "Historyczne",
+    "Wisdom & Poetry": "Mądrościowe i poetyckie",
+    "Gospels": "Ewangelie",
+    "Major Prophets": "Prorocy Więksi",
+    "Pentateuch": "Pięcioksiąg",
+    "Apocalypse": "Apokalipsa",
+  };
   $("louvainList").innerHTML = cm.top.map((c, idx) => {
     const booksStr = c.top_books.map((tb) => `${bookName(tb.b)} (${tb.chapters})`).join(", ");
     const isMix = c.ot_share > 0.1 && c.ot_share < 0.9;
+    const gLabel = isPl ? (genrePl[c.top_genre_en] || c.top_genre_en) : c.top_genre_en;
     return `
       <div class="conn-item" style="${isMix ? "border-color:rgba(168,85,247,0.55);background:rgba(168,85,247,0.08)" : ""}">
         <div>
-          <strong>#${idx + 1} · ${c.top_genre_en}</strong> <span class="muted">(${c.size} ch. · ${isPl ? "ST:" : "OT:"} ${Math.round(c.ot_share * 100)}%)</span>
+          <strong>#${idx + 1} · ${gLabel}</strong> <span class="muted">(${c.size} ${isPl ? "rozdz." : "ch."} · ${isPl ? "ST:" : "OT:"} ${Math.round(c.ot_share * 100)}%)</span>
           <div class="muted" style="font-size:0.75rem">${booksStr}</div>
         </div>
-        ${isMix ? `<span class="badge" style="color:#d8b4fe;border-color:rgba(168,85,247,0.5)">ST+NT</span>` : ""}
+        ${isMix ? `<span class="badge" style="color:#d8b4fe;border-color:rgba(168,85,247,0.5)">${isPl ? "ST+NT" : "OT+NT"}</span>` : ""}
       </div>`;
   }).join("");
 
@@ -2442,6 +2524,31 @@ function renderHome() {
       <span>${isPl ? s.hintPl : s.hintEn}</span>
     </div>${i < chain.length - 1 ? `<span class="chain-arrow">→</span>` : ""}
   `).join("");
+  renderDailyBridge();
+}
+
+function renderDailyBridge() {
+  const list = state.graph?.top_cross_testament;
+  if (!list || list.length === 0) return;
+  if (state.dailyBridgeIdx < 0) {
+    const d = new Date();
+    state.dailyBridgeIdx = (d.getFullYear() * 366 + d.getMonth() * 31 + d.getDate()) % list.length;
+  }
+  const item = list[state.dailyBridgeIdx % list.length];
+  const [ob, oc, ov] = item.ot, [nb, nc, nv] = item.nt;
+  const lang = state.uiLang === "pl" ? "pl_ubg" : "en_kjv";
+  const otTxt = getVerseText(lang, ob, oc, ov);
+  const ntTxt = getVerseText(lang, nb, nc, nv);
+  $("dailyBridgeBox").innerHTML = `
+    <div class="daily-verse-card" onclick="jumpToReader(${ob}, ${oc}, ${ov})">
+      <div class="daily-verse-head"><strong>${bookName(ob)} ${oc}:${ov}</strong><span class="tag-ot">${t("ot")}</span></div>
+      <div class="daily-verse-text">${escapeHtml(otTxt)}</div>
+    </div>
+    <div class="daily-bridge-mid"><span>⇄</span>~${item.years_apart} ${t("yearsApart")}<br/><small class="muted">★ ${item.votes}</small></div>
+    <div class="daily-verse-card" onclick="jumpToReader(${nb}, ${nc}, ${nv})">
+      <div class="daily-verse-head"><strong>${bookName(nb)} ${nc}:${nv}</strong><span class="tag-nt">${t("nt")}</span></div>
+      <div class="daily-verse-text">${escapeHtml(ntTxt)}</div>
+    </div>`;
 }
 
 function renderHelpModal() {
@@ -2566,6 +2673,10 @@ const TIPS = {
     pl: ["Wszystkie powtarzające się 3-gramy", "Liczba rzadkich 3-wyrazowych fraz występujących w co najmniej 2 segmentach (niezależnie od odległości) na 100 tys. słów."],
     en: ["All recurring 3-grams", "Rare 3-word phrases appearing in 2+ segments (at any distance) per 100k words."],
   },
+  tfidfTip: {
+    pl: ["Algorytm TF-IDF", "Klasyczna metoda statystyczna ważąca słowa charakterystyczne dla danego fragmentu (pomija pospolite spójniki i zaimki). Dzięki niej porównujemy Biblię z innymi książkami w 100% automatycznie."],
+    en: ["TF-IDF algorithm", "Standard statistical weighting highlighting words distinctive to each passage (ignoring common filler words). Lets us compare the Bible with other works 100% automatically."],
+  },
   obsShuffle: {
     pl: ["Współczynnik obs / shuffle", "Stosunek motywów długodystansowych w prawdziwej kolejności tekstu do losowego przetasowania 120 segmentów. Wartość ~0,12 (antologia kontrolna) oznacza osobne, niepowiązane bloki różnych autorów."],
     en: ["obs / shuffle ratio", "Long-range motifs in actual text order divided by randomly shuffled 120 segments. Near ~0.12 (control anthology) indicates separate, unrelated author blocks."],
@@ -2608,6 +2719,15 @@ function setupGlobalTooltips() {
   });
   document.addEventListener("focusout", (e) => {
     if (e.target.closest?.("[data-tip]")) hide();
+  });
+  // Touch / click toggle for mobile users (skip buttons so chips still filter cleanly)
+  document.addEventListener("click", (e) => {
+    const tEl = e.target.closest?.("[data-tip]");
+    if (tEl && tEl.tagName !== "BUTTON") {
+      show(tEl);
+    } else if (!tEl) {
+      hide();
+    }
   });
   // Make all [data-tip] elements keyboard-focusable without overriding buttons
   document.querySelectorAll("[data-tip]").forEach((el) => {
