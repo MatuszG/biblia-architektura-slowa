@@ -24,6 +24,7 @@
       <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">Graf 66 Ksiąg</button>
       <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik Wielojęzyczny</button>
       <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie z Książkami</button>
+      <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu (Apokryfy)</button>
       <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Proroctwa i Węzły</button>
     </nav>
 
@@ -251,7 +252,81 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: PROPHECIES & HUBS ==================== -->
+    <!-- ==================== TAB 5: CANON TEST (APOCRYPHA) ==================== -->
+    <section id="tab-canon" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="canonTitle">Eksperyment Kanonu: Co się stanie, gdy dodamy apokryfy?</h2>
+        <p class="muted" data-i18n="canonIntro">
+          Przeprowadziliśmy test nienadzorowany (TF-IDF po normalizacji archaizmów, 81 ksiąg we wspólnej przestrzeni 40 664 pojęć): do 66 ksiąg kanonu wstrzyknęliśmy oddzielnie <strong>księgi deuterokanoniczne (ST / Septuaginta)</strong>, <strong>1 Księgę Henocha</strong> oraz <strong>7 odrzuconych ewangelii gnostyckich i apokryficznych NT</strong> (Ewangelia Tomasza, Filipa, Prawdy, Marii, Apokryf Jana, Dzieciństwa Tomasza, Piotra).
+        </p>
+
+        <div class="comp-highlight-box" id="canonHighlight"></div>
+
+        <div class="table-wrap">
+          <table class="comp-table" id="canonScenarioTable">
+            <thead>
+              <tr>
+                <th data-i18n="thScenario">Scenariusz eksperymentu</th>
+                <th data-i18n="thBooksCnt">Księgi</th>
+                <th data-i18n="thMeanSim">Średnia spójność</th>
+                <th data-i18n="thGraphDens">Gęstość grafu</th>
+                <th data-i18n="thOtNtBridge">Most ST ↔ NT</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-grid-2">
+        <div class="card">
+          <h3 data-i18n="canonMapTitle">Mapa semantyczna 81 ksiąg (PCA / SVD 2D)</h3>
+          <p class="muted" data-i18n="canonMapDesc">
+            Najedź na dowolny punkt, aby zobaczyć jego dopasowanie do kanonu (Z-score) i najbliższe księgi biblijne. Zwróć uwagę, jak gnostyckie apokryfy NT (czerwone) odstają od głównego rdzenia Biblii.
+          </p>
+          <div class="canvas-wrap canon-map-wrap" style="margin-top:12px">
+            <canvas id="canonMapCanvas"></canvas>
+            <div id="canonTooltip" class="tooltip hidden"></div>
+          </div>
+          <div class="arc-legend">
+            <span><i class="dot" style="background:#f59e0b"></i> <span data-i18n="legCanonOt">Kanon ST (39)</span></span>
+            <span><i class="dot" style="background:#38bdf8"></i> <span data-i18n="legCanonNt">Kanon NT (27)</span></span>
+            <span><i class="dot" style="background:#10b981"></i> <span data-i18n="legDeutero">Deuterokanoniczne + Henoch (8)</span></span>
+            <span><i class="dot" style="background:#ef4444"></i> <span data-i18n="legGnostic">Apokryfy NT / Gnostyckie (7)</span></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="gospelShowdownTitle">4 Ewangelie Kanoniczne vs. 7 Odrzuconych Ewangelii</h3>
+          <p class="muted" data-i18n="gospelShowdownDesc">
+            Porównanie zakorzenienia w całym kanonie (oraz więzi ze Starym Testamentem). Kanoniczne Ewangelie są głęboko wplecione w ST; gnostyckie apokryfy tracą tę więź i wykazują ujemny Z-score.
+          </p>
+          <div id="gospelShowdownChart" class="bar-chart"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="apoDetailTitle">Szczegółowy raport wszystkich 15 ksiąg pozakanonicznych</h3>
+        <div class="table-wrap">
+          <table class="comp-table" id="apoDetailTable">
+            <thead>
+              <tr>
+                <th data-i18n="thBook">Księga</th>
+                <th data-i18n="thGroup">Grupa</th>
+                <th data-i18n="thEra">Epoka</th>
+                <th data-i18n="thCanonFit">Spójność z kanonem</th>
+                <th data-i18n="thZscore">Z-score (σ)</th>
+                <th data-i18n="thOtFit">Więź ze ST</th>
+                <th data-i18n="thNeighbors">Najbliższe księgi w kanonie</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PROPHECIES & HUBS ==================== -->
     <section id="tab-hubs" class="tab-panel">
       <div class="info-grid-2">
         <div class="card">

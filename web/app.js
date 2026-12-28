@@ -8,7 +8,31 @@ const I18N = {
     tabNetwork: "Graf 66 Ksiąg",
     tabReader: "Czytnik Wielojęzyczny",
     tabCompare: "Porównanie z Książkami",
+    tabCanon: "Test Kanonu (Apokryfy)",
     tabHubs: "Proroctwa i Węzły",
+    canonTitle: "Eksperyment Kanonu: Co się stanie, gdy dodamy apokryfy?",
+    canonIntro: "Przeprowadziliśmy test nienadzorowany (TF-IDF po normalizacji archaizmów, 81 ksiąg we wspólnej przestrzeni 40 664 pojęć): do 66 ksiąg kanonu wstrzyknęliśmy oddzielnie księgi deuterokanoniczne (ST / Septuaginta), 1 Księgę Henocha oraz 7 odrzuconych ewangelii gnostyckich i apokryficznych NT.",
+    thScenario: "Scenariusz eksperymentu",
+    thBooksCnt: "Księgi",
+    thMeanSim: "Średnia spójność",
+    thGraphDens: "Gęstość grafu",
+    thOtNtBridge: "Most ST ↔ NT",
+    canonMapTitle: "Mapa semantyczna 81 ksiąg (PCA / SVD 2D)",
+    canonMapDesc: "Najedź na dowolny punkt, aby zobaczyć jego dopasowanie do kanonu (Z-score) i najbliższe księgi biblijne. Zwróć uwagę, jak gnostyckie apokryfy NT (czerwone) odstają od głównego rdzenia Biblii.",
+    legCanonOt: "Kanon ST (39)",
+    legCanonNt: "Kanon NT (27)",
+    legDeutero: "Deuterokanoniczne + Henoch (8)",
+    legGnostic: "Apokryfy NT / Gnostyckie (7)",
+    gospelShowdownTitle: "4 Ewangelie Kanoniczne vs. 7 Odrzuconych Ewangelii",
+    gospelShowdownDesc: "Porównanie zakorzenienia w całym kanonie (oraz więzi ze Starym Testamentem). Kanoniczne Ewangelie są głęboko wplecione w ST; gnostyckie apokryfy tracą tę więź i wykazują ujemny Z-score.",
+    apoDetailTitle: "Szczegółowy raport wszystkich 15 ksiąg pozakanonicznych",
+    thBook: "Księga",
+    thGroup: "Grupa",
+    thEra: "Epoka",
+    thCanonFit: "Spójność z kanonem",
+    thZscore: "Z-score (σ)",
+    thOtFit: "Więź ze ST",
+    thNeighbors: "Najbliższe księgi w kanonie",
     loadingData: "Ładowanie danych grafu biblijnego i analiz...",
     arcTitle: "Tęcza Powiązań Biblijnych (1 189 rozdziałów)",
     arcDesc: "Każdy łuk łączy dwa rozdziały posiadające wzajemne odsyłacze (cytaty, aluzje, proroctwa). Kolor łuku odpowiada odległości między księgami. Kliknij dowolną księgę na dole, aby odizolować jej sieć powiązań lub przejść do tekstu.",
@@ -73,7 +97,31 @@ const I18N = {
     tabNetwork: "66-Book Graph",
     tabReader: "Multilingual Reader",
     tabCompare: "Book Comparison",
+    tabCanon: "Canon Test (Apocrypha)",
     tabHubs: "Prophecies & Hubs",
+    canonTitle: "Canon Stress-Test: What Happens When We Inject Apocrypha?",
+    canonIntro: "Using an unsupervised TF-IDF space (40,664 shared terms after normalizing archaic forms across 81 texts), we injected Deuterocanonical OT books (Septuagint), 1 Enoch, and 7 rejected Gnostic & NT Apocryphal Gospels into the 66-book Bible graph.",
+    thScenario: "Experiment Scenario",
+    thBooksCnt: "Books",
+    thMeanSim: "Mean Cohesion",
+    thGraphDens: "Graph Density",
+    thOtNtBridge: "OT ↔ NT Bridge",
+    canonMapTitle: "2D Semantic Map of 81 Books (PCA / SVD)",
+    canonMapDesc: "Hover over any point to inspect its Canon Z-score and nearest canonical neighbors. Notice how rejected Gnostic NT Gospels (red) drift outside the biblical core.",
+    legCanonOt: "Canon OT (39)",
+    legCanonNt: "Canon NT (27)",
+    legDeutero: "Deuterocanonical + Enoch (8)",
+    legGnostic: "Gnostic / NT Apocrypha (7)",
+    gospelShowdownTitle: "4 Canonical Gospels vs. 7 Rejected Gospels",
+    gospelShowdownDesc: "Comparing overall canonical cohesion and Old Testament rootedness. Canonical Gospels integrate deeply with the OT; Gnostic apocrypha consistently score negative Z-scores.",
+    apoDetailTitle: "Detailed Report of All 15 Extra-Canonical Books",
+    thBook: "Book",
+    thGroup: "Group",
+    thEra: "Era",
+    thCanonFit: "Canon Cohesion",
+    thZscore: "Z-score (σ)",
+    thOtFit: "OT Bridge",
+    thNeighbors: "Nearest Canonical Neighbors",
     loadingData: "Loading Bible graph and analysis datasets...",
     arcTitle: "Bible Cross-Reference Rainbow (1,189 Chapters)",
     arcDesc: "Each arc connects two chapters linked by quotations, allusions, or fulfilled prophecy. Arc color reflects distance across Scripture. Click any book bar at the bottom to isolate its network or jump to reading.",
@@ -150,6 +198,7 @@ const state = {
   uiLang: "pl",
   graph: null,
   comparison: null,
+  canonTest: null,
   editions: [],
   biblesCache: {},      // code -> 66-book array
   xrefsCache: {},       // bookIdx -> { "c:v": [[tb,tc,tv,votes], ...] }
@@ -199,6 +248,7 @@ function applyUiLang() {
     renderNetworkSidebar(state.netSelectedBook);
     renderReaderChapter();
     renderComparison();
+    renderCanonTest();
     renderHubsAndProphecies();
   }
 }
@@ -232,14 +282,16 @@ function getVerseText(code, bIdx, chap, verse) {
 // ==================== INITIALIZATION ====================
 async function init() {
   try {
-    const [graphRes, compRes, edRes] = await Promise.all([
+    const [graphRes, compRes, edRes, canonRes] = await Promise.all([
       fetch("data/bible_graph.json"),
       fetch("data/comparison.json"),
       fetch("data/editions.json"),
+      fetch("data/canon_test.json"),
     ]);
     state.graph = await graphRes.json();
     state.comparison = await compRes.json();
     state.editions = await edRes.json();
+    state.canonTest = await canonRes.json();
 
     // Preload Polish + English KJV for instant reader & hub previews
     await Promise.all([
@@ -261,6 +313,8 @@ async function init() {
     renderTopoStats();
     drawArcDiagram();
     renderComparison();
+    renderCanonTest();
+    setupCanonMapHover();
     renderHubsAndProphecies();
     renderReaderChapter();
     selectVerseInReader(1);
@@ -286,6 +340,7 @@ function setupNavigation() {
   window.addEventListener("resize", () => {
     drawArcDiagram();
     drawNetworkGraph();
+    drawCanonMap();
   });
 }
 
@@ -297,6 +352,7 @@ function switchTab(tabName) {
     p.classList.toggle("active", p.id === `tab-${tabName}`);
   });
   if (tabName === "arc") setTimeout(drawArcDiagram, 30);
+  if (tabName === "canon") setTimeout(drawCanonMap, 30);
   if (tabName === "network") {
     setTimeout(() => {
       drawNetworkGraph();
@@ -1074,7 +1130,191 @@ function renderComparison() {
   });
 }
 
-// ==================== TAB 5: PROPHECIES & HUBS ====================
+// ==================== TAB 5: CANON TEST (APOCRYPHA) ====================
+let canonPoints = [];
+
+function renderCanonTest() {
+  if (!state.canonTest) return;
+  const isPl = state.uiLang === "pl";
+  const s = state.canonTest.summary;
+  const scs = state.canonTest.scenarios;
+  const scGnostic = scs[3];
+  const scDeutero = scs[1];
+
+  $("canonHighlight").innerHTML = isPl
+    ? `<strong>Wynik eksperymentu — wyraźny podział na dwie grupy:</strong><br/>
+       1. <strong>Odrzucone Ewangelie Gnostyckie i Apokryfy NT (7 tekstów):</strong> każda z nich ma <strong>ujemny Z-score</strong> (od <code>-0.55σ</code> aż do <code>-3.44σ</code> dla <em>Apokryfu Jana</em>). Wstrzyknięcie ich do kanonu <strong>obniża gęstość grafu Biblii o ${scGnostic.delta_dens_pct}%</strong>, spójność o <strong>${scGnostic.delta_sim_pct}%</strong> i osłabia most ST ↔ NT o <strong>${scGnostic.delta_ot_nt_pct}%</strong>. Średnia więź 4 Ewangelii kanonicznych ze Starym Testamentem (${(s.gospels_canon_ot_avg*100).toFixed(2)}%) jest ponad <strong>2,3× silniejsza</strong> niż średnia apokryfów NT (${(s.gnostic_ot_avg*100).toFixed(2)}%).<br/>
+       2. <strong>Księgi Deuterokanoniczne ST (Septuaginta) i 1 Henoch:</strong> jako autentyczna literatura żydowska epoki Drugiej Świątyni dzielą słownictwo i teologię ST, dlatego nie rozbijają grafu (${scDeutero.delta_sim_pct >= 0 ? "+" : ""}${scDeutero.delta_sim_pct}% spójności) — co historycznie wyjaśnia, dlaczego były obecne w Septuagincie (kanon katolicki i prawosławny), podczas gdy ewangelie gnostyckie zostały odrzucone przez całe chrześcijaństwo.`
+    : `<strong>Experiment Finding — A Sharp Divide Between Two Groups:</strong><br/>
+       1. <strong>Rejected Gnostic & NT Apocryphal Gospels (7 texts):</strong> every single one scores a <strong>negative Z-score</strong> (from <code>-0.55σ</code> down to <code>-3.44σ</code> for the <em>Apocryphon of John</em>). Injecting them <strong>drops Bible graph density by ${scGnostic.delta_dens_pct}%</strong>, lowers mean cohesion by <strong>${scGnostic.delta_sim_pct}%</strong>, and weakens the OT ↔ NT bridge by <strong>${scGnostic.delta_ot_nt_pct}%</strong>. The 4 Canonical Gospels' link to the Old Testament (${(s.gospels_canon_ot_avg*100).toFixed(2)}%) is over <strong>2.3× stronger</strong> than the rejected NT gospels (${(s.gnostic_ot_avg*100).toFixed(2)}%).<br/>
+       2. <strong>Deuterocanonical OT Books (Septuagint) & 1 Enoch:</strong> as authentic Second Temple Jewish literature, they share OT vocabulary and theology (${scDeutero.delta_sim_pct >= 0 ? "+" : ""}${scDeutero.delta_sim_pct}% cohesion) — explaining why they circulated in the Septuagint (Catholic/Orthodox canons), whereas Gnostic gospels were universally rejected by early Christianity.`;
+
+  const fmtDelta = (val) => {
+    if (val === 0) return `<span class="delta-neu">0.0%</span>`;
+    const cls = val > 0 ? "delta-pos" : "delta-neg";
+    return `<span class="${cls}">${val > 0 ? "+" : ""}${val}%</span>`;
+  };
+
+  $("canonScenarioTable").querySelector("tbody").innerHTML = scs.map((sc, i) => {
+    const rowCls = i === 0 ? "bible-row" : (i === 3 ? "ctrl-row" : "");
+    return `
+      <tr class="${rowCls}">
+        <td>${isPl ? sc.name_pl : sc.name_en}</td>
+        <td>${sc.book_count}</td>
+        <td>${(sc.mean_sim * 100).toFixed(2)}% ${i > 0 ? `(${fmtDelta(sc.delta_sim_pct)})` : ""}</td>
+        <td>${(sc.graph_density * 100).toFixed(1)}% ${i > 0 ? `(${fmtDelta(sc.delta_dens_pct)})` : ""}</td>
+        <td>${(sc.ot_nt_bridge * 100).toFixed(2)}% ${i > 0 ? `(${fmtDelta(sc.delta_ot_nt_pct)})` : ""}</td>
+      </tr>
+    `;
+  }).join("");
+
+  // Gospel Showdown Bar Chart
+  const gospels = state.canonTest.gospel_compare;
+  const maxG = Math.max(...gospels.map((g) => g.sim_canon));
+  $("gospelShowdownChart").innerHTML = gospels.map((g) => {
+    const isCanon = g.group === "canon_nt";
+    const pct = (g.sim_canon / maxG) * 100;
+    return `
+      <div class="bar-row">
+        <div class="bar-meta">
+          <span>${isCanon ? "✦ " : ""}${isPl ? g.name_pl : g.name_en}</span>
+          <span>
+            <strong style="color:${isCanon ? "#fbbf24" : "#f87171"}">${(g.sim_canon * 100).toFixed(2)}%</strong>
+            <small class="muted"> (${isPl ? "ST:" : "OT:"} ${(g.sim_ot * 100).toFixed(1)}% · ${g.z_score >= 0 ? "+" : ""}${g.z_score}σ)</small>
+          </span>
+        </div>
+        <div class="bar-track"><div class="bar-fill ${isCanon ? "is-bible" : "is-ctrl"}" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join("");
+
+  // Detailed 15 Extra-Canonical Books Table
+  const extras = state.canonTest.books.slice(66);
+  $("apoDetailTable").querySelector("tbody").innerHTML = extras.map((b) => {
+    const isGnostic = b.group === "nt_apocrypha";
+    const zCls = b.z_score < 0 ? "delta-neg" : "delta-pos";
+    const nbs = b.top_canon_neighbors.map((n) => `${isPl ? n.pl : n.en} (${(n.sim * 100).toFixed(0)}%)`).join(", ");
+    return `
+      <tr class="${isGnostic ? "ctrl-row" : ""}">
+        <td><strong>${isPl ? b.name_pl : b.name_en}</strong></td>
+        <td><span class="muted">${isPl ? b.group_label_pl : b.group_label_en}</span></td>
+        <td><span class="muted">${b.era}</span></td>
+        <td>${(b.sim_canon * 100).toFixed(2)}%</td>
+        <td><span class="${zCls}">${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</span></td>
+        <td>${(b.sim_ot * 100).toFixed(2)}%</td>
+        <td><small class="muted">${nbs}</small></td>
+      </tr>
+    `;
+  }).join("");
+
+  drawCanonMap();
+}
+
+function drawCanonMap() {
+  const canvas = $("canonMapCanvas");
+  if (!canvas || !state.canonTest) return;
+  const wrap = canvas.parentElement;
+  const W = wrap.clientWidth;
+  const H = wrap.clientHeight;
+  if (W === 0 || H === 0) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, W, H);
+
+  const pad = 34;
+  const books = state.canonTest.books;
+  const isPl = state.uiLang === "pl";
+
+  // Subtle axes
+  ctx.strokeStyle = "rgba(148,163,184,0.14)";
+  ctx.beginPath();
+  ctx.moveTo(pad, H / 2); ctx.lineTo(W - pad, H / 2);
+  ctx.moveTo(W / 2, pad); ctx.lineTo(W / 2, H - pad);
+  ctx.stroke();
+
+  const colors = {
+    canon_ot: "#f59e0b",
+    canon_nt: "#38bdf8",
+    deutero: "#10b981",
+    ot_apocrypha: "#10b981",
+    nt_apocrypha: "#ef4444",
+  };
+
+  canonPoints = books.map((b) => ({
+    b,
+    px: pad + ((b.x + 1) / 2) * (W - pad * 2),
+    py: pad + ((1 - b.y) / 2) * (H - pad * 2),
+  }));
+
+  canonPoints.forEach(({ b, px, py }) => {
+    const col = colors[b.group] || "#fff";
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    if (b.group === "nt_apocrypha") {
+      ctx.moveTo(px, py - 6.5);
+      ctx.lineTo(px + 6, py + 5);
+      ctx.lineTo(px - 6, py + 5);
+      ctx.closePath();
+      ctx.fill();
+    } else if (b.group === "deutero" || b.group === "ot_apocrypha") {
+      ctx.moveTo(px, py - 5.5);
+      ctx.lineTo(px + 5.5, py);
+      ctx.lineTo(px, py + 5.5);
+      ctx.lineTo(px - 5.5, py);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (b.group === "nt_apocrypha" || b.idx === 0 || b.idx === 18 || b.idx === 39 || b.idx === 42 || b.idx === 65) {
+      ctx.font = b.group === "nt_apocrypha" ? "bold 9.5px Inter, sans-serif" : "9px Inter, sans-serif";
+      ctx.fillStyle = b.group === "nt_apocrypha" ? "#fca5a5" : "#cbd5e1";
+      ctx.textAlign = "left";
+      const lbl = (isPl ? b.name_pl : b.name_en).replace(" (Gnostycka)", "").replace(" (Gnostic)", "").replace(" (Apokryf)", "");
+      ctx.fillText(lbl, px + 7, py + 3);
+    }
+  });
+}
+
+function setupCanonMapHover() {
+  const canvas = $("canonMapCanvas");
+  const tooltip = $("canonTooltip");
+  if (!canvas) return;
+  canvas.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let best = null;
+    let bestD = 144;
+    for (const p of canonPoints) {
+      const d = (mx - p.px) ** 2 + (my - p.py) ** 2;
+      if (d < bestD) { bestD = d; best = p; }
+    }
+    if (best) {
+      const b = best.b;
+      const isPl = state.uiLang === "pl";
+      tooltip.classList.remove("hidden");
+      tooltip.style.left = Math.min(mx + 14, rect.width - 230) + "px";
+      tooltip.style.top = Math.max(my - 64, 10) + "px";
+      tooltip.innerHTML = `
+        <strong style="color:#e8b86d">${isPl ? b.name_pl : b.name_en}</strong><br/>
+        <span style="color:#94a3b8">${isPl ? b.group_label_pl : b.group_label_en} · ${b.era}</span><br/>
+        <span>${isPl ? "Spójność:" : "Cohesion:"} <strong>${(b.sim_canon * 100).toFixed(2)}%</strong> (${b.z_score >= 0 ? "+" : ""}${b.z_score}σ)</span>
+      `;
+    } else {
+      tooltip.classList.add("hidden");
+    }
+  });
+  canvas.addEventListener("mouseleave", () => tooltip.classList.add("hidden"));
+}
+
+// ==================== TAB 6: PROPHECIES & HUBS ====================
 function renderHubsAndProphecies() {
   const isPl = state.uiLang === "pl";
   const lang = state.langPrimary;

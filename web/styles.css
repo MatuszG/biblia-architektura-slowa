@@ -368,6 +368,24 @@ input[type="range"] {
   height: 620px;
 }
 
+.canon-map-wrap {
+  height: 410px;
+}
+
+.delta-pos {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.delta-neg {
+  color: #f87171;
+  font-weight: 600;
+}
+
+.delta-neu {
+  color: #94a3b8;
+}
+
 canvas {
   display: block;
   width: 100%;
