@@ -1,8 +1,21 @@
-// Biblia — Architektura Słowa (v2)
-// 8-tab interactive Bible graph, literature benchmark, 85-book canon test, 18-case translation audit & 15-language reader
+// Biblia — Architektura Słowa (v5)
+// 10-panel interactive Bible graph, literature benchmark, 85-book canon test, 18-case translation audit & 15-language reader
 
 const I18N = {
   pl: {
+    docTitle: "Biblia — Architektura Słowa | Graf Powiązań, Analiza i 15 Wydań",
+    skipToMain: "Przejdź do treści",
+    ariaBrand: "Strona główna",
+    ariaHelp: "O projekcie i pomoc",
+    ariaMainNav: "Kategorie główne",
+    ariaSubNav: "Widoki w kategorii",
+    ariaSearchScope: "Zakres wyszukiwania",
+    ariaBookSelect: "Wybierz księgę",
+    ariaChapSelect: "Wybierz rozdział",
+    presetPlOrig: "PL + Hebr./Gr.",
+    presetPlEnOrig: "3× PL + EN + Oryg.",
+    loadingEdition: "Ładowanie wybranego wydania Biblii...",
+    missingVerseNotice: "Brak odpowiednika (inna numeracja w tym wydaniu)",
     appTitle: "Biblia — Architektura Słowa",
     appSubtitle: "341 528 powiązań · 85 ksiąg w teście kanonu · 15 wydań",
     tabStart: "Start",
@@ -47,13 +60,12 @@ const I18N = {
     btnResetStudy: "Wyczyść postęp",
     chainTitle: "Przykład w 10 sekund: jedna nić przez 1 500 lat",
     chainSub: "Kliknij dowolny werset poniżej, aby otworzyć go równolegle po polsku, angielsku i w oryginale.",
-    moreHow: "Jak dokładnie sprawdziliśmy te 85 tekstów?",
     helpTitle: "O projekcie — szybko i konkretnie",
     helpTabAbout: "O projekcie",
     helpTabGlossary: "Słownik pojęć (prostym językiem)",
     glossaryTitle: "Słownik pojęć — prostym językiem",
     glossarySub: "Nie musisz być programistą ani statystykiem. Każde użyte na stronie pojęcie wyjaśniamy w jednym prostym zdaniu:",
-    nullLegendPlain: "Skróty: C = skupienie w prawdziwej Biblii · ER = sieć całkowicie losowa · CFG = losowa, ale z taką samą liczbą połączeń na rozdział · L = średnia liczba kroków między rozdziałami.",
+    nullLegendPlain: "<strong>Skróty:</strong> C = skupienie w prawdziwej Biblii · ER = sieć całkowicie losowa · CFG = losowa, ale z taką samą liczbą połączeń na rozdział · L = średnia liczba kroków między rozdziałami.",
     helpGoMethod: "Zobacz pełną metodologię",
     helpClose: "Zamknij",
     verdictAll: "Wszystkie oceny (18)",
@@ -66,7 +78,7 @@ const I18N = {
     nullDesc: "Porównanie klasteryzacji (C) i średniej ścieżki (L) z grafami losowymi o identycznej liczbie krawędzi (ER) i stopniach wierzchołków (CFG).",
     louvainTitle: "A2. 7 wspólnot wykrytych bez nadzoru (Louvain, próg ≥3)",
     litRobTitle: "B. Odporność porównania literackiego (bez ksiąg paralelnych + test przetasowania)",
-    litRobDesc: "Co się dzieje po usunięciu znanych tekstów paralelnych (1–2 Kronik, Marek, Łukasz, Juda)? Wskaźnik obs / shuffle porównuje liczbę motywów długodystansowych z losową permutacją 120 segmentów.",
+    litRobDesc: "Co się dzieje po usunięciu znanych tekstów paralelnych (1–2 Kronik, Marek, Łukasz, Juda)? Wskaźnik <code>obs / shuffle</code> porównuje liczbę motywów długodystansowych z losową permutacją 120 segmentów: wartości bliskie 0,1 oznaczają dzieło posklejane z osobnych bloków (antologia).",
     canonLenTitle: "C. Test Kanonu ze ścisłą kontrolą długości (okna po 340 tokenów × 25)",
     canonLenDesc: "Dłuższe księgi naturalnie zawyżają wynik TF-IDF. Równe okna 340 tokenów ujawniają, że 1 Księga Henocha (16 769 tok.) spada z +1,04σ do −1,51σ, a krótki list Ignacego (688 tok.) wraca z −1,00σ do +0,01σ.",
     thThreshold: "Próg",
@@ -94,7 +106,7 @@ const I18N = {
     legFar: "Daleki dystans",
     legCross: "Stary ↔ Nowy Testament",
     topoTitle: "Topologia sieci i modele zerowe",
-    topoDesc: "Przy progu ≥1 rozdziały dzieli średnio 1,79–1,80 kroku — duża część tego efektu wynika z gęstości (20% par). Prawdziwa struktura „Małego Świata” ujawnia się po odfiltrowaniu szumu: przy progu ≥10 indeks σ wynosi 48,47 (ER) i 11,91 (CFG). Szczegóły w zakładce Metodologia.",
+    topoDesc: "Przy progu ≥1 rozdziały dzieli średnio 1,80 kroku (σ = <strong>1,65</strong> względem losowego grafu ER) — duża część tego efektu wynika z gęstości (20% par). Prawdziwa struktura „Małego Świata” ujawnia się po odfiltrowaniu szumu: przy progu ≥10 indeks σ rośnie do <strong>37,61</strong> (ER) i <strong>13,20</strong> (CFG). Szczegóły w zakładce <strong>Metodologia</strong>.",
     selectedBookTitle: "Wybrana księga",
     arcBookHint: "Kliknij na pasek księgi pod wykresem lub wybierz ją z listy powyżej, aby zobaczyć jej autora, epokę, statystyki oraz najsilniej powiązane księgi.",
     netTitle: "Graf Powiązań 66 Ksiąg Biblii",
@@ -168,7 +180,7 @@ const I18N = {
     gospelShowdownTitle: "4 Ewangelie Kanoniczne vs. 7 Odrzuconych Ewangelii",
     gospelShowdownDesc: "Wszystkie 7 odrzuconych ewangelii osiąga ujemny Z-score zarówno w modelu KJV-norm, jak i we współczesnym przekładzie WEB.",
     apoDetailTitle: "Szczegółowy raport wszystkich 19 tekstów pozakanonicznych",
-    apoHonestNote: "Uwaga metodologiczna: krótkie pisma (np. Ewangelia Marii — 346 tokenów, Ignacy — 688 tokenów) naturalnie mają niższą surową zbieżność leksykalną w TF-IDF, natomiast długie apokryfy gnostyckie (Ewangelia Filipa — 3 163 tok., Apokryf Jana — 3 014 tok.) są porównywalne długością do 1 Klemensa (4 916 tok.) i Listu Barnaby (3 541 tok.), a mimo to konsekwentnie odstają od kanonu.",
+    apoHonestNote: "Uwaga metodologiczna: krótkie pisma (np. <em>Ewangelia Marii</em> — 346 tokenów, <em>Ignacy</em> — 688 tokenów) naturalnie mają niższą surową zbieżność leksykalną w TF-IDF, natomiast długie apokryfy gnostyckie (<em>Ewangelia Filipa</em> — 3 163 tok., <em>Apokryf Jana</em> — 3 014 tok.) są porównywalne długością do <em>1 Klemensa</em> (4 916 tok.) i <em>Listu Barnaby</em> (3 541 tok.), a mimo to konsekwentnie odstają od kanonu.",
     thBook: "Księga",
     thGroup: "Grupa",
     thEra: "Epoka",
@@ -199,6 +211,19 @@ const I18N = {
     nt: "NT",
   },
   en: {
+    docTitle: "The Bible — Architecture of the Word | Cross-Reference Graph, Analysis & 15 Editions",
+    skipToMain: "Skip to main content",
+    ariaBrand: "Home page",
+    ariaHelp: "About & Help",
+    ariaMainNav: "Main categories",
+    ariaSubNav: "Category views",
+    ariaSearchScope: "Search scope",
+    ariaBookSelect: "Select book",
+    ariaChapSelect: "Select chapter",
+    presetPlOrig: "PL + Heb./Grk.",
+    presetPlEnOrig: "3× PL + EN + Orig.",
+    loadingEdition: "Loading selected Bible edition...",
+    missingVerseNotice: "No parallel verse (different versification in this edition)",
     appTitle: "The Bible — Architecture of the Word",
     appSubtitle: "341,528 links · 85-book canon test · 15 editions",
     tabStart: "Home",
@@ -243,13 +268,12 @@ const I18N = {
     btnResetStudy: "Reset progress",
     chainTitle: "10-second example: one thread across 1,500 years",
     chainSub: "Click any verse below to open it side-by-side in Polish, English, and the original text.",
-    moreHow: "How exactly did we test these 85 texts?",
     helpTitle: "About this project — at a glance",
     helpTabAbout: "About",
     helpTabGlossary: "Plain-language glossary",
     glossaryTitle: "Plain-Language Glossary",
     glossarySub: "No math or coding background needed. Every term on this site explained in plain English:",
-    nullLegendPlain: "Key: C = real Bible clustering · ER = completely random network · CFG = random network with the same links per chapter · L = average hops between chapters.",
+    nullLegendPlain: "<strong>Key:</strong> C = real Bible clustering · ER = completely random network · CFG = random network with the same links per chapter · L = average hops between chapters.",
     helpGoMethod: "See full methodology",
     helpClose: "Close",
     verdictAll: "All verdicts (18)",
@@ -262,7 +286,7 @@ const I18N = {
     nullDesc: "Comparing clustering (C) and average path length (L) against random graphs with the same edge count (ER) and degree sequence (CFG).",
     louvainTitle: "A2. 7 Unsupervised Communities (Louvain, threshold ≥3)",
     litRobTitle: "B. Literature Benchmark Robustness (minus parallels + shuffle null)",
-    litRobDesc: "What happens when known parallel accounts (1–2 Chronicles, Mark, Luke, Jude) are removed? The obs / shuffle ratio compares long-range motifs against random permutations of the 120 segments.",
+    litRobDesc: "What happens when known parallel accounts (1–2 Chronicles, Mark, Luke, Jude) are removed? The <code>obs / shuffle</code> ratio compares long-range motifs against random permutations of the 120 segments: values near 0.1 indicate stitched, unrelated blocks (an anthology).",
     canonLenTitle: "C. Length-Controlled Canon Test (340-token windows × 25)",
     canonLenDesc: "Longer books inflate raw TF-IDF similarity. Equal 340-token windows reveal that 1 Enoch (16,769 tok.) drops from +1.04σ to −1.51σ, while short Ignatius to the Romans (688 tok.) rises from −1.00σ to +0.01σ.",
     thThreshold: "Threshold",
@@ -290,7 +314,7 @@ const I18N = {
     legFar: "Long-range",
     legCross: "Old ↔ New Testament",
     topoTitle: "Network Topology & Null Models",
-    topoDesc: "At threshold ≥1 chapters sit 1.79–1.80 hops apart — largely due to high density (20% of pairs). The true small-world signal emerges after filtering noise: at threshold ≥10, σ reaches 48.47 (ER) and 11.91 (degree-preserving). See the Methodology tab for details.",
+    topoDesc: "At threshold ≥1 chapters sit 1.80 hops apart (σ = <strong>1.65</strong> vs. random ER graph) — largely due to high density (20% of pairs). The true small-world signal emerges after filtering noise: at threshold ≥10, σ reaches <strong>37.61</strong> (ER) and <strong>13.20</strong> (degree-preserving). See the <strong>Methodology</strong> tab for details.",
     selectedBookTitle: "Selected Book",
     arcBookHint: "Click any book bar below the diagram or select one above to inspect its author, era, statistics, and strongest connected books.",
     netTitle: "66-Book Cross-Reference Network",
@@ -364,7 +388,7 @@ const I18N = {
     gospelShowdownTitle: "4 Canonical Gospels vs. 7 Rejected Gospels",
     gospelShowdownDesc: "Every rejected gospel scores a negative Z-score under both KJV-norm and modern-English WEB.",
     apoDetailTitle: "Detailed Report of All 19 Extra-Canonical Texts",
-    apoHonestNote: "Methodological note: very short texts (Gospel of Mary — 346 tokens, Ignatius — 688 tokens) naturally exhibit lower raw cosine overlap in TF-IDF, whereas long Gnostic texts (Gospel of Philip — 3,163 tok., Apocryphon of John — 3,014 tok.) match the length of 1 Clement (4,916 tok.) and Barnabas (3,541 tok.) yet still consistently diverge from the canon.",
+    apoHonestNote: "Methodological note: very short texts (<em>Gospel of Mary</em> — 346 tokens, <em>Ignatius</em> — 688 tokens) naturally exhibit lower raw cosine overlap in TF-IDF, whereas long Gnostic texts (<em>Gospel of Philip</em> — 3,163 tok., <em>Apocryphon of John</em> — 3,014 tok.) match the length of <em>1 Clement</em> (4,916 tok.) and <em>Barnabas</em> (3,541 tok.) yet still consistently diverge from the canon.",
     thBook: "Book",
     thGroup: "Group",
     thEra: "Era",
@@ -420,7 +444,12 @@ const STORAGE_KEYS = {
   notes: "biblia_notes_v1",
   study: "biblia_study_done_v1",
   fontSize: "biblia_reader_fs_v1",
+  uiLang: "biblia_ui_lang_v1",
+  readerLangs: "biblia_reader_langs_v1",
 };
+
+const DATA_CACHE_NAME = "biblia-data-v2";
+const inflightFetches = new Map();
 
 function readStorage(key, fallback) {
   try {
@@ -435,8 +464,11 @@ function writeStorage(key, val) {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
 }
 
+const savedUiLang = readStorage(STORAGE_KEYS.uiLang, "pl");
+const savedReaderLangs = readStorage(STORAGE_KEYS.readerLangs, null);
+
 const state = {
-  uiLang: "pl",
+  uiLang: savedUiLang === "en" ? "en" : "pl",
   activeTab: "start",
   navOriginStack: [],   // [{ tab, label, scrollY }] for "← Back to ..." return pill
   graph: null,
@@ -460,9 +492,9 @@ const state = {
   readerChap: 1,
   readerSelectedVerse: 1,
   readerTrail: [],
-  langPrimary: "pl_ubg",
-  langSecondary: "en_kjv",
-  langTertiary: "",
+  langPrimary: savedReaderLangs?.p || "pl_ubg",
+  langSecondary: savedReaderLangs?.s !== undefined ? savedReaderLangs.s : "en_kjv",
+  langTertiary: savedReaderLangs?.t || "",
   diffMode: false,
   xrefFilter: "all",
   dailyBridgeIdx: -1,
@@ -480,6 +512,11 @@ const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number(n).toLocaleString(state.uiLang === "pl" ? "pl-PL" : "en-US");
 const t = (key) => I18N[state.uiLang][key] || key;
 const bookName = (bIdx) => (state.uiLang === "pl" ? state.graph.books[bIdx].pl : state.graph.books[bIdx].en);
+const bookAuthor = (bIdx) => {
+  const b = state.graph.books[bIdx];
+  return state.uiLang === "pl" ? (b.author_pl || b.author) : (b.author_en || b.author);
+};
+const editionLabel = (ed) => (state.uiLang === "pl" ? (ed.label_pl || ed.label) : (ed.label_en || ed.label));
 const verseKey = (b, c, v) => `${b}:${c}:${v}`;
 const formatYear = (y) => (y < 0 ? (state.uiLang === "pl" ? `${Math.abs(y)} p.n.e.` : `${Math.abs(y)} BC`) : (state.uiLang === "pl" ? `${y} n.e.` : `${y} AD`));
 
@@ -488,19 +525,80 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.remove("hidden");
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => el.classList.add("hidden"), 2300);
+  showToast._timer = setTimeout(() => el.classList.add("hidden"), 2400);
+}
+
+async function copyText(str, okMsg) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(str);
+      showToast(okMsg);
+      return true;
+    }
+  } catch {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = str;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    showToast(ok ? okMsg : (state.uiLang === "pl" ? "Nie udało się skopiować do schowka." : "Could not copy to clipboard."));
+    return ok;
+  } catch {
+    showToast(state.uiLang === "pl" ? "Nie udało się skopiować do schowka." : "Could not copy to clipboard.");
+    return false;
+  }
 }
 
 function escapeHtml(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function syncHeaderHeight() {
+  const topbar = $("topbar");
+  if (!topbar) return;
+  const h = Math.ceil(topbar.getBoundingClientRect().height);
+  if (h > 0) document.documentElement.style.setProperty("--header-h", `${h}px`);
+}
+
+function hydrateTips() {
+  document.querySelectorAll("[data-tip]").forEach((el) => {
+    if (el.tagName !== "BUTTON" && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+  });
 }
 
 function applyUiLang() {
+  writeStorage(STORAGE_KEYS.uiLang, state.uiLang);
   document.documentElement.lang = state.uiLang;
+  document.title = t("docTitle");
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (I18N[state.uiLang][key]) el.textContent = I18N[state.uiLang][key];
   });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (I18N[state.uiLang][key]) el.innerHTML = I18N[state.uiLang][key];
+  });
+
+  // Update localized titles & aria-labels
+  const setAttr = (id, attr, key) => { const el = $(id); if (el) el.setAttribute(attr, t(key)); };
+  setAttr("brandHome", "title", "ariaBrand");
+  setAttr("helpBtn", "aria-label", "ariaHelp");
+  setAttr("helpBtn", "title", "ariaHelp");
+  setAttr("mainNav", "aria-label", "ariaMainNav");
+  setAttr("subnavBar", "aria-label", "ariaSubNav");
+  setAttr("searchScopeSelect", "aria-label", "ariaSearchScope");
+  setAttr("readerBook", "aria-label", "ariaBookSelect");
+  setAttr("readerChapter", "aria-label", "ariaChapSelect");
+
   const plBtn = $("langBtnPl"), enBtn = $("langBtnEn");
   if (plBtn && enBtn) {
     plBtn.classList.toggle("active", state.uiLang === "pl");
@@ -508,12 +606,16 @@ function applyUiLang() {
     enBtn.classList.toggle("active", state.uiLang === "en");
     enBtn.setAttribute("aria-pressed", String(state.uiLang === "en"));
   }
-  $("bibleSearchInput").placeholder = state.uiLang === "pl" ? "Szukaj (np. miłość, pasterz)..." : "Search (e.g. love, shepherd)...";
+  $("bibleSearchInput").placeholder = state.uiLang === "pl"
+    ? "Szukaj lub skocz (np. Jana 3:16, miłość)..."
+    : "Search or jump (e.g. John 3:16, love)...";
   $("auditSearchInput").placeholder = state.uiLang === "pl" ? "Filtruj (np. Jana, Kolosan, Bóg)..." : "Filter (e.g. John, Colossians, God)...";
   $("verseNoteInput").placeholder = state.uiLang === "pl" ? "Twoja notatka do tego wersetu..." : "Your personal note on this verse...";
 
   if (state.graph) {
     renderNavChrome();
+    populateLanguageDropdowns();
+    syncPresetChips();
     renderHome();
     renderHelpModal();
     renderKPIs();
@@ -533,14 +635,41 @@ function applyUiLang() {
     renderStudyPaths();
     renderHubsAndProphecies();
     renderMethodology();
+    hydrateTips();
+    syncHeaderHeight();
   }
+}
+
+async function fetchJsonCached(url, useCacheApi = false) {
+  if (inflightFetches.has(url)) return inflightFetches.get(url);
+  const promise = (async () => {
+    try {
+      if (useCacheApi && "caches" in window) {
+        try {
+          const cache = await caches.open(DATA_CACHE_NAME);
+          const cached = await cache.match(url);
+          if (cached && cached.ok) return await cached.json();
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+          cache.put(url, res.clone()).catch(() => {});
+          return await res.json();
+        } catch {}
+      }
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+      return await res.json();
+    } finally {
+      inflightFetches.delete(url);
+    }
+  })();
+  inflightFetches.set(url, promise);
+  return promise;
 }
 
 async function loadBibleEdition(code) {
   if (!code) return null;
   if (state.biblesCache[code]) return state.biblesCache[code];
-  const res = await fetch(`data/bibles/${code}.json`);
-  const data = await res.json();
+  const data = await fetchJsonCached(`data/bibles/${code}.json`, true);
   state.biblesCache[code] = data;
   return data;
 }
@@ -548,8 +677,7 @@ async function loadBibleEdition(code) {
 async function loadBookXrefs(bIdx) {
   if (state.xrefsCache[bIdx]) return state.xrefsCache[bIdx];
   const pad = String(bIdx).padStart(2, "0");
-  const res = await fetch(`data/xrefs/book_${pad}.json`);
-  const data = await res.json();
+  const data = await fetchJsonCached(`data/xrefs/book_${pad}.json`, true);
   state.xrefsCache[bIdx] = data;
   return data;
 }
@@ -564,30 +692,43 @@ function getVerseText(code, bIdx, chap, verse) {
 async function init() {
   document.documentElement.style.setProperty("--reader-font-size", `${state.fontSizeRem}rem`);
   updateBookmarkBadge();
+  syncHeaderHeight();
+  if (typeof ResizeObserver !== "undefined" && $("topbar")) {
+    new ResizeObserver(syncHeaderHeight).observe($("topbar"));
+  }
 
   try {
-    const [graphRes, compRes, edRes, canonRes, auditRes, extraRes, robRes] = await Promise.all([
-      fetch("data/bible_graph.json"),
-      fetch("data/comparison.json"),
-      fetch("data/editions.json"),
-      fetch("data/canon_test.json"),
-      fetch("data/translation_compare.json"),
-      fetch("data/extra_analytics.json"),
-      fetch("data/robustness.json"),
+    const [graph, comp, editions, canon, audit, extra, rob] = await Promise.all([
+      fetchJsonCached("data/bible_graph.json"),
+      fetchJsonCached("data/comparison.json"),
+      fetchJsonCached("data/editions.json"),
+      fetchJsonCached("data/canon_test.json"),
+      fetchJsonCached("data/translation_compare.json"),
+      fetchJsonCached("data/extra_analytics.json"),
+      fetchJsonCached("data/robustness.json"),
     ]);
-    state.graph = await graphRes.json();
-    state.comparison = await compRes.json();
-    state.editions = await edRes.json();
-    state.canonTest = await canonRes.json();
-    state.translationAudit = await auditRes.json();
-    state.extra = await extraRes.json();
-    state.robustness = await robRes.json();
+    state.graph = graph;
+    state.comparison = comp;
+    state.editions = editions;
+    state.canonTest = canon;
+    state.translationAudit = audit;
+    state.extra = extra;
+    state.robustness = rob;
 
+    // Validate persisted edition codes against editions.json
+    const validEdCodes = new Set(editions.map((e) => e.code));
+    if (!validEdCodes.has(state.langPrimary)) state.langPrimary = "pl_ubg";
+    if (state.langSecondary && !validEdCodes.has(state.langSecondary)) state.langSecondary = "en_kjv";
+    if (state.langTertiary && !validEdCodes.has(state.langTertiary)) state.langTertiary = "";
+
+    // Fast First Paint: load active UI language edition immediately; prefetch secondary quietly
+    const initialEd = state.uiLang === "en" ? "en_kjv" : "pl_ubg";
     await Promise.all([
-      loadBibleEdition("pl_ubg"),
-      loadBibleEdition("en_kjv"),
+      loadBibleEdition(initialEd),
       loadBookXrefs(0),
     ]);
+    const bgEd = initialEd === "pl_ubg" ? "en_kjv" : "pl_ubg";
+    loadBibleEdition(bgEd).catch(() => {});
 
     $("loadingBanner").classList.add("hidden");
 
@@ -600,28 +741,21 @@ async function init() {
     setupReaderControls();
     setupCanonControls();
     setupAuditControls();
-
-    renderNavChrome();
-    renderHome();
-    renderHelpModal();
-    renderKPIs();
-    renderTopoStats();
-    drawArcDiagram();
-    renderComparison();
-    renderCanonTest();
-    renderTranslationAudit();
-    renderStudyPaths();
-    renderHubsAndProphecies();
-    renderMethodology();
     setupGlobalTooltips();
+
+    applyUiLang();
 
     // Restore route from URL hash if present (e.g., #reader/42/1/1)
     if (!handleHashRoute()) {
       await renderReaderChapter();
       await selectVerseInReader(1, false);
     }
+    syncHeaderHeight();
   } catch (err) {
-    $("loadingBanner").innerHTML = `<span style="color:#f87171">Błąd ładowania danych: ${err.message}. Upewnij się, że strona działa przez serwer HTTP.</span>`;
+    const errMsg = state.uiLang === "pl"
+      ? `Błąd ładowania danych: ${escapeHtml(err.message)}. Upewnij się, że strona działa przez serwer HTTP.`
+      : `Failed to load data: ${escapeHtml(err.message)}. Make sure the app is served over HTTP.`;
+    $("loadingBanner").innerHTML = `<span style="color:#f87171">${errMsg}</span>`;
     console.error(err);
   }
 }
@@ -667,21 +801,46 @@ function setupNavigation() {
   $("closeHelpBtn").addEventListener("click", closeHelpModal);
   $("helpTabAbout").addEventListener("click", () => {
     $("helpTabAbout").classList.add("active");
+    $("helpTabAbout").setAttribute("aria-selected", "true");
     $("helpTabGlossary").classList.remove("active");
+    $("helpTabGlossary").setAttribute("aria-selected", "false");
     $("helpGrid").classList.remove("hidden");
     $("helpGlossaryGrid").classList.add("hidden");
   });
   $("helpTabGlossary").addEventListener("click", () => {
     $("helpTabGlossary").classList.add("active");
+    $("helpTabGlossary").setAttribute("aria-selected", "true");
     $("helpTabAbout").classList.remove("active");
+    $("helpTabAbout").setAttribute("aria-selected", "false");
     $("helpGlossaryGrid").classList.remove("hidden");
     $("helpGrid").classList.add("hidden");
   });
   $("helpModal").addEventListener("click", (e) => { if (e.target.id === "helpModal") closeHelpModal(); });
-  window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelpModal(); });
-  document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+
+  // Keyboard support: Enter/Space activates [role="button"][tabindex="0"] cards & rows
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!$("helpModal").classList.contains("hidden")) { closeHelpModal(); return; }
+      if (!$("searchResultsBox").classList.contains("hidden")) $("searchResultsBox").classList.add("hidden");
+      if (!$("notesDrawer").classList.contains("hidden")) $("notesDrawer").classList.add("hidden");
+      return;
+    }
+    // Focus trap inside Help modal
+    if (e.key === "Tab" && !$("helpModal").classList.contains("hidden")) {
+      const focusables = $("helpModal").querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])');
+      if (focusables.length > 0) {
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+      return;
+    }
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement?.getAttribute("role") === "button" && document.activeElement.tagName !== "BUTTON") {
+      e.preventDefault();
+      document.activeElement.click();
+    }
   });
+
   $("langBtnPl").addEventListener("click", () => {
     if (state.uiLang === "pl") return;
     state.uiLang = "pl";
@@ -693,6 +852,7 @@ function setupNavigation() {
     applyUiLang();
   });
   window.addEventListener("resize", () => {
+    syncHeaderHeight();
     if (state.activeTab === "arc") drawArcDiagram();
     if (state.activeTab === "network") drawNetworkView();
     if (state.activeTab === "entities") drawEntityGraph();
@@ -742,13 +902,14 @@ function renderNavChrome() {
     subBar.classList.remove("hidden");
     $("subnavCrumb").textContent = `${isPl ? catMeta.pl : catMeta.en}  ›`;
     $("subnavTabs").innerHTML = catMeta.tabs.map((tk) => `
-      <button type="button" class="subnav-tab ${tk === state.activeTab ? "active" : ""}" onclick="switchTab('${tk}')">
+      <button type="button" role="tab" aria-selected="${tk === state.activeTab ? "true" : "false"}" class="subnav-tab ${tk === state.activeTab ? "active" : ""}" onclick="switchTab('${tk}')">
         ${t(TAB_LABELS[tk])}
       </button>`).join("");
   }
 
   renderReturnBar();
   renderFlowBar();
+  syncHeaderHeight();
 }
 
 function renderReturnBar() {
@@ -896,13 +1057,30 @@ function populateChapterDropdown(bIdx, selectedChap = 1) {
 }
 
 function populateLanguageDropdowns() {
-  const opts = state.editions.map((e) => `<option value="${e.code}">${e.label}</option>`).join("");
+  const opts = state.editions.map((e) => `<option value="${e.code}">${escapeHtml(editionLabel(e))}</option>`).join("");
   $("langPrimary").innerHTML = opts;
   $("langSecondary").innerHTML = `<option value="">${t("noneOpt")}</option>` + opts;
   $("langTertiary").innerHTML = `<option value="">${t("noneOpt")}</option>` + opts;
   $("langPrimary").value = state.langPrimary;
   $("langSecondary").value = state.langSecondary;
   $("langTertiary").value = state.langTertiary;
+}
+
+function saveReaderLangs() {
+  writeStorage(STORAGE_KEYS.readerLangs, { p: state.langPrimary, s: state.langSecondary, t: state.langTertiary });
+}
+
+function syncPresetChips() {
+  let activePreset = "";
+  if (state.langPrimary === "pl_ubg" && state.langSecondary === "en_kjv" && !state.langTertiary && !state.diffMode) activePreset = "pl_en";
+  else if (state.langPrimary === "pl_ubg" && state.langSecondary === "orig_he_grc" && !state.langTertiary && !state.diffMode) activePreset = "pl_orig";
+  else if (state.langPrimary === "pl_ubg" && state.langSecondary === "en_kjv" && state.langTertiary === "orig_he_grc" && !state.diffMode) activePreset = "pl_en_orig";
+  else if (state.langPrimary === "en_kjv" && state.langSecondary === "en_ylt98" && !state.langTertiary && state.diffMode) activePreset = "kjv_ylt";
+  document.querySelectorAll("#readerPresets .chip").forEach((btn) => {
+    const isMatch = btn.getAttribute("data-preset") === activePreset;
+    btn.classList.toggle("active", isMatch);
+    btn.setAttribute("aria-pressed", String(isMatch));
+  });
 }
 
 // ==================== TAB 1: ARC DIAGRAM & TIMELINE ====================
@@ -957,9 +1135,9 @@ function setupArcControls() {
 
     if (book) {
       tooltip.classList.remove("hidden");
-      tooltip.style.left = Math.min(x + 14, rect.width - 250) + "px";
-      tooltip.style.top = Math.max(e.clientY - rect.top - 60, 10) + "px";
-      tooltip.innerHTML = `<strong style="color:#e8b86d">${bookName(book.id)}${extraLine}</strong><br/><span style="color:#94a3b8">${book.author} · ${formatYear(book.year)}</span>`;
+      tooltip.style.left = Math.max(8, Math.min(x + 14, rect.width - 250)) + "px";
+      tooltip.style.top = Math.max(8, e.clientY - rect.top - 60) + "px";
+      tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(bookName(book.id))}${escapeHtml(extraLine)}</strong><br/><span style="color:#94a3b8">${escapeHtml(bookAuthor(book.id))} · ${formatYear(book.year)}</span>`;
     } else {
       tooltip.classList.add("hidden");
     }
@@ -1034,7 +1212,8 @@ function drawArcDiagram() {
     for (const yr of [-1800, -1500, -1200, -900, -600, -300, 0, 100]) {
       const gx = yearToX(yr);
       ctx.beginPath(); ctx.moveTo(gx, 14); ctx.lineTo(gx, baseY); ctx.stroke();
-      ctx.fillText(yr < 0 ? `${Math.abs(yr)} p.n.e.` : (yr === 0 ? "0" : `${yr} n.e.`), gx, baseY + 42);
+      const lbl = yr === 0 ? "0" : formatYear(yr);
+      ctx.fillText(lbl, gx, baseY + 42);
     }
 
     // Draw book-pair arcs leaping through time
@@ -1198,7 +1377,7 @@ function renderArcBookDetails(bIdx) {
       </div>
       <button class="btn-primary btn-sm" onclick="jumpToReader(${b.id}, 1, 1)">${t("readBookBtn")}</button>
     </div>
-    <p class="muted" style="margin-bottom:10px">${b.author} · <strong>${formatYear(b.year)}</strong> · ${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
+    <p class="muted" style="margin-bottom:10px">${escapeHtml(bookAuthor(b.id))} · <strong>${formatYear(b.year)}</strong> · ${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
     <div class="chip-row">${topConns.map((c) => `<span class="badge" style="cursor:pointer" onclick="jumpToReader(${c.i}, 1, 1)">${bookName(c.i)}: ${fmt(c.cnt)}</span>`).join("")}</div>
   `;
 }
@@ -1255,9 +1434,9 @@ function setupNetworkControls() {
         const cnt = state.graph.book_matrix[row][col];
         canvas.style.cursor = "pointer";
         tooltip.classList.remove("hidden");
-        tooltip.style.left = Math.min(mx + 14, rect.width - 240) + "px";
-        tooltip.style.top = Math.max(my - 48, 10) + "px";
-        tooltip.innerHTML = `<strong style="color:#e8b86d">${bookName(row)} ↔ ${bookName(col)}</strong><br/><span>${fmt(cnt)} ${t("linksCount")}</span>`;
+        tooltip.style.left = Math.max(8, Math.min(mx + 14, rect.width - 240)) + "px";
+        tooltip.style.top = Math.max(8, my - 48) + "px";
+        tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(bookName(row))} ↔ ${escapeHtml(bookName(col))}</strong><br/><span>${fmt(cnt)} ${t("linksCount")}</span>`;
       } else {
         canvas.style.cursor = "default";
         tooltip.classList.add("hidden");
@@ -1271,9 +1450,9 @@ function setupNetworkControls() {
       const b = state.graph.books[hit];
       canvas.style.cursor = "pointer";
       tooltip.classList.remove("hidden");
-      tooltip.style.left = Math.min(mx + 14, rect.width - 220) + "px";
-      tooltip.style.top = Math.max(my - 48, 10) + "px";
-      tooltip.innerHTML = `<strong style="color:#e8b86d">${bookName(hit)}</strong><br/><span style="color:#94a3b8">${b.author} · ${formatYear(b.year)}</span>`;
+      tooltip.style.left = Math.max(8, Math.min(mx + 14, rect.width - 220)) + "px";
+      tooltip.style.top = Math.max(8, my - 48) + "px";
+      tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(bookName(hit))}</strong><br/><span style="color:#94a3b8">${escapeHtml(bookAuthor(hit))} · ${formatYear(b.year)}</span>`;
     } else {
       canvas.style.cursor = "default";
       tooltip.classList.add("hidden");
@@ -1423,9 +1602,9 @@ function renderNetworkSidebar(bIdx) {
   $("netBookTitle").textContent = bookName(bIdx);
   $("netBookMeta").innerHTML = `
     <div style="margin-bottom:8px"><span class="badge">${b.testament === "OT" ? t("ot") : t("nt")} · ${state.uiLang === "pl" ? b.category_pl : b.category_en}</span></div>
-    <p>${b.author} · ${formatYear(b.year)}</p>
+    <p>${escapeHtml(bookAuthor(bIdx))} · ${formatYear(b.year)}</p>
     <p style="margin-top:3px">${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
-    <button class="btn-primary btn-sm" style="margin-top:10px;width:100%" onclick="jumpToReader(${bIdx}, 1, 1)">${t("readBookBtn")}</button>
+    <button type="button" class="btn-primary btn-sm" style="margin-top:10px;width:100%" onclick="jumpToReader(${bIdx}, 1, 1)">${t("readBookBtn")}</button>
   `;
   const conns = state.graph.book_matrix[bIdx]
     .map((cnt, i) => ({ i, cnt }))
@@ -1435,8 +1614,8 @@ function renderNetworkSidebar(bIdx) {
   $("netBookConnections").innerHTML = conns.map((c) => {
     const other = state.graph.books[c.i];
     return `
-      <div class="conn-item" onclick="state.netSelectedBook=${c.i};drawNetworkView();renderNetworkSidebar(${c.i})">
-        <div><strong>${bookName(c.i)}</strong><div class="muted" style="font-size:0.73rem">${other.testament === "OT" ? t("ot") : t("nt")} · ~${Math.abs(b.year - other.year)} ${t("yearsApart")}</div></div>
+      <div class="conn-item" role="button" tabindex="0" onclick="state.netSelectedBook=${c.i};drawNetworkView();renderNetworkSidebar(${c.i})">
+        <div><strong>${escapeHtml(bookName(c.i))}</strong><div class="muted" style="font-size:0.73rem">${other.testament === "OT" ? t("ot") : t("nt")} · ~${Math.abs(b.year - other.year)} ${t("yearsApart")}</div></div>
         <span class="badge">${fmt(c.cnt)}</span>
       </div>`;
   }).join("");
@@ -1472,9 +1651,9 @@ function setupEntityControls() {
       const ent = state.extra.entities[h];
       canvas.style.cursor = "pointer";
       tooltip.classList.remove("hidden");
-      tooltip.style.left = Math.min(mx + 14, rect.width - 220) + "px";
-      tooltip.style.top = Math.max(my - 48, 10) + "px";
-      tooltip.innerHTML = `<strong style="color:#e8b86d">${state.uiLang === "pl" ? ent.pl : ent.en}</strong><br/><span>${fmt(ent.total)}× (${t("ot")}: ${fmt(ent.ot)} · ${t("nt")}: ${fmt(ent.nt)})</span>`;
+      tooltip.style.left = Math.max(8, Math.min(mx + 14, rect.width - 220)) + "px";
+      tooltip.style.top = Math.max(8, my - 48) + "px";
+      tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(state.uiLang === "pl" ? ent.pl : ent.en)}</strong><br/><span>${fmt(ent.total)}× (${t("ot")}: ${fmt(ent.ot)} · ${t("nt")}: ${fmt(ent.nt)})</span>`;
     } else {
       canvas.style.cursor = "default";
       tooltip.classList.add("hidden");
@@ -1566,33 +1745,38 @@ function renderEntitySidebar(idx) {
     <span class="muted" style="margin-left:6px">${t("ot")}: <strong>${fmt(ent.ot)}</strong> · ${t("nt")}: <strong>${fmt(ent.nt)}</strong></span>
   `;
 
-  // Sparkline across 66 books
+  // HiDPI Sparkline across 66 books
   const sp = $("entSparkCanvas");
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const sw = sp.clientWidth || 300, sh = 72;
+  sp.width = sw * dpr;
+  sp.height = sh * dpr;
   const ctx = sp.getContext("2d");
-  ctx.clearRect(0, 0, sp.width, sp.height);
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, sw, sh);
   const maxV = Math.max(...ent.per_book, 1);
-  const bw = sp.width / 66;
+  const bw = sw / 66;
   ent.per_book.forEach((v, b) => {
-    const h = (v / maxV) * (sp.height - 10);
+    const h = (v / maxV) * (sh - 10);
     ctx.fillStyle = b < 39 ? "#f59e0b" : "#38bdf8";
-    ctx.fillRect(b * bw, sp.height - h - 2, Math.max(bw - 0.8, 1), h);
+    ctx.fillRect(b * bw, sh - h - 2, Math.max(bw - 0.8, 1), h);
   });
 
   $("entTopBooks").innerHTML = ent.top_books.map((tb) =>
-    `<span class="badge" style="cursor:pointer" onclick="jumpToReader(${tb.b}, 1, 1)">${bookName(tb.b)} (${fmt(tb.count)})</span>`
+    `<button type="button" class="badge" style="cursor:pointer" onclick="jumpToReader(${tb.b}, 1, 1)">${escapeHtml(bookName(tb.b))} (${fmt(tb.count)})</button>`
   ).join("");
 
   $("entCoList").innerHTML = ent.top_co.map((co) => {
     const other = state.extra.entities[co.idx];
     return `
-      <div class="conn-item" onclick="state.entSelectedIdx=${co.idx};drawEntityGraph();renderEntitySidebar(${co.idx})">
-        <strong>${isPl ? other.pl : other.en}</strong>
+      <div class="conn-item" role="button" tabindex="0" onclick="state.entSelectedIdx=${co.idx};drawEntityGraph();renderEntitySidebar(${co.idx})">
+        <strong>${escapeHtml(isPl ? other.pl : other.en)}</strong>
         <span class="badge">${fmt(co.count)}</span>
       </div>`;
   }).join("");
 
   $("entSamples").innerHTML = ent.sample_refs.map(([b, c, v]) =>
-    `<span class="chip" onclick="jumpToReader(${b}, ${c}, ${v})">${bookName(b)} ${c}:${v}</span>`
+    `<button type="button" class="chip" onclick="jumpToReader(${b}, ${c}, ${v})">${escapeHtml(bookName(b))} ${c}:${v}</button>`
   ).join("");
 }
 
@@ -1637,6 +1821,7 @@ function setupReaderControls() {
 
   $("diffModeToggle").addEventListener("change", (e) => {
     state.diffMode = e.target.checked;
+    syncPresetChips();
     renderReaderChapter();
   });
 
@@ -1653,10 +1838,12 @@ function setupReaderControls() {
       } else if (p === "kjv_ylt") {
         state.langPrimary = "en_kjv"; state.langSecondary = "en_ylt98"; state.langTertiary = ""; state.diffMode = true;
       }
+      saveReaderLangs();
       $("langPrimary").value = state.langPrimary;
       $("langSecondary").value = state.langSecondary;
       $("langTertiary").value = state.langTertiary;
       $("diffModeToggle").checked = state.diffMode;
+      syncPresetChips();
       await renderReaderChapter();
       await selectVerseInReader(state.readerSelectedVerse, false);
       renderHubsAndProphecies();
@@ -1694,6 +1881,8 @@ function setupReaderControls() {
     state.langPrimary = $("langPrimary").value;
     state.langSecondary = $("langSecondary").value;
     state.langTertiary = $("langTertiary").value;
+    saveReaderLangs();
+    syncPresetChips();
     await renderReaderChapter();
     await selectVerseInReader(state.readerSelectedVerse, false);
     renderHubsAndProphecies();
@@ -1705,13 +1894,11 @@ function setupReaderControls() {
   // Verse actions: Copy, Share Link, Bookmark, Note
   $("copyVerseBtn").addEventListener("click", () => {
     const txt = `${bookName(state.readerBook)} ${state.readerChap}:${state.readerSelectedVerse} — ${getVerseText(state.langPrimary, state.readerBook, state.readerChap, state.readerSelectedVerse)}`;
-    navigator.clipboard?.writeText(txt);
-    showToast(state.uiLang === "pl" ? "Skopiowano werset!" : "Verse copied!");
+    copyText(txt, state.uiLang === "pl" ? "Skopiowano werset!" : "Verse copied!");
   });
   $("shareVerseBtn").addEventListener("click", () => {
     const url = `${window.location.origin}${window.location.pathname}#reader/${state.readerBook}/${state.readerChap}/${state.readerSelectedVerse}`;
-    navigator.clipboard?.writeText(url);
-    showToast(state.uiLang === "pl" ? "Skopiowano bezpośredni link!" : "Direct link copied!");
+    copyText(url, state.uiLang === "pl" ? "Skopiowano bezpośredni link!" : "Direct link copied!");
   });
   $("bookmarkVerseBtn").addEventListener("click", () => {
     const k = verseKey(state.readerBook, state.readerChap, state.readerSelectedVerse);
@@ -1740,10 +1927,47 @@ function setupReaderControls() {
   $("closeNotesBtn").addEventListener("click", () => $("notesDrawer").classList.add("hidden"));
   $("exportNotesBtn").addEventListener("click", exportNotesMarkdown);
 
-  // Enhanced Search with Testament Scope + <mark>
+  // Smart Reference Jump (e.g., "Jana 3:16", "John 3:16", "Rdz 1:1", "Ps 23", "1 Kor 13:4") + Full-Text Search
+  const PL_ABBR = {
+    rdz: 0, wj: 1, kpl: 2, lb: 3, pwt: 4, joz: 5, sdz: 6, rt: 7, "1sm": 8, "2sm": 9,
+    "1krl": 10, "2krl": 11, "1krn": 12, "2krn": 13, ezd: 14, ne: 15, est: 16, hi: 17, ps: 18,
+    prz: 19, koh: 20, kaz: 20, pnp: 21, iz: 22, jr: 23, lm: 24, ez: 25, dn: 26, oz: 27,
+    jl: 28, am: 29, ab: 30, jon: 31, mi: 32, na: 33, ha: 34, so: 35, ag: 36, za: 37, ml: 38,
+    mt: 39, mk: 40, lk: 41, j: 42, dz: 43, rz: 44, "1kor": 45, "2kor": 46, ga: 47, ef: 48,
+    flp: 49, kol: 50, "1tes": 51, "2tes": 52, "1tm": 53, "2tm": 54, tt: 55, flm: 56, hbr: 57,
+    jk: 58, "1p": 59, "2p": 60, "1j": 61, "2j": 62, "3j": 63, jud: 64, ap: 65, obj: 65,
+  };
+  const normBook = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/[\s.]+/g, "");
+  const parseVerseReference = (raw) => {
+    const m = raw.trim().match(/^([1-3]?\s*[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ.]+(?:\s+[a-zA-ZąćęłńóśźżĄĆĘŁŃÓŚŹŻ.]+)*)\s+(\d+)(?:[:.,\s]+(\d+))?$/);
+    if (!m) return null;
+    const key = normBook(m[1]);
+    let bIdx = PL_ABBR[key];
+    if (bIdx === undefined) {
+      bIdx = state.graph.books.findIndex((b) => {
+        const plN = normBook(b.pl), enN = normBook(b.en), osN = normBook(b.osis);
+        return plN === key || enN === key || osN === key || (key.length >= 3 && (plN.startsWith(key) || enN.startsWith(key)));
+      });
+    }
+    if (bIdx === undefined || bIdx < 0) return null;
+    const ch = parseInt(m[2], 10);
+    const v = m[3] ? parseInt(m[3], 10) : 1;
+    if (ch < 1 || ch > state.graph.books[bIdx].chapters) return null;
+    return { b: bIdx, c: ch, v: Math.max(1, v) };
+  };
+
   const runSearch = async () => {
     const q = $("bibleSearchInput").value.trim();
     if (q.length < 2) return;
+
+    const ref = parseVerseReference(q);
+    if (ref) {
+      $("searchResultsBox").classList.add("hidden");
+      await jumpToReader(ref.b, ref.c, ref.v, true);
+      showToast(`${bookName(ref.b)} ${ref.c}:${ref.v}`);
+      return;
+    }
+
     const qLow = q.toLowerCase();
     const scope = $("searchScopeSelect").value;
     const startB = scope === "nt" ? 39 : 0;
@@ -1765,8 +1989,8 @@ function setupReaderControls() {
     $("searchResultsList").innerHTML = hits.length === 0
       ? `<p class="muted">${state.uiLang === "pl" ? "Brak wyników w wybranym zakresie i przekładzie." : "No matches found in selected scope and translation."}</p>`
       : hits.map((h) => `
-          <div class="search-hit" onclick="jumpToReader(${h.b}, ${h.c}, ${h.v})">
-            <strong style="color:#e8b86d">${bookName(h.b)} ${h.c}:${h.v}</strong>
+          <div class="search-hit" role="button" tabindex="0" onclick="jumpToReader(${h.b}, ${h.c}, ${h.v})">
+            <strong style="color:#e8b86d">${escapeHtml(bookName(h.b))} ${h.c}:${h.v}</strong>
             <p style="font-size:0.83rem;margin-top:4px;color:#dbe4f0">${escapeHtml(h.text).replace(rx, "<mark>$1</mark>")}</p>
           </div>`).join("");
   };
@@ -1791,9 +2015,9 @@ function renderBookmarksDrawer() {
     const note = state.notes[k]?.text || "";
     const txt = getVerseText(state.langPrimary, b, c, v);
     return `
-      <div class="search-hit" onclick="jumpToReader(${b}, ${c}, ${v})">
-        <strong style="color:#e8b86d">${state.bookmarks[k] ? "★ " : ""}${bookName(b)} ${c}:${v}</strong>
-        <p style="font-size:0.8rem;color:#cbd5e1;margin-top:3px">${txt.slice(0, 110)}${txt.length > 110 ? "…" : ""}</p>
+      <div class="search-hit" role="button" tabindex="0" onclick="jumpToReader(${b}, ${c}, ${v})">
+        <strong style="color:#e8b86d">${state.bookmarks[k] ? "★ " : ""}${escapeHtml(bookName(b))} ${c}:${v}</strong>
+        <p style="font-size:0.8rem;color:#cbd5e1;margin-top:3px">${escapeHtml(txt.slice(0, 110))}${txt.length > 110 ? "…" : ""}</p>
         ${note ? `<p style="font-size:0.78rem;color:#38bdf8;margin-top:5px">📝 ${escapeHtml(note)}</p>` : ""}
       </div>`;
   }).join("");
@@ -1831,14 +2055,23 @@ function highlightDiffWords(primaryText, secondaryText) {
 
 async function renderReaderChapter() {
   const langs = [state.langPrimary, state.langSecondary, state.langTertiary].filter(Boolean);
-  await Promise.all([...langs.map((c) => loadBibleEdition(c)), loadBookXrefs(state.readerBook)]);
+  const needsFetch = langs.some((c) => !state.biblesCache[c]) || !state.xrefsCache[state.readerBook];
+  if (needsFetch) {
+    $("versesContainer").innerHTML = `<div class="reader-loading-inline"><div class="spinner"></div><span>${escapeHtml(t("loadingEdition"))}</span></div>`;
+  }
+  try {
+    await Promise.all([...langs.map((c) => loadBibleEdition(c)), loadBookXrefs(state.readerBook)]);
+  } catch (err) {
+    $("versesContainer").innerHTML = `<p class="muted" style="color:#f87171">${escapeHtml(err.message)}</p>`;
+    return;
+  }
   const bInfo = state.graph.books[state.readerBook];
   const verses = state.biblesCache[state.langPrimary][state.readerBook]?.[state.readerChap - 1] || [];
   const xrefs = state.xrefsCache[state.readerBook] || {};
   const langMetaMap = Object.fromEntries(state.editions.map((e) => [e.code, e]));
 
   $("readerHeading").textContent = `${bookName(state.readerBook)} ${state.readerChap}`;
-  $("readerMetaBadge").textContent = `${bInfo.author} · ${formatYear(bInfo.year)}`;
+  $("readerMetaBadge").textContent = `${bookAuthor(state.readerBook)} · ${formatYear(bInfo.year)}`;
 
   $("versesContainer").innerHTML = verses.map((txt, idx) => {
     const vNum = idx + 1;
@@ -1849,16 +2082,19 @@ async function renderReaderChapter() {
       const ed = langMetaMap[code];
       const isRtl = ed?.rtl || (ed?.rtl_ot && state.readerBook < 39);
       const rawTxt = getVerseText(code, state.readerBook, state.readerChap, vNum);
-      let rendered = escapeHtml(rawTxt);
-      if (state.diffMode && !isRtl && state.langSecondary) {
-        if (ci === 0) rendered = highlightDiffWords(rawTxt, secTxt);
-        else if (ci === 1) rendered = highlightDiffWords(rawTxt, txt);
+      let rendered;
+      if (!rawTxt) {
+        rendered = `<span class="verse-missing" title="${escapeHtml(t("missingVerseNotice"))}">— (${escapeHtml(t("missingVerseNotice"))})</span>`;
+      } else if (state.diffMode && !isRtl && state.langSecondary) {
+        rendered = ci === 0 ? highlightDiffWords(rawTxt, secTxt) : (ci === 1 ? highlightDiffWords(rawTxt, txt) : escapeHtml(rawTxt));
+      } else {
+        rendered = escapeHtml(rawTxt);
       }
-      return `<div class="verse-col ${isRtl ? "rtl" : ""}">${langs.length > 1 ? `<span class="verse-lang-tag">${ed?.lang || code}</span>` : ""}<span class="verse-num">${vNum}</span>${rendered}</div>`;
+      return `<div class="verse-col ${isRtl ? "rtl" : ""}">${langs.length > 1 ? `<span class="verse-lang-tag">${escapeHtml(ed?.lang || code)}</span>` : ""}<span class="verse-num">${vNum}</span>${rendered}</div>`;
     }).join("");
 
     return `
-      <div class="verse-row ${vNum === state.readerSelectedVerse ? "selected" : ""}" data-verse="${vNum}" onclick="selectVerseInReader(${vNum})">
+      <div class="verse-row ${vNum === state.readerSelectedVerse ? "selected" : ""}" role="button" tabindex="0" data-verse="${vNum}" onclick="selectVerseInReader(${vNum})">
         ${xCount > 0 ? `<span class="verse-xref-pill">⇄ ${xCount}</span>` : ""}
         ${isBm ? `<span class="verse-bm-star">★</span>` : ""}
         <div class="verse-grid">${colsHtml}</div>
@@ -1900,16 +2136,20 @@ async function selectVerseInReader(vNum, updateHash = true) {
   $("xrefSelectedVerse").innerHTML = `<strong style="color:#e8b86d">${bookName(state.readerBook)} ${state.readerChap}:${vNum}</strong><br/>${escapeHtml(curText)}`;
 
   if (links.length === 0) {
-    $("xrefList").innerHTML = `<p class="muted">${state.uiLang === "pl" ? "Brak odsyłaczy dla tego wersetu." : "No recorded cross-references for this verse."}</p>`;
+    if (allLinks.length > 0 && state.xrefFilter !== "all") {
+      $("xrefList").innerHTML = `<p class="muted">${state.uiLang === "pl" ? `Brak odsyłaczy w wybranym filtrze (${state.xrefFilter === "OT" ? "ST" : "NT"}), ale ten werset ma ${allLinks.length} w drugim Testamencie.` : `No cross-references in the selected filter (${state.xrefFilter}), but this verse has ${allLinks.length} in the other Testament.`} <button type="button" class="btn-ghost btn-sm" style="margin-top:8px" onclick="document.querySelector('#xrefFilterChips [data-xfilter=all]').click()">${t("xrefAll")}</button></p>`;
+    } else {
+      $("xrefList").innerHTML = `<p class="muted">${state.uiLang === "pl" ? "Brak odsyłaczy dla tego wersetu." : "No recorded cross-references for this verse."}</p>`;
+    }
     return;
   }
   $("xrefList").innerHTML = links.map(([tb, tc, tv, votes]) => {
     const targetBook = state.graph.books[tb];
     const isOT = targetBook.testament === "OT";
     return `
-      <div class="xref-item" onclick="jumpToReader(${tb}, ${tc}, ${tv}, true)">
+      <div class="xref-item" role="button" tabindex="0" onclick="jumpToReader(${tb}, ${tc}, ${tv}, true)">
         <div class="xref-item-top">
-          <strong>${bookName(tb)} ${tc}:${tv}</strong>
+          <strong>${escapeHtml(bookName(tb))} ${tc}:${tv}</strong>
           <span><span class="${isOT ? "tag-ot" : "tag-nt"}">${isOT ? t("ot") : t("nt")}</span> · <span class="muted">~${Math.abs(curBook.year - targetBook.year)} ${t("yearsApart")} · ★ ${votes}</span></span>
         </div>
         <div class="xref-item-text">${escapeHtml(getVerseText(state.langPrimary, tb, tc, tv))}</div>
@@ -1960,8 +2200,8 @@ function renderComparison() {
 
   $("compTable").querySelector("tbody").innerHTML = works.map((w, idx) => `
     <tr class="${idx === 0 ? "bible-row" : (idx === works.length - 1 ? "ctrl-row" : "")}">
-      <td>${isPl ? w.name_pl : w.name_en}</td>
-      <td><span class="muted">${w.authors}</span><br/><small class="muted">${w.era}</small></td>
+      <td>${escapeHtml(isPl ? w.name_pl : w.name_en)}</td>
+      <td><span class="muted">${escapeHtml(isPl ? (w.authors_pl || w.authors) : (w.authors_en || w.authors))}</span><br/><small class="muted">${escapeHtml(isPl ? (w.era_pl || w.era) : (w.era_en || w.era))}</small></td>
       <td>${fmt(w.total_words)}</td>
       <td><strong style="color:${idx === 0 ? "#fbbf24" : "#e2e8f0"}">${w.long_dist_motifs_per_100k}</strong></td>
       <td>${(w.mean_lr_sim * 100).toFixed(2)}%</td>
@@ -1988,7 +2228,7 @@ function renderComparison() {
 
   $("heatmapsGrid").innerHTML = works.map((w, idx) => `
     <div class="heatmap-card ${idx === 0 ? "is-bible" : ""}">
-      <div><strong style="font-size:0.84rem;color:${idx === 0 ? "#e8b86d" : "#eef2f8"}">${isPl ? w.name_pl : w.name_en}</strong><div class="muted" style="font-size:0.72rem">${w.authors}</div></div>
+      <div><strong style="font-size:0.84rem;color:${idx === 0 ? "#e8b86d" : "#eef2f8"}">${escapeHtml(isPl ? w.name_pl : w.name_en)}</strong><div class="muted" style="font-size:0.72rem">${escapeHtml(isPl ? (w.authors_pl || w.authors) : (w.authors_en || w.authors))}</div></div>
       <canvas id="heat-${idx}" class="heatmap-canvas" width="160" height="160"></canvas>
       <div class="muted" style="font-size:0.73rem">${isPl ? "Motywy:" : "Motifs:"} <strong>${w.long_dist_motifs_per_100k}</strong></div>
     </div>`).join("");
@@ -2036,13 +2276,13 @@ function setupCanonControls() {
       const b = best.b, isPl = state.uiLang === "pl";
       const nbs = b.top_canon_neighbors.map((n) => `${isPl ? n.pl : n.en} (${(n.sim * 100).toFixed(0)}%)`).join(", ");
       tooltip.classList.remove("hidden");
-      tooltip.style.left = Math.min(mx + 14, rect.width - 260) + "px";
-      tooltip.style.top = Math.max(my - 80, 10) + "px";
+      tooltip.style.left = Math.max(8, Math.min(mx + 14, rect.width - 260)) + "px";
+      tooltip.style.top = Math.max(8, my - 80) + "px";
       tooltip.innerHTML = `
-        <strong style="color:#e8b86d">${isPl ? b.name_pl : b.name_en}</strong><br/>
-        <span style="color:#94a3b8">${isPl ? b.group_label_pl : b.group_label_en} · ${b.era}</span><br/>
+        <strong style="color:#e8b86d">${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong><br/>
+        <span style="color:#94a3b8">${escapeHtml(isPl ? b.group_label_pl : b.group_label_en)} · ${escapeHtml(isPl ? (b.era_pl || b.era) : (b.era_en || b.era))}</span><br/>
         <span>KJV: <strong>${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</strong> · WEB: <strong>${b.z_score_web >= 0 ? "+" : ""}${b.z_score_web}σ</strong></span><br/>
-        <small style="color:#94a3b8">${isPl ? "Najbliżej:" : "Nearest:"} ${nbs}</small>
+        <small style="color:#94a3b8">${isPl ? "Najbliżej:" : "Nearest:"} ${escapeHtml(nbs)}</small>
       `;
     } else tooltip.classList.add("hidden");
   });
@@ -2120,14 +2360,14 @@ function renderCanonTest() {
     const nbs = b.top_canon_neighbors.map((n) => `${isPl ? n.pl : n.en} (${(n.sim * 100).toFixed(0)}%)`).join(", ");
     return `
       <tr class="${cls}">
-        <td><strong>${isPl ? b.name_pl : b.name_en}</strong></td>
-        <td><span class="muted">${isPl ? b.group_label_pl : b.group_label_en}</span></td>
-        <td><span class="muted">${b.era}</span></td>
+        <td><strong>${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong></td>
+        <td><span class="muted">${escapeHtml(isPl ? b.group_label_pl : b.group_label_en)}</span></td>
+        <td><span class="muted">${escapeHtml(isPl ? (b.era_pl || b.era) : (b.era_en || b.era))}</span></td>
         <td>${fmt(b.words)}</td>
         <td>${(b.sim_canon * 100).toFixed(2)}%</td>
         <td><span class="${b.z_score < 0 ? "delta-neg" : "delta-pos"}">${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</span> / <span class="${b.z_score_web < 0 ? "delta-neg" : "delta-pos"}">${b.z_score_web >= 0 ? "+" : ""}${b.z_score_web}σ</span></td>
         <td>${(b.sim_ot * 100).toFixed(2)}%</td>
-        <td><small class="muted">${nbs}</small></td>
+        <td><small class="muted">${escapeHtml(nbs)}</small></td>
       </tr>`;
   }).join("");
 
@@ -2280,22 +2520,22 @@ function renderTranslationAudit() {
         <div class="audit-compare-cols">
           <div class="audit-box is-orig">
             <span class="audit-box-label">${isPl ? "Oryginał (Hebrajski WLC / Grecki TR)" : "Original (Hebrew WLC / Greek TR)"}</span>
-            <div style="${isRtlOrig ? "direction:rtl;text-align:right;font-size:1.05rem;" : ""}">${c.orig_text}</div>
-            <span class="audit-orig-focus">${c.orig_focus}</span>
+            <div style="${isRtlOrig ? "direction:rtl;text-align:right;font-size:1.05rem;" : ""}">${escapeHtml(c.orig_text)}</div>
+            <span class="audit-orig-focus">${escapeHtml(c.orig_focus)}</span>
           </div>
           <div class="audit-box">
             <span class="audit-box-label">${isPl ? "Klasyczne przekłady (UBG · Dosłowny YLT · KJV)" : "Classic Translations (YLT · KJV · UBG)"}</span>
-            <div><strong>UBG:</strong> ${c.ubg_text}</div>
-            <div style="margin-top:5px;color:#cbd5e1"><strong>YLT:</strong> ${c.ylt_text}</div>
-            <div style="margin-top:4px;color:#94a3b8;font-size:0.8rem"><strong>KJV:</strong> ${c.kjv_text}</div>
+            <div><strong>UBG:</strong> ${escapeHtml(c.ubg_text)}</div>
+            <div style="margin-top:5px;color:#cbd5e1"><strong>YLT:</strong> ${escapeHtml(c.ylt_text)}</div>
+            <div style="margin-top:4px;color:#94a3b8;font-size:0.8rem"><strong>KJV:</strong> ${escapeHtml(c.kjv_text)}</div>
           </div>
           <div class="audit-box ${nwtBoxCls}">
             <span class="audit-box-label">${isPl ? "Przekład Nowego Świata (NWT — Świadkowie Jehowy)" : "New World Translation (NWT — Jehovah's Witnesses)"}</span>
-            <div>${isPl ? c.nwt_pl : c.nwt_en}</div>
+            <div>${escapeHtml(isPl ? c.nwt_pl : c.nwt_en)}</div>
           </div>
         </div>
-        <div class="audit-analysis"><strong>${isPl ? "Analiza rękopiśmienna i gramatyczna:" : "Manuscript & Grammatical Analysis:"}</strong> ${isPl ? c.analysis_pl : c.analysis_en}</div>
-        ${(c.shared_pl || c.shared_en) ? `<div class="audit-shared-note"><strong>${isPl ? "Kontekst porównawczy przekładów:" : "Cross-translation context:"}</strong> ${isPl ? c.shared_pl : c.shared_en}</div>` : ""}
+        <div class="audit-analysis"><strong>${isPl ? "Analiza rękopiśmienna i gramatyczna:" : "Manuscript & Grammatical Analysis:"}</strong> ${escapeHtml(isPl ? c.analysis_pl : c.analysis_en)}</div>
+        ${(c.shared_pl || c.shared_en) ? `<div class="audit-shared-note"><strong>${isPl ? "Kontekst porównawczy przekładów:" : "Cross-translation context:"}</strong> ${escapeHtml(isPl ? c.shared_pl : c.shared_en)}</div>` : ""}
       </div>`;
   }).join("");
 }
@@ -2322,8 +2562,8 @@ function renderStudyPaths() {
       return `
         <div class="study-step ${isDone ? "done" : ""}">
           <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleStudyStep('${sid}', this.checked)" aria-label="${isPl ? "Zakończ krok" : "Complete step"}" />
-          <div class="study-step-body" onclick="jumpToReader(${st.b}, ${st.c}, ${st.v})">
-            <strong>${bookName(st.b)} ${st.c}:${st.v}</strong> — ${isPl ? st.note_pl : st.note_en}
+          <div class="study-step-body" role="button" tabindex="0" onclick="jumpToReader(${st.b}, ${st.c}, ${st.v})">
+            <strong>${escapeHtml(bookName(st.b))} ${st.c}:${st.v}</strong> — ${escapeHtml(isPl ? st.note_pl : st.note_en)}
           </div>
         </div>`;
     }).join("");
@@ -2340,27 +2580,27 @@ function renderStudyPaths() {
 }
 
 function renderHubsAndProphecies() {
-  const lang = state.langPrimary;
+  const lang = state.biblesCache[state.langPrimary] ? state.langPrimary : (state.uiLang === "en" ? "en_kjv" : "pl_ubg");
   $("crossTestamentList").innerHTML = state.graph.top_cross_testament.map((item) => {
     const [ob, oc, ov] = item.ot, [nb, nc, nv] = item.nt;
     const otTxt = getVerseText(lang, ob, oc, ov), ntTxt = getVerseText(lang, nb, nc, nv);
     return `
-      <div class="hub-card" onclick="jumpToReader(${ob}, ${oc}, ${ov})">
+      <div class="hub-card" role="button" tabindex="0" onclick="jumpToReader(${ob}, ${oc}, ${ov})">
         <div class="hub-top">
-          <span class="hub-ref">${bookName(ob)} ${oc}:${ov} ⟶ ${bookName(nb)} ${nc}:${nv}</span>
+          <span class="hub-ref">${escapeHtml(bookName(ob))} ${oc}:${ov} ⟶ ${escapeHtml(bookName(nb))} ${nc}:${nv}</span>
           <span class="badge">~${item.years_apart} ${t("yearsApart")} · ★ ${item.votes}</span>
         </div>
-        <div class="hub-verse-preview"><span class="tag-ot">${t("ot")}:</span> ${otTxt.slice(0, 130)}${otTxt.length > 130 ? "…" : ""}<br/><span class="tag-nt">${t("nt")}:</span> ${ntTxt.slice(0, 130)}${ntTxt.length > 130 ? "…" : ""}</div>
+        <div class="hub-verse-preview"><span class="tag-ot">${t("ot")}:</span> ${escapeHtml(otTxt.slice(0, 130))}${otTxt.length > 130 ? "…" : ""}<br/><span class="tag-nt">${t("nt")}:</span> ${escapeHtml(ntTxt.slice(0, 130))}${ntTxt.length > 130 ? "…" : ""}</div>
       </div>`;
   }).join("");
 
   $("topHubsList").innerHTML = state.graph.top_hubs.map((h, i) => `
-    <div class="hub-card" onclick="jumpToReader(${h.b}, ${h.c}, ${h.v})">
+    <div class="hub-card" role="button" tabindex="0" onclick="jumpToReader(${h.b}, ${h.c}, ${h.v})">
       <div class="hub-top">
-        <span class="hub-ref">#${i + 1} · ${bookName(h.b)} ${h.c}:${h.v}</span>
+        <span class="hub-ref">#${i + 1} · ${escapeHtml(bookName(h.b))} ${h.c}:${h.v}</span>
         <span class="badge">${fmt(h.deg)} ${t("linksCount")} · ${state.graph.books[h.b].testament === "OT" ? t("ot") : t("nt")}</span>
       </div>
-      <div class="hub-verse-preview">${getVerseText(lang, h.b, h.c, h.v)}</div>
+      <div class="hub-verse-preview">${escapeHtml(getVerseText(lang, h.b, h.c, h.v))}</div>
     </div>`).join("");
 }
 
@@ -2488,8 +2728,17 @@ function renderMethodology() {
 }
 
 // ==================== TAB 0: HOME & HELP MODAL (?) ====================
-function openHelpModal() { $("helpModal").classList.remove("hidden"); }
-function closeHelpModal() { $("helpModal").classList.add("hidden"); }
+let lastFocusedBeforeModal = null;
+function openHelpModal() {
+  lastFocusedBeforeModal = document.activeElement;
+  $("helpModal").classList.remove("hidden");
+  setTimeout(() => $("closeHelpBtn")?.focus(), 20);
+}
+function closeHelpModal() {
+  $("helpModal").classList.add("hidden");
+  lastFocusedBeforeModal?.focus?.();
+  lastFocusedBeforeModal = null;
+}
 
 function renderHome() {
   const isPl = state.uiLang === "pl";
@@ -2532,7 +2781,7 @@ function renderHome() {
       </div>
       <div class="modules-grid" style="margin-bottom:0">
         ${g.items.map((m) => `
-          <div class="module-card" onclick="switchTab('${m.tab}')">
+          <div class="module-card" role="button" tabindex="0" onclick="switchTab('${m.tab}')">
             <div class="module-card-top">
               <span class="module-card-title">${m.icon} ${isPl ? m.tPl : m.tEn}</span>
               <span class="badge">${m.badge}</span>
@@ -2549,15 +2798,15 @@ function renderHome() {
     { b: 65, c: 21, v: 1, label: isPl ? "~95 n.e." : "~95 AD", hintPl: "Nowe niebo i nowa ziemia", hintEn: "A new heaven and a new earth" },
   ];
   $("featuredChain").innerHTML = chain.map((s, i) => `
-    <div class="chain-step" onclick="jumpToReader(${s.b}, ${s.c}, ${s.v})">
-      <strong>${bookName(s.b)} ${s.c}:${s.v} <small class="muted">(${s.label})</small></strong>
+    <div class="chain-step" role="button" tabindex="0" onclick="jumpToReader(${s.b}, ${s.c}, ${s.v})">
+      <strong>${escapeHtml(bookName(s.b))} ${s.c}:${s.v} <small class="muted">(${s.label})</small></strong>
       <span>${isPl ? s.hintPl : s.hintEn}</span>
     </div>${i < chain.length - 1 ? `<span class="chain-arrow">→</span>` : ""}
   `).join("");
   renderDailyBridge();
 }
 
-function renderDailyBridge() {
+async function renderDailyBridge() {
   const list = state.graph?.top_cross_testament;
   if (!list || list.length === 0) return;
   if (state.dailyBridgeIdx < 0) {
@@ -2567,16 +2816,17 @@ function renderDailyBridge() {
   const item = list[state.dailyBridgeIdx % list.length];
   const [ob, oc, ov] = item.ot, [nb, nc, nv] = item.nt;
   const lang = state.uiLang === "pl" ? "pl_ubg" : "en_kjv";
+  if (!state.biblesCache[lang]) await loadBibleEdition(lang).catch(() => {});
   const otTxt = getVerseText(lang, ob, oc, ov);
   const ntTxt = getVerseText(lang, nb, nc, nv);
   $("dailyBridgeBox").innerHTML = `
-    <div class="daily-verse-card" onclick="jumpToReader(${ob}, ${oc}, ${ov})">
-      <div class="daily-verse-head"><strong>${bookName(ob)} ${oc}:${ov}</strong><span class="tag-ot">${t("ot")}</span></div>
+    <div class="daily-verse-card" role="button" tabindex="0" onclick="jumpToReader(${ob}, ${oc}, ${ov})">
+      <div class="daily-verse-head"><strong>${escapeHtml(bookName(ob))} ${oc}:${ov}</strong><span class="tag-ot">${t("ot")}</span></div>
       <div class="daily-verse-text">${escapeHtml(otTxt)}</div>
     </div>
     <div class="daily-bridge-mid"><span>⇄</span>~${item.years_apart} ${t("yearsApart")}<br/><small class="muted">★ ${item.votes}</small></div>
-    <div class="daily-verse-card" onclick="jumpToReader(${nb}, ${nc}, ${nv})">
-      <div class="daily-verse-head"><strong>${bookName(nb)} ${nc}:${nv}</strong><span class="tag-nt">${t("nt")}</span></div>
+    <div class="daily-verse-card" role="button" tabindex="0" onclick="jumpToReader(${nb}, ${nc}, ${nv})">
+      <div class="daily-verse-head"><strong>${escapeHtml(bookName(nb))} ${nc}:${nv}</strong><span class="tag-nt">${t("nt")}</span></div>
       <div class="daily-verse-text">${escapeHtml(ntTxt)}</div>
     </div>`;
 }
@@ -2714,8 +2964,8 @@ const TIPS = {
     en: ["L / ER / CFG (Avg. path)", "Average hops between any two chapters (L) compared against ER and CFG random null models."],
   },
   sigmaNull: {
-    pl: ["Indeks Małego Świata (σ)", "Wzór: (C / C_losowe) ÷ (L / L_losowe). Wartość σ > 1 oznacza sieć bardziej skupioną niż losowa; przy progu ≥10 Biblia osiąga σ = 48,47 (ER) i 11,91 (CFG)."],
-    en: ["Small-World Index (σ)", "Formula: (C / C_rand) ÷ (L / L_rand). σ > 1 signals more structure than random; at threshold ≥10 the Bible reaches σ = 48.47 (ER) and 11.91 (CFG)."],
+    pl: ["Indeks Małego Świata (σ)", "Wzór: (C / C_losowe) ÷ (L / L_losowe). Wartość σ > 1 oznacza sieć bardziej skupioną niż losowa; przy progu ≥10 Biblia osiąga dokładnie σ = 37,61 (ER) i 13,20 (CFG)."],
+    en: ["Small-World Index (σ)", "Formula: (C / C_rand) ÷ (L / L_rand). σ > 1 signals more structure than random; at threshold ≥10 the Bible reaches exact σ = 37.61 (ER) and 13.20 (CFG)."],
   },
   modularity: {
     pl: ["Modularność Louvain", "Mierzy, jak wyraźnie sieć dzieli się na osobne grupy tematyczne (0 = brak podziału, 0,3–0,7 = bardzo wyraźna struktura)."],
@@ -2785,10 +3035,7 @@ function setupGlobalTooltips() {
       hide();
     }
   });
-  // Make all [data-tip] elements keyboard-focusable without overriding buttons
-  document.querySelectorAll("[data-tip]").forEach((el) => {
-    if (el.tagName !== "BUTTON" && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
-  });
+  hydrateTips();
   window.addEventListener("scroll", hide, { passive: true });
 }
 

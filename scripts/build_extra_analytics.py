@@ -70,13 +70,24 @@ def build_entities():
     compiled = [(e[0], re.compile(e[4], re.I)) for e in ENTITIES]
     n_ent = len(ENTITIES)
 
+    # Load per-book cross-reference counts so sample verses pick iconic, well-connected verses
+    # balanced across distinct books (and both Testaments when present!) instead of 4 consecutive Gen 1 verses.
+    xref_dir = os.path.join(WEB_DATA, "xrefs")
+    xref_deg = {}
+    for b_idx in range(66):
+        xp = os.path.join(xref_dir, f"book_{b_idx:02d}.json")
+        if os.path.exists(xp):
+            xd = json.load(open(xp, encoding="utf-8"))
+            for cv, links in xd.items():
+                c_s, v_s = cv.split(":")
+                xref_deg[(b_idx, int(c_s), int(v_s))] = len(links) + (links[0][3] if links else 0)
+
     total_counts = [0] * n_ent
     ot_counts = [0] * n_ent
     nt_counts = [0] * n_ent
     per_book = [[0] * 66 for _ in range(n_ent)]
-    # Top 3 verses (first notable matches) per entity + verse co-occurrence across entities
     cooccur = [[0] * n_ent for _ in range(n_ent)]
-    sample_refs = [[] for _ in range(n_ent)]
+    candidate_refs = [[] for _ in range(n_ent)]
 
     for b_idx in range(66):
         is_ot = b_idx < 39
@@ -94,8 +105,8 @@ def build_entities():
                             nt_counts[e_i] += hits
                         per_book[e_i][b_idx] += hits
                         present.append(e_i)
-                        if len(sample_refs[e_i]) < 4:
-                            sample_refs[e_i].append([b_idx, c_idx + 1, v_idx + 1])
+                        score = xref_deg.get((b_idx, c_idx + 1, v_idx + 1), 0) + hits * 15
+                        candidate_refs[e_i].append((score, b_idx, c_idx + 1, v_idx + 1))
                 for a_pos in range(len(present)):
                     ea = present[a_pos]
                     for b_pos in range(a_pos + 1, len(present)):
@@ -103,12 +114,38 @@ def build_entities():
                         cooccur[ea][eb] += 1
                         cooccur[eb][ea] += 1
 
-    # Also store the highest-density verses (not just first 4) for top jump
+    def pick_diverse_samples(cands):
+        cands_sorted = sorted(cands, key=lambda x: x[0], reverse=True)
+        ot_c = [x for x in cands_sorted if x[1] < 39]
+        nt_c = [x for x in cands_sorted if x[1] >= 39]
+        chosen, used_books = [], set()
+
+        def take_from(pool, limit):
+            for _, b, c, v in pool:
+                if len(chosen) >= limit:
+                    break
+                if b not in used_books:
+                    chosen.append([b, c, v])
+                    used_books.add(b)
+
+        if ot_c and nt_c:
+            take_from(ot_c, 2)
+            take_from(nt_c, 4)
+        take_from(cands_sorted, 4)
+        if len(chosen) < 4:
+            seen = {tuple(x) for x in chosen}
+            for _, b, c, v in cands_sorted:
+                if len(chosen) >= 4:
+                    break
+                if (b, c, v) not in seen:
+                    chosen.append([b, c, v])
+                    seen.add((b, c, v))
+        chosen.sort()
+        return chosen
+
     entities_out = []
     for e_i, (eid, pl, en, cat, _) in enumerate(ENTITIES):
-        # Top 5 books for this entity
         top_books = sorted([(per_book[e_i][b], b) for b in range(66) if per_book[e_i][b] > 0], reverse=True)[:5]
-        # Top 6 co-occurring entities
         top_co = sorted([(cooccur[e_i][j], j) for j in range(n_ent) if j != e_i and cooccur[e_i][j] > 0], reverse=True)[:6]
         entities_out.append({
             "id": eid,
@@ -121,7 +158,7 @@ def build_entities():
             "per_book": per_book[e_i],
             "top_books": [{"b": b, "count": cnt} for cnt, b in top_books],
             "top_co": [{"idx": j, "count": cnt} for cnt, j in top_co],
-            "sample_refs": sample_refs[e_i],
+            "sample_refs": pick_diverse_samples(candidate_refs[e_i]),
         })
         print(f"  {eid:14s} | total={total_counts[e_i]:6,d} | OT={ot_counts[e_i]:5,d} | NT={nt_counts[e_i]:5,d}")
 

@@ -2,90 +2,120 @@
   {
     "code": "pl_ubg",
     "label": "Polski — Uwspółcześniona Biblia Gdańska (UBG)",
+    "label_pl": "Polski — Uwspółcześniona Biblia Gdańska (UBG)",
+    "label_en": "Polish — Updated Gdańsk Bible (UBG)",
     "lang": "PL",
     "rtl": false
   },
   {
     "code": "en_kjv",
     "label": "English — King James Version (KJV)",
+    "label_pl": "English — King James Version (KJV)",
+    "label_en": "English — King James Version (KJV)",
     "lang": "EN",
     "rtl": false
   },
   {
     "code": "en_ylt98",
     "label": "English — Young's Literal Translation (Dosłowny)",
+    "label_pl": "English — Young's Literal Translation (Dosłowny)",
+    "label_en": "English — Young's Literal Translation (Literal)",
     "lang": "EN",
     "rtl": false
   },
   {
     "code": "en_web",
     "label": "English — World English Bible (WEB)",
+    "label_pl": "English — World English Bible (WEB)",
+    "label_en": "English — World English Bible (WEB)",
     "lang": "EN",
     "rtl": false
   },
   {
     "code": "en_asv",
     "label": "English — American Standard Version (ASV 1901)",
+    "label_pl": "English — American Standard Version (ASV 1901)",
+    "label_en": "English — American Standard Version (ASV 1901)",
     "lang": "EN",
     "rtl": false
   },
   {
     "code": "en_bbe",
     "label": "English — Basic English (BBE)",
+    "label_pl": "English — Basic English (BBE)",
+    "label_en": "English — Basic English (BBE)",
     "lang": "EN",
     "rtl": false
   },
   {
     "code": "de_sch1951",
     "label": "Deutsch — Schlachter 1951",
+    "label_pl": "Deutsch — Schlachter 1951",
+    "label_en": "Deutsch — Schlachter 1951",
     "lang": "DE",
     "rtl": false
   },
   {
     "code": "es_rvr1960",
     "label": "Español — Reina-Valera 1960",
+    "label_pl": "Español — Reina-Valera 1960",
+    "label_en": "Español — Reina-Valera 1960",
     "lang": "ES",
     "rtl": false
   },
   {
     "code": "fr_apee",
     "label": "Français — La Bible de l'Épée",
+    "label_pl": "Français — La Bible de l'Épée",
+    "label_en": "Français — La Bible de l'Épée",
     "lang": "FR",
     "rtl": false
   },
   {
     "code": "it_irb20",
     "label": "Italiano — Riveduta 2020",
+    "label_pl": "Italiano — Riveduta 2020",
+    "label_en": "Italiano — Riveduta 2020",
     "lang": "IT",
     "rtl": false
   },
   {
     "code": "pt_nvi",
     "label": "Português — Nova Versão Internacional",
+    "label_pl": "Português — Nova Versão Internacional",
+    "label_en": "Português — Nova Versão Internacional",
     "lang": "PT",
     "rtl": false
   },
   {
     "code": "cs_bkr",
     "label": "Čeština — Bible kralická",
+    "label_pl": "Čeština — Bible kralická",
+    "label_en": "Čeština — Bible kralická",
     "lang": "CS",
     "rtl": false
   },
   {
     "code": "la_vulg",
     "label": "Latina — Vulgata",
+    "label_pl": "Latina — Vulgata",
+    "label_en": "Latina — Vulgate",
     "lang": "LA",
     "rtl": false
   },
   {
     "code": "el_fpb",
     "label": "Ελληνικά — Modern Greek",
+    "label_pl": "Ελληνικά — Modern Greek",
+    "label_en": "Ελληνικά — Modern Greek",
     "lang": "EL",
     "rtl": false
   },
   {
     "code": "orig_he_grc",
     "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)",
+    "label_pl": "Oryginał — Hebrajski (WLC) + Grecki (TR)",
+    "label_en": "Original — Hebrew (WLC) + Greek (TR)",
     "lang": "HE/GRC",
     "rtl_ot": true
   }

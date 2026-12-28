@@ -16,7 +16,7 @@ Interaktywna analiza grafowa całej Biblii (**31 102 wersetów**, **1 189 rozdzi
   - **Test Kanonu (85 tekstów):** 66 ksiąg kanonu + 7 deuterokanonicznych ST + 1 Księga Henocha + 4 pisma Ojców Apostolskich (*Didache*, *1 Klemensa*, *Barnaby*, *Ignacego*) + 7 odrzuconych ewangelii gnostyckich/NT (modele KJV-norm i współczesny WEB).
   - **Metodologia:** modele zerowe (ER i CFG przy progu ≥1, ≥3, ≥10), 7 wspólnot Louvain, test bez ksiąg paralelnych (`obs / shuffle`) oraz **ścisła kontrola długości tekstu** (okna po 340 tokenów × 25).
 - **3. Tekst i studium**
-  - **Czytnik (15 wydań):** do 3 przekładów naraz + szybkie zestawy (`PL + EN`, `PL + Oryginał`, `3× PL + EN + Oryg.`, `KJV vs YLT`), podświetlanie różnic słownych, filtr odsyłaczy (`Wszystkie / ST / NT`), wyszukiwarka (skrót `/`), zakładki, notatki (`localStorage` + eksport `.md`), historia przejść i pasek powrotu **`← Wróć do: …`**.
+  - **Czytnik (15 wydań):** do 3 przekładów naraz + szybkie zestawy (`PL + EN`, `PL + Oryginał`, `3× PL + EN + Oryg.`, `KJV vs YLT`), podświetlanie różnic słownych, filtr odsyłaczy (`Wszystkie / ST / NT`), wyszukiwarka pełnotekstowa i **szybki skok po referencji** (np. `Jana 3:16`, `Rdz 1:1`, `Ps 23`, skrót `/`), lokalny cache wydań (Cache API), zakładki, notatki (`localStorage` + eksport `.md`), historia przejść i pasek powrotu **`← Wróć do: …`**.
   - **Audyt Przekładów (18 przypadków):** oryginał hebrajski/grecki, klasyczne przekłady (UBG, YLT, KJV) i NWT z jawnym podziałem na `distinctive` / `debated` / `agrees`.
   - **Ścieżki i Węzły:** 5 tematycznych ścieżek studium z zapisywanym postępem (i przyciskiem resetu), 60 najsilniejszych mostów ST ↔ NT oraz 40 wersetów-zworników.
 
@@ -24,15 +24,15 @@ Interaktywna analiza grafowa całej Biblii (**31 102 wersetów**, **1 189 rozdzi
 
 - **Czcionki:** `Lora` (nagłówki i liczby), `Literata` (tekst Biblii), `Frank Ruhl Libre` (hebrajski WLC, RTL), `Inter` (interfejs i tabele), `Cinzel` (znak marki).
 - **Nawigacja:** dwupoziomowy pasek kategorii, pasek powrotu po skokach do wersetów, nawigacja krok po kroku na dole każdej zakładki, obsługa Wstecz/Dalej w przeglądarce.
-- **Dostępność:** przełącznik języka z ostrymi **flagami SVG (`PL` / `EN`)**, 24 dwujęzyczne dymki (`[data-tip]`) wyjaśniające każdy próg i wskaźnik statystyczny (hover, klawiatura `Tab`, dotyk).
+- **Dostępność i responsywność:** przełącznik języka z ostrymi **flagami SVG (`PL` / `EN`)**, 28 dwujęzycznych dymków (`[data-tip]`) i **Słownik pojęć prostym językiem**, pełna obsługa klawiatury (`Tab`, focus trap w modalu, link „Przejdź do treści”), responsywny układ mobile (`375px+`, 0 px poziomego overflow) oraz tryb druku (`@media print`).
 
-## Uruchomienie lokalne i odtworzenie analiz
+## Uruchomienie lokalne, odtworzenie analiz i audyt
 
 ```bash
 python -m http.server 8765 --directory web
 ```
 
-Odtworzenie danych źródłowych (Python 3.10+, `networkx`, `numpy`, `scipy`, `requests`):
+Odtworzenie danych źródłowych i automatyczna weryfikacja spójności (Python 3.10+, `networkx`, `numpy`, `scipy`, `requests`):
 
 ```bash
 python scripts/download_data.py
@@ -42,7 +42,10 @@ python scripts/analyze_canon_test.py
 python scripts/build_extra_analytics.py
 python scripts/build_translation_audit.py
 python scripts/analyze_robustness.py
+python scripts/audit_pipeline.py
 ```
+
+Workflow GitHub Pages (`.github/workflows/pages.yml`) automatycznie uruchamia `node --check web/app.js` oraz `python scripts/audit_pipeline.py` przed każdym wdrożeniem.
 
 ## Źródła danych
 

@@ -16,9 +16,10 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
+  <a href="#mainContent" class="skip-link" data-i18n="skipToMain">Przejdź do treści</a>
+  <header class="topbar" id="topbar">
     <div class="topbar-top">
-      <div class="brand" id="brandHome" title="Strona główna">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="Strona główna">
         <div class="brand-icon">✦</div>
         <div>
           <h1 data-i18n="appTitle">Biblia — Architektura Słowa</h1>
@@ -50,7 +51,7 @@
       </div>
     </div>
 
-    <nav class="nav-categories" role="navigation" aria-label="Kategorie główne">
+    <nav id="mainNav" class="nav-categories" role="navigation" aria-label="Kategorie główne">
       <button type="button" class="cat-tab active" data-cat="home" data-i18n="catNavHome">🏠 Start</button>
       <button type="button" class="cat-tab" data-cat="overview" data-i18n="catNavOverview">1. Cały obraz</button>
       <button type="button" class="cat-tab" data-cat="evidence" data-i18n="catNavEvidence">2. Badania i dowody</button>
@@ -63,7 +64,7 @@
     </div>
   </header>
 
-  <main class="container">
+  <main class="container" id="mainContent">
     <div id="returnBar" class="return-bar hidden">
       <button type="button" id="returnBackBtn" class="return-back-btn"></button>
       <button type="button" id="returnDismissBtn" class="return-dismiss" title="Ukryj">✕</button>
@@ -199,8 +200,8 @@
       <div class="info-grid-2">
         <div class="card">
           <h3 data-i18n="topoTitle">Topologia sieci i modele zerowe</h3>
-          <p class="muted" data-i18n="topoDesc">
-            Przy progu ≥1 rozdziały dzieli średnio 1,79–1,80 kroku — ale duża część tego efektu wynika z wysokiej gęstości (20% wszystkich par). Prawdziwa struktura „Małego Świata” ujawnia się po odfiltrowaniu szumu: przy progu ≥10 współczynnik σ wynosi aż <strong>48,47</strong> względem grafu losowego ER i <strong>11,91</strong> względem modelu zachowującego stopnie. Zobacz pełną weryfikację w zakładce <strong>Metodologia</strong>.
+          <p class="muted" data-i18n-html="topoDesc">
+            Przy progu ≥1 rozdziały dzieli średnio 1,80 kroku (σ = <strong>1,65</strong> względem losowego grafu ER) — duża część tego efektu wynika z wysokiej gęstości (20% par). Prawdziwa struktura „Małego Świata” ujawnia się po odfiltrowaniu szumu: przy progu ≥10 współczynnik σ rośnie do <strong>37,61</strong> (ER) i <strong>13,20</strong> (CFG). Zobacz pełną weryfikację w zakładce <strong>Metodologia</strong>.
           </p>
           <div id="topoStats" class="mini-stats"></div>
         </div>
@@ -301,12 +302,12 @@
       <div class="card reader-toolbar">
         <div class="reader-toolbar-row">
           <div class="reader-nav-group">
-            <select id="readerBook"></select>
-            <select id="readerChapter"></select>
-            <button id="prevChapBtn" class="btn-icon" title="Poprzedni rozdział (←)">◀</button>
-            <button id="nextChapBtn" class="btn-icon" title="Następny rozdział (→)">▶</button>
-            <button id="fontDecBtn" class="btn-icon" title="Zmniejsz czcionkę">A−</button>
-            <button id="fontIncBtn" class="btn-icon" title="Powiększ czcionkę">A+</button>
+            <select id="readerBook" aria-label="Księga"></select>
+            <select id="readerChapter" aria-label="Rozdział"></select>
+            <button type="button" id="prevChapBtn" class="btn-icon" title="Poprzedni rozdział (←)" aria-label="Poprzedni rozdział">◀</button>
+            <button type="button" id="nextChapBtn" class="btn-icon" title="Następny rozdział (→)" aria-label="Następny rozdział">▶</button>
+            <button type="button" id="fontDecBtn" class="btn-icon" title="Zmniejsz czcionkę" aria-label="Zmniejsz czcionkę">A−</button>
+            <button type="button" id="fontIncBtn" class="btn-icon" title="Powiększ czcionkę" aria-label="Powiększ czcionkę">A+</button>
           </div>
 
           <div class="reader-search-group">
@@ -315,18 +316,18 @@
               <option value="ot" data-i18n="scopeOt">ST</option>
               <option value="nt" data-i18n="scopeNt">NT</option>
             </select>
-            <input type="search" id="bibleSearchInput" placeholder="Szukaj (np. miłość, pasterz)..." />
-            <button id="bibleSearchBtn" class="btn-primary" data-i18n="btnSearch">Szukaj</button>
-            <button id="toggleNotesDrawerBtn" class="btn-ghost" title="Moje zakładki i notatki">★ <span id="bmCountBadge">0</span></button>
+            <input type="search" id="bibleSearchInput" placeholder="Szukaj lub skocz (np. Jana 3:16, miłość)..." />
+            <button type="button" id="bibleSearchBtn" class="btn-primary" data-i18n="btnSearch">Szukaj</button>
+            <button type="button" id="toggleNotesDrawerBtn" class="btn-ghost" title="Moje zakładki i notatki" aria-label="Moje zakładki i notatki">★ <span id="bmCountBadge">0</span></button>
           </div>
         </div>
 
         <div class="reader-presets-row" id="readerPresets">
           <span class="muted" style="font-size:0.76rem" data-i18n="presetsLabel">Szybkie zestawy:</span>
-          <button type="button" class="chip" data-preset="pl_en">PL + EN (KJV)</button>
-          <button type="button" class="chip" data-preset="pl_orig">PL + Hebr./Gr.</button>
-          <button type="button" class="chip" data-preset="pl_en_orig">3× PL + EN + Oryg.</button>
-          <button type="button" class="chip" data-preset="kjv_ylt">KJV vs. YLT (diff)</button>
+          <button type="button" class="chip" data-preset="pl_en" aria-pressed="false">PL + EN (KJV)</button>
+          <button type="button" class="chip" data-preset="pl_orig" aria-pressed="false" data-i18n="presetPlOrig">PL + Hebr./Gr.</button>
+          <button type="button" class="chip" data-preset="pl_en_orig" aria-pressed="false" data-i18n="presetPlEnOrig">3× PL + EN + Oryg.</button>
+          <button type="button" class="chip" data-preset="kjv_ylt" aria-pressed="false">KJV vs. YLT (diff)</button>
         </div>
 
         <div class="reader-lang-group">
@@ -541,7 +542,7 @@
 
       <div class="card">
         <h3 data-i18n="apoDetailTitle">Szczegółowy raport wszystkich 19 tekstów pozakanonicznych</h3>
-        <p class="muted" style="margin-bottom:12px" data-i18n="apoHonestNote">
+        <p class="muted" style="margin-bottom:12px" data-i18n-html="apoHonestNote">
           Uwaga metodologiczna: krótkie pisma (np. <em>Ewangelia Marii</em> — 346 tokenów, <em>Ignacy</em> — 688 tokenów) naturalnie mają niższą surową zbieżność leksykalną w TF-IDF, natomiast długie apokryfy gnostyckie (<em>Ewangelia Filipa</em> — 3 163 tok., <em>Apokryf Jana</em> — 3 014 tok.) są porównywalne długością do <em>1 Klemensa</em> (4 916 tok.) i <em>Listu Barnaby</em> (3 541 tok.), a mimo to konsekwentnie odstają od kanonu.
         </p>
         <div class="table-wrap">
@@ -669,7 +670,7 @@
               <tbody></tbody>
             </table>
           </div>
-          <p class="muted" style="margin-top:8px;font-size:0.79rem" data-i18n="nullLegendPlain">
+          <p class="muted" style="margin-top:8px;font-size:0.79rem" data-i18n-html="nullLegendPlain">
             <strong>Skróty:</strong> C = skupienie w prawdziwej Biblii · ER = sieć całkowicie losowa · CFG = losowa, ale z taką samą liczbą połączeń na rozdział · L = średnia liczba kroków między rozdziałami.
           </p>
           <div id="crossExpNote" class="audit-analysis" style="margin-top:12px"></div>
@@ -684,7 +685,7 @@
 
       <div class="card">
         <h3 data-i18n="litRobTitle">B. Odporność porównania literackiego (bez ksiąg paralelnych + test przetasowania)</h3>
-        <p class="muted" style="margin-bottom:10px" data-i18n="litRobDesc">
+        <p class="muted" style="margin-bottom:10px" data-i18n-html="litRobDesc">
           Co się stanie, gdy usuniemy z Biblii znane powtórzenia (1–2 Kronik, Ewangelię Marka i Łukasza, List Judy)? Wskaźnik <code>obs / shuffle</code> porównuje liczbę motywów długodystansowych z losową permutacją 120 segmentów: wartości bliskie 0,1 oznaczają dzieło posklejane z osobnych bloków (antologia).
         </p>
         <div class="table-wrap">
@@ -749,8 +750,8 @@
         <button type="button" id="closeHelpBtn" class="btn-ghost" aria-label="Zamknij">✕</button>
       </div>
       <div class="segmented" style="margin-bottom:12px" role="tablist">
-        <button type="button" class="seg-btn active" id="helpTabAbout" data-i18n="helpTabAbout">O projekcie</button>
-        <button type="button" class="seg-btn" id="helpTabGlossary" data-i18n="helpTabGlossary">Słownik pojęć (prostym językiem)</button>
+        <button type="button" class="seg-btn active" id="helpTabAbout" role="tab" aria-selected="true" data-i18n="helpTabAbout">O projekcie</button>
+        <button type="button" class="seg-btn" id="helpTabGlossary" role="tab" aria-selected="false" data-i18n="helpTabGlossary">Słownik pojęć (prostym językiem)</button>
       </div>
       <div class="help-grid" id="helpGrid"></div>
       <div class="help-grid hidden" id="helpGlossaryGrid"></div>

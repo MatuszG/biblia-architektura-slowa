@@ -6,21 +6,21 @@ WEB_DATA = os.path.join(ROOT, "web", "data")
 WEB_BIBLES = os.path.join(WEB_DATA, "bibles")
 
 EDITIONS = [
-    {"code": "pl_ubg", "label": "Polski — Uwspółcześniona Biblia Gdańska (UBG)", "lang": "PL", "rtl": False},
-    {"code": "en_kjv", "label": "English — King James Version (KJV)", "lang": "EN", "rtl": False},
-    {"code": "en_ylt98", "label": "English — Young's Literal Translation (Dosłowny)", "lang": "EN", "rtl": False},
-    {"code": "en_web", "label": "English — World English Bible (WEB)", "lang": "EN", "rtl": False},
-    {"code": "en_asv", "label": "English — American Standard Version (ASV 1901)", "lang": "EN", "rtl": False},
-    {"code": "en_bbe", "label": "English — Basic English (BBE)", "lang": "EN", "rtl": False},
-    {"code": "de_sch1951", "label": "Deutsch — Schlachter 1951", "lang": "DE", "rtl": False},
-    {"code": "es_rvr1960", "label": "Español — Reina-Valera 1960", "lang": "ES", "rtl": False},
-    {"code": "fr_apee", "label": "Français — La Bible de l'Épée", "lang": "FR", "rtl": False},
-    {"code": "it_irb20", "label": "Italiano — Riveduta 2020", "lang": "IT", "rtl": False},
-    {"code": "pt_nvi", "label": "Português — Nova Versão Internacional", "lang": "PT", "rtl": False},
-    {"code": "cs_bkr", "label": "Čeština — Bible kralická", "lang": "CS", "rtl": False},
-    {"code": "la_vulg", "label": "Latina — Vulgata", "lang": "LA", "rtl": False},
-    {"code": "el_fpb", "label": "Ελληνικά — Modern Greek", "lang": "EL", "rtl": False},
-    {"code": "orig_he_grc", "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)", "lang": "HE/GRC", "rtl_ot": True},
+    {"code": "pl_ubg", "label": "Polski — Uwspółcześniona Biblia Gdańska (UBG)", "label_pl": "Polski — Uwspółcześniona Biblia Gdańska (UBG)", "label_en": "Polish — Updated Gdańsk Bible (UBG)", "lang": "PL", "rtl": False},
+    {"code": "en_kjv", "label": "English — King James Version (KJV)", "label_pl": "English — King James Version (KJV)", "label_en": "English — King James Version (KJV)", "lang": "EN", "rtl": False},
+    {"code": "en_ylt98", "label": "English — Young's Literal Translation (Dosłowny)", "label_pl": "English — Young's Literal Translation (Dosłowny)", "label_en": "English — Young's Literal Translation (Literal)", "lang": "EN", "rtl": False},
+    {"code": "en_web", "label": "English — World English Bible (WEB)", "label_pl": "English — World English Bible (WEB)", "label_en": "English — World English Bible (WEB)", "lang": "EN", "rtl": False},
+    {"code": "en_asv", "label": "English — American Standard Version (ASV 1901)", "label_pl": "English — American Standard Version (ASV 1901)", "label_en": "English — American Standard Version (ASV 1901)", "lang": "EN", "rtl": False},
+    {"code": "en_bbe", "label": "English — Basic English (BBE)", "label_pl": "English — Basic English (BBE)", "label_en": "English — Basic English (BBE)", "lang": "EN", "rtl": False},
+    {"code": "de_sch1951", "label": "Deutsch — Schlachter 1951", "label_pl": "Deutsch — Schlachter 1951", "label_en": "Deutsch — Schlachter 1951", "lang": "DE", "rtl": False},
+    {"code": "es_rvr1960", "label": "Español — Reina-Valera 1960", "label_pl": "Español — Reina-Valera 1960", "label_en": "Español — Reina-Valera 1960", "lang": "ES", "rtl": False},
+    {"code": "fr_apee", "label": "Français — La Bible de l'Épée", "label_pl": "Français — La Bible de l'Épée", "label_en": "Français — La Bible de l'Épée", "lang": "FR", "rtl": False},
+    {"code": "it_irb20", "label": "Italiano — Riveduta 2020", "label_pl": "Italiano — Riveduta 2020", "label_en": "Italiano — Riveduta 2020", "lang": "IT", "rtl": False},
+    {"code": "pt_nvi", "label": "Português — Nova Versão Internacional", "label_pl": "Português — Nova Versão Internacional", "label_en": "Português — Nova Versão Internacional", "lang": "PT", "rtl": False},
+    {"code": "cs_bkr", "label": "Čeština — Bible kralická", "label_pl": "Čeština — Bible kralická", "label_en": "Čeština — Bible kralická", "lang": "CS", "rtl": False},
+    {"code": "la_vulg", "label": "Latina — Vulgata", "label_pl": "Latina — Vulgata", "label_en": "Latina — Vulgate", "lang": "LA", "rtl": False},
+    {"code": "el_fpb", "label": "Ελληνικά — Modern Greek", "label_pl": "Ελληνικά — Modern Greek", "label_en": "Ελληνικά — Modern Greek", "lang": "EL", "rtl": False},
+    {"code": "orig_he_grc", "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)", "label_pl": "Oryginał — Hebrajski (WLC) + Grecki (TR)", "label_en": "Original — Hebrew (WLC) + Greek (TR)", "lang": "HE/GRC", "rtl_ot": True},
 ]
 
 with open(os.path.join(WEB_DATA, "editions.json"), "w", encoding="utf-8") as f:

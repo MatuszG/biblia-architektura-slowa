@@ -82,6 +82,10 @@ def slice_between(text, start_marker, end_markers, label):
     return text.strip()
 
 
+def era_to_en(era_pl):
+    return era_pl.replace("p.n.e.", "BC").replace("n.e.", "AD")
+
+
 def load_extra_canonical_texts():
     extras = []
 
@@ -105,7 +109,7 @@ def load_extra_canonical_texts():
             "group": "deutero",
             "group_label_pl": "Deuterokanoniczne (ST)",
             "group_label_en": "Deuterocanonical (OT)",
-            "era": era, "text": txt,
+            "era": era, "era_pl": era, "era_en": era_to_en(era), "text": txt,
         })
 
     # 2. 1 Book of Enoch
@@ -117,7 +121,7 @@ def load_extra_canonical_texts():
         "group": "ot_apocrypha",
         "group_label_pl": "Apokryf ST (Henoch)",
         "group_label_en": "OT Pseudepigrapha (Enoch)",
-        "era": "~300–100 p.n.e.", "text": enoch_txt,
+        "era": "~300–100 p.n.e.", "era_pl": "~300–100 p.n.e.", "era_en": "~300–100 BC", "text": enoch_txt,
     })
 
     # 3. Orthodox Apostolic Fathers (non-canonical early Christian control group!)
@@ -139,7 +143,7 @@ def load_extra_canonical_texts():
             "group": "fathers",
             "group_label_pl": "Ojcowie Apostolscy (Kontrola)",
             "group_label_en": "Apostolic Fathers (Control)",
-            "era": era, "text": txt,
+            "era": era, "era_pl": era, "era_en": era_to_en(era), "text": txt,
         })
 
     # 4. Rejected Gnostic & Apocryphal NT Gospels (SURGICAL cleaning — no destructive regex!)
@@ -167,7 +171,7 @@ def load_extra_canonical_texts():
             "group": "nt_apocrypha",
             "group_label_pl": "Apokryf NT / Gnostycki",
             "group_label_en": "NT / Gnostic Apocrypha",
-            "era": era, "text": txt,
+            "era": era, "era_pl": era, "era_en": era_to_en(era), "text": txt,
         })
 
     # Verify NO boilerplate truncation happened!
@@ -236,6 +240,8 @@ def load_canon_docs(edition_file):
             "group_label_pl": "Kanon ST" if meta["testament"] == "OT" else "Kanon NT",
             "group_label_en": "Canon OT" if meta["testament"] == "OT" else "Canon NT",
             "era": f"{abs(meta['year'])} p.n.e." if meta["year"] < 0 else f"{meta['year']} n.e.",
+            "era_pl": f"{abs(meta['year'])} p.n.e." if meta["year"] < 0 else f"{meta['year']} n.e.",
+            "era_en": f"{abs(meta['year'])} BC" if meta["year"] < 0 else f"{meta['year']} AD",
             "text": txt,
         })
     return docs
@@ -298,6 +304,8 @@ def run_canon_experiment():
             "group_label_pl": d["group_label_pl"],
             "group_label_en": d["group_label_en"],
             "era": d["era"],
+            "era_pl": d["era_pl"],
+            "era_en": d["era_en"],
             "words": word_counts[i],
             "sim_canon": round(sim_canon, 4),
             "sim_ot": round(sim_ot, 4),

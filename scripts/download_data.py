@@ -53,17 +53,25 @@ def download_cross_references():
 
 
 def download_bibles():
-    # First check what JSON files exist in thiagobodruk/bible
-    base = "https://raw.githubusercontent.com/thiagobodruk/bible/master/json"
+    # Open-licensed Bible JSON sources (filenames match analyze_all.py)
+    base_tb = "https://raw.githubusercontent.com/thiagobodruk/bible/master/json"
+    base_gb = "https://api.getbible.net/v2"
     candidates = {
-        "en_kjv": [f"{base}/en_kjv.json"],
-        "en_bbe": [f"{base}/en_bbe.json"],
-        "de_schlachter": [f"{base}/de_schlachter.json"],
-        "es_rvr": [f"{base}/es_rvr.json"],
-        "fr_apee": [f"{base}/fr_apee.json"],
-        "ru_synodal": [f"{base}/ru_synodal.json"],
-        "el_greek": [f"{base}/el_greek.json"],
-        "pt_nvi": [f"{base}/pt_nvi.json"],
+        "en_kjv": [f"{base_tb}/en_kjv.json"],
+        "en_bbe": [f"{base_tb}/en_bbe.json"],
+        "en_ylt98": [f"{base_gb}/ylt.json"],
+        "en_web": [f"{base_gb}/web.json"],
+        "en_asv": [f"{base_gb}/asv.json"],
+        "de_sch1951": [f"{base_tb}/de_schlachter.json"],
+        "es_rvr1960": [f"{base_tb}/es_rvr.json"],
+        "fr_apee": [f"{base_tb}/fr_apee.json"],
+        "it_irb20": [f"{base_gb}/riveduta.json"],
+        "pt_nvi": [f"{base_tb}/pt_nvi.json"],
+        "cs_bkr": [f"{base_gb}/bkr.json"],
+        "la_vulg": [f"{base_gb}/vulgate.json"],
+        "el_fpb": [f"{base_tb}/el_greek.json"],
+        "he_wlc": [f"{base_gb}/wlc.json"],
+        "grc_grctr": [f"{base_gb}/textusreceptus.json"],
     }
     for code, urls in candidates.items():
         dest = os.path.join(BIBLES_DIR, f"{code}.json")
@@ -71,13 +79,13 @@ def download_bibles():
             if download_file(u, dest):
                 break
 
-    # Polish Bible: try multiple public domain / open JSON sources (UBG / Biblia Gdanska)
+    # Polish Bible (Uwspółcześniona Biblia Gdańska / Biblia Gdańska)
     pl_dest = os.path.join(BIBLES_DIR, "pl_bg.json")
     pl_urls = [
-        f"{base}/pl_ubg.json",
+        f"{base_tb}/pl_ubg.json",
         "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/PolBG.json",
         "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/PolUGd.json",
-        "https://api.getbible.net/v2/pbg.json",
+        f"{base_gb}/pbg.json",
     ]
     for u in pl_urls:
         if download_file(u, pl_dest):

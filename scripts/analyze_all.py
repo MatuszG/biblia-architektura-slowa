@@ -5,6 +5,7 @@ import math
 from collections import defaultdict, Counter
 import numpy as np
 from scipy import sparse
+from scipy.sparse.csgraph import shortest_path
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,74 +20,74 @@ os.makedirs(WEB_BIBLES, exist_ok=True)
 os.makedirs(WEB_XREFS, exist_ok=True)
 
 # 66 canonical Protestant books metadata:
-# (osis, pl_name, en_name, testament, category_pl, category_en, author_pl, year_approx)
+# (osis, pl_name, en_name, testament, category_pl, category_en, author_pl, author_en, year_approx)
 BOOKS_META = [
-    ("Gen", "Rodzaju", "Genesis", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", -1440),
-    ("Exod", "Wyjścia", "Exodus", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", -1440),
-    ("Lev", "Kapłańska", "Leviticus", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", -1440),
-    ("Num", "Liczb", "Numbers", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", -1405),
-    ("Deut", "Powtórzonego Prawa", "Deuteronomy", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", -1405),
-    ("Josh", "Jozuego", "Joshua", "OT", "Historyczne", "Historical", "Jozue", -1380),
-    ("Judg", "Sędziów", "Judges", "OT", "Historyczne", "Historical", "Samuel", -1050),
-    ("Ruth", "Rut", "Ruth", "OT", "Historyczne", "Historical", "Samuel", -1020),
-    ("1Sam", "1 Samuela", "1 Samuel", "OT", "Historyczne", "Historical", "Samuel / Gad / Natan", -970),
-    ("2Sam", "2 Samuela", "2 Samuel", "OT", "Historyczne", "Historical", "Gad / Natan", -930),
-    ("1Kgs", "1 Królewska", "1 Kings", "OT", "Historyczne", "Historical", "Jeremiasz", -550),
-    ("2Kgs", "2 Królewska", "2 Kings", "OT", "Historyczne", "Historical", "Jeremiasz", -550),
-    ("1Chr", "1 Kronik", "1 Chronicles", "OT", "Historyczne", "Historical", "Ezdrasz", -430),
-    ("2Chr", "2 Kronik", "2 Chronicles", "OT", "Historyczne", "Historical", "Ezdrasz", -430),
-    ("Ezra", "Ezdrasza", "Ezra", "OT", "Historyczne", "Historical", "Ezdrasz", -440),
-    ("Neh", "Nehemiasza", "Nehemiah", "OT", "Historyczne", "Historical", "Nehemiasz", -430),
-    ("Esth", "Estery", "Esther", "OT", "Historyczne", "Historical", "Mardocheusz", -465),
-    ("Job", "Hioba", "Job", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Nieznany / Hiob", -1800),
-    ("Ps", "Psalmów", "Psalms", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Dawid i inni", -1000),
-    ("Prov", "Przysłów", "Proverbs", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Salomon i inni", -950),
-    ("Eccl", "Kaznodziei", "Ecclesiastes", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Salomon", -935),
-    ("Song", "Pieśń nad Pieśniami", "Song of Solomon", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Salomon", -965),
-    ("Isa", "Izajasza", "Isaiah", "OT", "Prorocy Więksi", "Major Prophets", "Izajasz", -700),
-    ("Jer", "Jeremiasza", "Jeremiah", "OT", "Prorocy Więksi", "Major Prophets", "Jeremiasz", -585),
-    ("Lam", "Lamentacje", "Lamentations", "OT", "Prorocy Więksi", "Major Prophets", "Jeremiasz", -586),
-    ("Ezek", "Ezechiela", "Ezekiel", "OT", "Prorocy Więksi", "Major Prophets", "Ezechiel", -570),
-    ("Dan", "Daniela", "Daniel", "OT", "Prorocy Więksi", "Major Prophets", "Daniel", -535),
-    ("Hos", "Ozeasza", "Hosea", "OT", "Prorocy Mniejsi", "Minor Prophets", "Ozeasz", -715),
-    ("Joel", "Joela", "Joel", "OT", "Prorocy Mniejsi", "Minor Prophets", "Joel", -830),
-    ("Amos", "Amosa", "Amos", "OT", "Prorocy Mniejsi", "Minor Prophets", "Amos", -755),
-    ("Obad", "Abdiasza", "Obadiah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Abdiasz", -586),
-    ("Jonah", "Jonasza", "Jonah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Jonasz", -760),
-    ("Mic", "Micheasza", "Micah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Micheasz", -700),
-    ("Nah", "Nahuma", "Nahum", "OT", "Prorocy Mniejsi", "Minor Prophets", "Nahum", -630),
-    ("Hab", "Habakuka", "Habakkuk", "OT", "Prorocy Mniejsi", "Minor Prophets", "Habakuk", -605),
-    ("Zeph", "Sofoniasza", "Zephaniah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Sofoniasz", -625),
-    ("Hag", "Aggeusza", "Haggai", "OT", "Prorocy Mniejsi", "Minor Prophets", "Aggeusz", -520),
-    ("Zech", "Zachariasza", "Zechariah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Zachariasz", -518),
-    ("Mal", "Malachiasza", "Malachi", "OT", "Prorocy Mniejsi", "Minor Prophets", "Malachiasz", -430),
-    ("Matt", "Mateusza", "Matthew", "NT", "Ewangelie", "Gospels", "Mateusz", 60),
-    ("Mark", "Marka", "Mark", "NT", "Ewangelie", "Gospels", "Marek", 58),
-    ("Luke", "Łukasza", "Luke", "NT", "Ewangelie", "Gospels", "Łukasz", 61),
-    ("John", "Jana", "John", "NT", "Ewangelie", "Gospels", "Jan", 88),
-    ("Acts", "Dzieje Apostolskie", "Acts", "NT", "Dzieje", "Acts", "Łukasz", 63),
-    ("Rom", "Rzymian", "Romans", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 57),
-    ("1Cor", "1 Koryntian", "1 Corinthians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 55),
-    ("2Cor", "2 Koryntian", "2 Corinthians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 56),
-    ("Gal", "Galacjan", "Galatians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 49),
-    ("Eph", "Efezjan", "Ephesians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 61),
-    ("Phil", "Filipian", "Philippians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 61),
-    ("Col", "Kolosan", "Colossians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 61),
-    ("1Thess", "1 Tesaloniczan", "1 Thessalonians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 51),
-    ("2Thess", "2 Tesaloniczan", "2 Thessalonians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 51),
-    ("1Tim", "1 Tymoteusza", "1 Timothy", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 64),
-    ("2Tim", "2 Tymoteusza", "2 Timothy", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 66),
-    ("Titus", "Tytusa", "Titus", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 64),
-    ("Phlm", "Filemona", "Philemon", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", 61),
-    ("Heb", "Hebrajczyków", "Hebrews", "NT", "Listy Powszechne", "General Epistles", "Nieznany (krąg Pawła)", 68),
-    ("Jas", "Jakuba", "James", "NT", "Listy Powszechne", "General Epistles", "Jakub", 48),
-    ("1Pet", "1 Piotra", "1 Peter", "NT", "Listy Powszechne", "General Epistles", "Piotr", 64),
-    ("2Pet", "2 Piotra", "2 Peter", "NT", "Listy Powszechne", "General Epistles", "Piotr", 66),
-    ("1John", "1 Jana", "1 John", "NT", "Listy Powszechne", "General Epistles", "Jan", 90),
-    ("2John", "2 Jana", "2 John", "NT", "Listy Powszechne", "General Epistles", "Jan", 90),
-    ("3John", "3 Jana", "3 John", "NT", "Listy Powszechne", "General Epistles", "Jan", 90),
-    ("Jude", "Judy", "Jude", "NT", "Listy Powszechne", "General Epistles", "Juda", 68),
-    ("Rev", "Objawienie Jana", "Revelation", "NT", "Apokalipsa", "Apocalypse", "Jan", 95),
+    ("Gen", "Rodzaju", "Genesis", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", "Moses", -1440),
+    ("Exod", "Wyjścia", "Exodus", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", "Moses", -1440),
+    ("Lev", "Kapłańska", "Leviticus", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", "Moses", -1440),
+    ("Num", "Liczb", "Numbers", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", "Moses", -1405),
+    ("Deut", "Powtórzonego Prawa", "Deuteronomy", "OT", "Pięcioksiąg", "Pentateuch", "Mojżesz", "Moses", -1405),
+    ("Josh", "Jozuego", "Joshua", "OT", "Historyczne", "Historical", "Jozue", "Joshua", -1380),
+    ("Judg", "Sędziów", "Judges", "OT", "Historyczne", "Historical", "Samuel", "Samuel", -1050),
+    ("Ruth", "Rut", "Ruth", "OT", "Historyczne", "Historical", "Samuel", "Samuel", -1020),
+    ("1Sam", "1 Samuela", "1 Samuel", "OT", "Historyczne", "Historical", "Samuel / Gad / Natan", "Samuel / Gad / Nathan", -970),
+    ("2Sam", "2 Samuela", "2 Samuel", "OT", "Historyczne", "Historical", "Gad / Natan", "Gad / Nathan", -930),
+    ("1Kgs", "1 Królewska", "1 Kings", "OT", "Historyczne", "Historical", "Jeremiasz", "Jeremiah", -550),
+    ("2Kgs", "2 Królewska", "2 Kings", "OT", "Historyczne", "Historical", "Jeremiasz", "Jeremiah", -550),
+    ("1Chr", "1 Kronik", "1 Chronicles", "OT", "Historyczne", "Historical", "Ezdrasz", "Ezra", -430),
+    ("2Chr", "2 Kronik", "2 Chronicles", "OT", "Historyczne", "Historical", "Ezdrasz", "Ezra", -430),
+    ("Ezra", "Ezdrasza", "Ezra", "OT", "Historyczne", "Historical", "Ezdrasz", "Ezra", -440),
+    ("Neh", "Nehemiasza", "Nehemiah", "OT", "Historyczne", "Historical", "Nehemiasz", "Nehemiah", -430),
+    ("Esth", "Estery", "Esther", "OT", "Historyczne", "Historical", "Mardocheusz", "Mordecai", -465),
+    ("Job", "Hioba", "Job", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Nieznany / Hiob", "Unknown / Job", -1800),
+    ("Ps", "Psalmów", "Psalms", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Dawid i inni", "David & others", -1000),
+    ("Prov", "Przysłów", "Proverbs", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Salomon i inni", "Solomon & others", -950),
+    ("Eccl", "Kaznodziei", "Ecclesiastes", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Salomon", "Solomon", -935),
+    ("Song", "Pieśń nad Pieśniami", "Song of Solomon", "OT", "Poetyckie i Mądrościowe", "Wisdom & Poetry", "Salomon", "Solomon", -965),
+    ("Isa", "Izajasza", "Isaiah", "OT", "Prorocy Więksi", "Major Prophets", "Izajasz", "Isaiah", -700),
+    ("Jer", "Jeremiasza", "Jeremiah", "OT", "Prorocy Więksi", "Major Prophets", "Jeremiasz", "Jeremiah", -585),
+    ("Lam", "Lamentacje", "Lamentations", "OT", "Prorocy Więksi", "Major Prophets", "Jeremiasz", "Jeremiah", -586),
+    ("Ezek", "Ezechiela", "Ezekiel", "OT", "Prorocy Więksi", "Major Prophets", "Ezechiel", "Ezekiel", -570),
+    ("Dan", "Daniela", "Daniel", "OT", "Prorocy Więksi", "Major Prophets", "Daniel", "Daniel", -535),
+    ("Hos", "Ozeasza", "Hosea", "OT", "Prorocy Mniejsi", "Minor Prophets", "Ozeasz", "Hosea", -715),
+    ("Joel", "Joela", "Joel", "OT", "Prorocy Mniejsi", "Minor Prophets", "Joel", "Joel", -830),
+    ("Amos", "Amosa", "Amos", "OT", "Prorocy Mniejsi", "Minor Prophets", "Amos", "Amos", -755),
+    ("Obad", "Abdiasza", "Obadiah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Abdiasz", "Obadiah", -586),
+    ("Jonah", "Jonasza", "Jonah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Jonasz", "Jonah", -760),
+    ("Mic", "Micheasza", "Micah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Micheasz", "Micah", -700),
+    ("Nah", "Nahuma", "Nahum", "OT", "Prorocy Mniejsi", "Minor Prophets", "Nahum", "Nahum", -630),
+    ("Hab", "Habakuka", "Habakkuk", "OT", "Prorocy Mniejsi", "Minor Prophets", "Habakuk", "Habakkuk", -605),
+    ("Zeph", "Sofoniasza", "Zephaniah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Sofoniasz", "Zephaniah", -625),
+    ("Hag", "Aggeusza", "Haggai", "OT", "Prorocy Mniejsi", "Minor Prophets", "Aggeusz", "Haggai", -520),
+    ("Zech", "Zachariasza", "Zechariah", "OT", "Prorocy Mniejsi", "Minor Prophets", "Zachariasz", "Zechariah", -518),
+    ("Mal", "Malachiasza", "Malachi", "OT", "Prorocy Mniejsi", "Minor Prophets", "Malachiasz", "Malachi", -430),
+    ("Matt", "Mateusza", "Matthew", "NT", "Ewangelie", "Gospels", "Mateusz", "Matthew", 60),
+    ("Mark", "Marka", "Mark", "NT", "Ewangelie", "Gospels", "Marek", "Mark", 58),
+    ("Luke", "Łukasza", "Luke", "NT", "Ewangelie", "Gospels", "Łukasz", "Luke", 61),
+    ("John", "Jana", "John", "NT", "Ewangelie", "Gospels", "Jan", "John", 88),
+    ("Acts", "Dzieje Apostolskie", "Acts", "NT", "Dzieje", "Acts", "Łukasz", "Luke", 63),
+    ("Rom", "Rzymian", "Romans", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 57),
+    ("1Cor", "1 Koryntian", "1 Corinthians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 55),
+    ("2Cor", "2 Koryntian", "2 Corinthians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 56),
+    ("Gal", "Galacjan", "Galatians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 49),
+    ("Eph", "Efezjan", "Ephesians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 61),
+    ("Phil", "Filipian", "Philippians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 61),
+    ("Col", "Kolosan", "Colossians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 61),
+    ("1Thess", "1 Tesaloniczan", "1 Thessalonians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 51),
+    ("2Thess", "2 Tesaloniczan", "2 Thessalonians", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 51),
+    ("1Tim", "1 Tymoteusza", "1 Timothy", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 64),
+    ("2Tim", "2 Tymoteusza", "2 Timothy", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 66),
+    ("Titus", "Tytusa", "Titus", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 64),
+    ("Phlm", "Filemona", "Philemon", "NT", "Listy Pawła", "Pauline Epistles", "Paweł", "Paul", 61),
+    ("Heb", "Hebrajczyków", "Hebrews", "NT", "Listy Powszechne", "General Epistles", "Nieznany (krąg Pawła)", "Unknown (Pauline circle)", 68),
+    ("Jas", "Jakuba", "James", "NT", "Listy Powszechne", "General Epistles", "Jakub", "James", 48),
+    ("1Pet", "1 Piotra", "1 Peter", "NT", "Listy Powszechne", "General Epistles", "Piotr", "Peter", 64),
+    ("2Pet", "2 Piotra", "2 Peter", "NT", "Listy Powszechne", "General Epistles", "Piotr", "Peter", 66),
+    ("1John", "1 Jana", "1 John", "NT", "Listy Powszechne", "General Epistles", "Jan", "John", 90),
+    ("2John", "2 Jana", "2 John", "NT", "Listy Powszechne", "General Epistles", "Jan", "John", 90),
+    ("3John", "3 Jana", "3 John", "NT", "Listy Powszechne", "General Epistles", "Jan", "John", 90),
+    ("Jude", "Judy", "Jude", "NT", "Listy Powszechne", "General Epistles", "Juda", "Jude", 68),
+    ("Rev", "Objawienie Jana", "Revelation", "NT", "Apokalipsa", "Apocalypse", "Jan", "John", 95),
 ]
 
 OSIS_TO_IDX = {m[0]: i for i, m in enumerate(BOOKS_META)}
@@ -110,51 +111,79 @@ def load_json_bom(path):
 
 
 def prepare_multilingual_bibles():
-    print("=== 1. Preparing Multilingual Bible Editions ===")
+    print("=== 1. Preparing Multilingual Bible Editions (15 complete 66-book editions) ===")
     editions = [
-        ("pl_ubg", "Polski — Uwspółcześniona Biblia Gdańska", "PL", "pl_bg.json"),
-        ("en_kjv", "English — King James Version", "EN", "en_kjv.json"),
-        ("en_bbe", "English — Basic English", "EN", "en_bbe.json"),
-        ("de_sch1951", "Deutsch — Schlachter 1951", "DE", "de_sch1951.json"),
-        ("es_rvr1960", "Español — Reina-Valera 1960", "ES", "es_rvr1960.json"),
-        ("fr_apee", "Français — La Bible de l'Épée", "FR", "fr_apee.json"),
-        ("it_irb20", "Italiano — Riveduta 2020", "IT", "it_irb20.json"),
-        ("pt_nvi", "Português — Nova Versão Internacional", "PT", "pt_nvi.json"),
-        ("la_vulg", "Latina — Vulgata", "LA", "la_vulg.json"),
-        ("el_fpb", "Ελληνικά — Modern Greek", "EL", "el_fpb.json"),
+        ("pl_ubg", "Polski — Uwspółcześniona Biblia Gdańska (UBG)", "Polish — Updated Gdańsk Bible (UBG)", "PL", "pl_bg.json"),
+        ("en_kjv", "English — King James Version (KJV)", "English — King James Version (KJV)", "EN", "en_kjv.json"),
+        ("en_ylt98", "English — Young's Literal Translation (Dosłowny)", "English — Young's Literal Translation (Literal)", "EN", "en_ylt98.json"),
+        ("en_web", "English — World English Bible (WEB)", "English — World English Bible (WEB)", "EN", "en_web.json"),
+        ("en_asv", "English — American Standard Version (ASV 1901)", "English — American Standard Version (ASV 1901)", "EN", "en_asv.json"),
+        ("en_bbe", "English — Basic English (BBE)", "English — Basic English (BBE)", "EN", "en_bbe.json"),
+        ("de_sch1951", "Deutsch — Schlachter 1951", "Deutsch — Schlachter 1951", "DE", "de_sch1951.json"),
+        ("es_rvr1960", "Español — Reina-Valera 1960", "Español — Reina-Valera 1960", "ES", "es_rvr1960.json"),
+        ("fr_apee", "Français — La Bible de l'Épée", "Français — La Bible de l'Épée", "FR", "fr_apee.json"),
+        ("it_irb20", "Italiano — Riveduta 2020", "Italiano — Riveduta 2020", "IT", "it_irb20.json"),
+        ("pt_nvi", "Português — Nova Versão Internacional", "Português — Nova Versão Internacional", "PT", "pt_nvi.json"),
+        ("cs_bkr", "Čeština — Bible kralická", "Čeština — Bible kralická", "CS", "cs_bkr.json"),
+        ("la_vulg", "Latina — Vulgata", "Latina — Vulgate", "LA", "la_vulg.json"),
+        ("el_fpb", "Ελληνικά — Modern Greek", "Ελληνικά — Modern Greek", "EL", "el_fpb.json"),
     ]
     manifest = []
-    for code, label, lang, fname in editions:
+    for code, label_pl, label_en, lang, fname in editions:
         src = os.path.join(BIBLES_DIR, fname)
         if not os.path.exists(src):
-            continue
+            raise FileNotFoundError(f"Missing raw Bible source: {src}")
         data = load_json_bom(src)
-        # Compact format: array of 66 books, each is list of chapters (list of verses)
+        assert len(data) == 66, f"Expected 66 books in {code}, got {len(data)}"
         compact = [b["chapters"] for b in data]
+        assert sum(len(ch) for ch in compact) == 1189, f"Expected 1189 chapters in {code}"
         out_path = os.path.join(WEB_BIBLES, f"{code}.json")
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(compact, f, ensure_ascii=False, separators=(",", ":"))
-        manifest.append({"code": code, "label": label, "lang": lang, "rtl": False})
-        print(f"  Exported {code}: {len(compact)} books ({os.path.getsize(out_path):,} bytes)")
+        manifest.append({
+            "code": code,
+            "label": label_pl,
+            "label_pl": label_pl,
+            "label_en": label_en,
+            "lang": lang,
+            "rtl": False,
+        })
+        print(f"  Exported {code}: 66 books / 1189 chaps ({os.path.getsize(out_path):,} bytes)")
 
     # Combine Original Hebrew (WLC, 39 books) + Original Koine Greek (TR, 27 books)
+    # Normalize Masoretic Malachi 3:19–24 -> standard Malachi 4:1–6 so all 1,189 chapters align!
     he_path = os.path.join(BIBLES_DIR, "he_wlc.json")
     grc_path = os.path.join(BIBLES_DIR, "grc_grctr.json")
-    if os.path.exists(he_path) and os.path.exists(grc_path):
-        he_data = load_json_bom(he_path)
-        grc_data = load_json_bom(grc_path)
-        if len(he_data) == 39 and len(grc_data) == 27:
-            orig_compact = [b["chapters"] for b in he_data] + [b["chapters"] for b in grc_data]
-            out_path = os.path.join(WEB_BIBLES, "orig_he_grc.json")
-            with open(out_path, "w", encoding="utf-8") as f:
-                json.dump(orig_compact, f, ensure_ascii=False, separators=(",", ":"))
-            manifest.append({
-                "code": "orig_he_grc",
-                "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)",
-                "lang": "HE/GRC",
-                "rtl_ot": True
-            })
-            print(f"  Exported orig_he_grc: 66 books ({os.path.getsize(out_path):,} bytes)")
+    he_data = load_json_bom(he_path)
+    grc_data = load_json_bom(grc_path)
+    assert len(he_data) == 39 and len(grc_data) == 27
+    he_chapters = [list(b["chapters"]) for b in he_data]
+    # Align Hebrew WLC Joel (upstream had [20, 27, 5] dropping Hebrew ch 4 = KJV Joel 3:1-21)
+    joel4_path = os.path.join(BIBLES_DIR, "he_wlc_joel4.json")
+    if len(he_chapters[28]) == 3 and len(he_chapters[28][1]) == 27 and len(he_chapters[28][2]) == 5 and os.path.exists(joel4_path):
+        joel4 = load_json_bom(joel4_path)
+        assert len(joel4) == 21
+        he_chapters[28] = [he_chapters[28][0], he_chapters[28][1] + he_chapters[28][2], joel4]
+        print("  Aligned Hebrew WLC Joel 2-3 (restored Joel 4 -> 20+32+21=73 verses)")
+    # Normalize Masoretic Malachi 3:19–24 -> standard Malachi 4:1–6 so all 1,189 chapters align!
+    if len(he_chapters[38]) == 3 and len(he_chapters[38][2]) == 24:
+        mal3 = he_chapters[38][2]
+        he_chapters[38] = [he_chapters[38][0], he_chapters[38][1], mal3[:18], mal3[18:]]
+        print("  Aligned Hebrew WLC Malachi 3:19-24 -> Malachi 4:1-6 (1189 chapters total)")
+    orig_compact = he_chapters + [b["chapters"] for b in grc_data]
+    assert len(orig_compact) == 66 and sum(len(ch) for ch in orig_compact) == 1189
+    out_path = os.path.join(WEB_BIBLES, "orig_he_grc.json")
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(orig_compact, f, ensure_ascii=False, separators=(",", ":"))
+    manifest.append({
+        "code": "orig_he_grc",
+        "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)",
+        "label_pl": "Oryginał — Hebrajski (WLC) + Grecki (TR)",
+        "label_en": "Original — Hebrew (WLC) + Greek (TR)",
+        "lang": "HE/GRC",
+        "rtl_ot": True,
+    })
+    print(f"  Exported orig_he_grc: 66 books / 1189 chaps ({os.path.getsize(out_path):,} bytes)")
 
     with open(os.path.join(WEB_DATA, "editions.json"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
@@ -199,7 +228,9 @@ def analyze_bible_cross_references():
             "category_pl": meta[4],
             "category_en": meta[5],
             "author": meta[6],
-            "year": meta[7],
+            "author_pl": meta[6],
+            "author_en": meta[7],
+            "year": meta[8],
             "chapters": n_chaps,
             "verses": n_verses,
             "chap_offset": chap_offset,
@@ -305,10 +336,32 @@ def analyze_bible_cross_references():
     avg_path = nx.average_shortest_path_length(G_lcc)
     diameter = nx.diameter(G_lcc)
 
-    # Compare clustering & path length with Erdős–Rényi random graph of same n, m (Small-World sigma)
-    p_rand = density
-    c_rand = p_rand
-    l_rand = math.log(len(G_lcc)) / math.log(max(avg_degree, 1.01))
+    # Compare clustering & path length with empirical Erdős–Rényi random graphs of exact same (n, m)
+    # Using exact SciPy C-speed shortest_path + sparse matrix triangle clustering (~0.05s per graph!)
+    def fast_exact_c_l(G):
+        A = nx.to_scipy_sparse_array(G, format="csr", dtype=np.float64)
+        A.setdiag(0)
+        A.eliminate_zeros()
+        deg = np.asarray(A.sum(axis=1)).ravel()
+        tri2 = np.asarray((A @ A).multiply(A).sum(axis=1)).ravel()
+        denom = deg * (deg - 1.0)
+        c_val = float(np.mean(np.where(denom > 0, tri2 / np.where(denom > 0, denom, 1.0), 0.0)))
+        lcc_n = max(nx.connected_components(G), key=len)
+        A_l = A if len(lcc_n) == G.number_of_nodes() else nx.to_scipy_sparse_array(G.subgraph(lcc_n), format="csr", dtype=np.float64)
+        dmat = shortest_path(A_l, directed=False, unweighted=True)
+        nl = dmat.shape[0]
+        l_val = float(dmat.sum() / max(nl * (nl - 1), 1))
+        return c_val, l_val
+
+    m_edges = G_chap.number_of_edges()
+    er_c_vals, er_l_vals = [], []
+    for rep in range(3):
+        G_er = nx.gnm_random_graph(total_chapters, m_edges, seed=20261228 + rep)
+        ec, el = fast_exact_c_l(G_er)
+        er_c_vals.append(ec)
+        er_l_vals.append(el)
+    c_rand = float(np.mean(er_c_vals))
+    l_rand = float(np.mean(er_l_vals))
     small_world_sigma = (clustering / max(c_rand, 1e-6)) / (avg_path / max(l_rand, 1e-6))
 
     print(f"  Chapter Graph: nodes={total_chapters}, edges={G_chap.number_of_edges():,}, "
@@ -424,7 +477,7 @@ def tokenize(text):
     return [w for w in words if w not in STOPWORDS]
 
 
-def analyze_corpus_unsupervised(name_pl, name_en, author_info, era_info, text, n_segments=120):
+def analyze_corpus_unsupervised(name_pl, name_en, authors_pl, authors_en, era_pl, era_en, text, n_segments=120):
     tokens = tokenize(text)
     total_words = len(re.findall(r"[a-zA-Z]+", text))
     vocab_size = len(set(tokens))
@@ -528,8 +581,12 @@ def analyze_corpus_unsupervised(name_pl, name_en, author_info, era_info, text, n
     return {
         "name_pl": name_pl,
         "name_en": name_en,
-        "authors": author_info,
-        "era": era_info,
+        "authors": authors_pl,
+        "authors_pl": authors_pl,
+        "authors_en": authors_en,
+        "era": era_pl,
+        "era_pl": era_pl,
+        "era_en": era_en,
         "total_words": total_words,
         "vocab_size": vocab_size,
         "mean_lr_sim": round(mean_lr_sim, 4),
@@ -563,18 +620,18 @@ def run_benchmark_comparison():
     homer_text = read_book("iliad.txt") + "\n" + read_book("odyssey.txt")
 
     corpora = [
-        ("Biblia (KJV)", "The Bible (KJV)", "~40 autorów", "~1500 lat (1440 p.n.e. – 95 n.e.)", bible_text),
-        ("Dzieła zebrane Szekspira", "Shakespeare Complete Works", "1 autor", "~25 lat (1589 – 1613)", read_book("shakespeare.txt")),
-        ("Wojna i pokój (Tołstoj)", "War and Peace (Tolstoy)", "1 autor", "~6 lat (1863 – 1869)", read_book("war_and_peace.txt")),
-        ("Iliada i Odyseja (Homer)", "Iliad & Odyssey (Homer)", "1–2 autorów", "~VIII w. p.n.e.", homer_text),
-        ("Koran (przekład Rodwella)", "The Quran (Rodwell)", "1 źródło", "~23 lata (609 – 632 n.e.)", read_book("quran_rodwell.txt")),
-        ("Boska Komedia (Dante)", "The Divine Comedy (Dante)", "1 autor", "~12 lat (1308 – 1320)", read_book("divine_comedy.txt")),
-        ("Antologia 4 autorów (Kontrola)", "Multi-Author Control (4 authors)", "4 autorów (Platon, M. Aureliusz, Austen, Darwin)", "~2200 lat rozpiętości", ctrl_text),
+        ("Biblia (KJV)", "The Bible (KJV)", "~40 autorów", "~40 authors", "~1500 lat (1440 p.n.e. – 95 n.e.)", "~1,500 yrs (1440 BC – 95 AD)", bible_text),
+        ("Dzieła zebrane Szekspira", "Shakespeare Complete Works", "1 autor", "1 author", "~25 lat (1589 – 1613)", "~25 yrs (1589 – 1613)", read_book("shakespeare.txt")),
+        ("Wojna i pokój (Tołstoj)", "War and Peace (Tolstoy)", "1 autor", "1 author", "~6 lat (1863 – 1869)", "~6 yrs (1863 – 1869)", read_book("war_and_peace.txt")),
+        ("Iliada i Odyseja (Homer)", "Iliad & Odyssey (Homer)", "1–2 autorów", "1–2 authors", "~VIII w. p.n.e.", "~8th c. BC", homer_text),
+        ("Koran (przekład Rodwella)", "The Quran (Rodwell)", "1 źródło", "1 source", "~23 lata (609 – 632 n.e.)", "~23 yrs (609 – 632 AD)", read_book("quran_rodwell.txt")),
+        ("Boska Komedia (Dante)", "The Divine Comedy (Dante)", "1 autor", "1 author", "~12 lat (1308 – 1320)", "~12 yrs (1308 – 1320)", read_book("divine_comedy.txt")),
+        ("Antologia 4 autorów (Kontrola)", "Multi-Author Control (4 authors)", "4 autorów (Platon, M. Aureliusz, Austen, Darwin)", "4 authors (Plato, M. Aurelius, Austen, Darwin)", "~2200 lat rozpiętości", "~2,200 yr span", ctrl_text),
     ]
 
     results = []
-    for name_pl, name_en, authors, era, txt in corpora:
-        res = analyze_corpus_unsupervised(name_pl, name_en, authors, era, txt)
+    for name_pl, name_en, authors_pl, authors_en, era_pl, era_en, txt in corpora:
+        res = analyze_corpus_unsupervised(name_pl, name_en, authors_pl, authors_en, era_pl, era_en, txt)
         results.append(res)
 
     out_path = os.path.join(WEB_DATA, "comparison.json")

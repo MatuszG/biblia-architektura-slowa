@@ -16,6 +16,8 @@ import random
 from collections import defaultdict, Counter
 
 import numpy as np
+from scipy import sparse
+from scipy.sparse.csgraph import shortest_path
 import networkx as nx
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -66,39 +68,46 @@ def build_chapter_edges():
     return edges, chap_to_book, off
 
 
-def sampled_metrics(G, n_src=120, n_clust=400):
-    lcc = G.subgraph(max(nx.connected_components(G), key=len))
-    nodes = list(lcc.nodes())
-    srcs = random.sample(nodes, min(n_src, len(nodes)))
-    tot, cnt = 0, 0
-    for s in srcs:
-        for _, dist in nx.single_source_shortest_path_length(lcc, s).items():
-            if dist > 0:
-                tot += dist
-                cnt += 1
-    L = tot / max(cnt, 1)
-    cn = random.sample(list(G.nodes()), min(n_clust, G.number_of_nodes()))
-    C = float(np.mean(list(nx.clustering(G, nodes=cn).values())))
-    return C, L, len(lcc)
+def exact_metrics(G):
+    """Exact clustering coefficient C and LCC average shortest path L using SciPy C kernels (~0.05s)."""
+    lcc_nodes = max(nx.connected_components(G), key=len)
+    A = nx.to_scipy_sparse_array(G, format="csr", dtype=np.float64)
+    A.setdiag(0)
+    A.eliminate_zeros()
+    deg = np.asarray(A.sum(axis=1)).ravel()
+    # Exact triangles per node: T_i = ((A @ A) * A).sum(axis=1) / 2 -> C_i = 2*T_i / (d*(d-1))
+    tri2 = np.asarray((A @ A).multiply(A).sum(axis=1)).ravel()
+    denom = deg * (deg - 1.0)
+    c_nodes = np.where(denom > 0, tri2 / np.where(denom > 0, denom, 1.0), 0.0)
+    C = float(np.mean(c_nodes))
+
+    if len(lcc_nodes) == G.number_of_nodes():
+        A_lcc = A
+    else:
+        A_lcc = nx.to_scipy_sparse_array(G.subgraph(lcc_nodes), format="csr", dtype=np.float64)
+    dist = shortest_path(A_lcc, directed=False, unweighted=True)
+    n_l = dist.shape[0]
+    L = float(dist.sum() / max(n_l * (n_l - 1), 1))
+    return C, L, len(lcc_nodes)
 
 
-def null_models_for_threshold(edges, n_nodes, thr, reps=2):
+def null_models_for_threshold(edges, n_nodes, thr, reps=3):
     G = nx.Graph()
     G.add_nodes_from(range(n_nodes))
     G.add_edges_from((a, b) for (a, b), w in edges.items() if w >= thr)
     m = G.number_of_edges()
-    C, L, lcc = sampled_metrics(G)
+    C, L, lcc = exact_metrics(G)
     deg = [d for _, d in G.degree()]
 
     er_C, er_L, cf_C, cf_L = [], [], [], []
     for r in range(reps):
         ER = nx.gnm_random_graph(n_nodes, m, seed=RNG_SEED + r)
-        c, l, _ = sampled_metrics(ER)
+        c, l, _ = exact_metrics(ER)
         er_C.append(c)
         er_L.append(l)
         CM = nx.Graph(nx.configuration_model(deg, seed=RNG_SEED + 100 + r))
         CM.remove_edges_from(nx.selfloop_edges(CM))
-        c, l, _ = sampled_metrics(CM)
+        c, l, _ = exact_metrics(CM)
         cf_C.append(c)
         cf_L.append(l)
 
