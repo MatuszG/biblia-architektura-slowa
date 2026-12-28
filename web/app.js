@@ -577,6 +577,7 @@ async function init() {
     renderStudyPaths();
     renderHubsAndProphecies();
     renderMethodology();
+    setupGlobalTooltips();
 
     // Restore route from URL hash if present (e.g., #reader/42/1/1)
     if (!handleHashRoute()) {
@@ -817,12 +818,12 @@ function renderTopoStats() {
   const s = state.graph.stats;
   const isPl = state.uiLang === "pl";
   const rows = [
-    [fmt(s.chapter_edges), isPl ? "Unikalnych krawędzi rozdziałów" : "Unique Chapter Edges"],
-    [s.avg_chapter_degree, isPl ? "Średni stopień rozdziału" : "Avg. Chapter Degree"],
-    [s.clustering_coeff, isPl ? "Współczynnik klasteryzacji" : "Clustering Coefficient"],
-    [s.small_world_sigma, isPl ? "Indeks Małego Świata (σ > 1)" : "Small-World Index (σ > 1)"],
+    [fmt(s.chapter_edges), isPl ? "Unikalnych krawędzi rozdziałów" : "Unique Chapter Edges", "edgesCnt"],
+    [s.avg_chapter_degree, isPl ? "Średni stopień rozdziału" : "Avg. Chapter Degree", "avgDegree"],
+    [s.clustering_coeff, isPl ? "Współczynnik klasteryzacji" : "Clustering Coefficient", "clustOnly"],
+    [s.small_world_sigma, isPl ? "Indeks Małego Świata (σ > 1)" : "Small-World Index (σ > 1)", "sigmaNull"],
   ];
-  $("topoStats").innerHTML = rows.map(([v, l]) => `<div class="mini-stat"><strong>${v}</strong><span>${l}</span></div>`).join("");
+  $("topoStats").innerHTML = rows.map(([v, l, tk]) => `<div class="mini-stat"><strong>${v}</strong><span data-tip="${tk}">${l}</span></div>`).join("");
 }
 
 function populateBookDropdowns() {
@@ -2320,8 +2321,8 @@ function renderMethodology() {
 
   const cm = r.graph.communities;
   $("louvainMetrics").innerHTML = isPl
-    ? `Modularność: <strong>${cm.modularity}</strong> · NMI (gatunek): <strong>${cm.nmi_genre}</strong> · NMI (księga): <strong>${cm.nmi_book}</strong> · NMI (Testament): <strong>${cm.nmi_testament}</strong>`
-    : `Modularity: <strong>${cm.modularity}</strong> · NMI (genre): <strong>${cm.nmi_genre}</strong> · NMI (book): <strong>${cm.nmi_book}</strong> · NMI (Testament): <strong>${cm.nmi_testament}</strong>`;
+    ? `<span data-tip="modularity">Modularność:</span> <strong>${cm.modularity}</strong> · <span data-tip="nmiTip">NMI</span> (gatunek): <strong>${cm.nmi_genre}</strong> · NMI (księga): <strong>${cm.nmi_book}</strong> · NMI (Testament): <strong>${cm.nmi_testament}</strong>`
+    : `<span data-tip="modularity">Modularity:</span> <strong>${cm.modularity}</strong> · <span data-tip="nmiTip">NMI</span> (genre): <strong>${cm.nmi_genre}</strong> · NMI (book): <strong>${cm.nmi_book}</strong> · NMI (Testament): <strong>${cm.nmi_testament}</strong>`;
 
   $("louvainList").innerHTML = cm.top.map((c, idx) => {
     const booksStr = c.top_books.map((tb) => `${bookName(tb.b)} (${tb.chapters})`).join(", ");
@@ -2457,6 +2458,162 @@ function renderHelpModal() {
     ["📚 Where do the data come from?", "Cross-references: OpenBible.info (CC-BY 4.0). Bibles: public-domain/open editions. Benchmarks: Project Gutenberg, Gnosis Archive, Early Christian Writings."],
   ];
   $("helpGrid").innerHTML = items.map(([h, p]) => `<div class="help-item"><h4>${h}</h4><p>${p}</p></div>`).join("");
+}
+
+// ==================== GLOBAL SMART TOOLTIPS (hover / focus / tap) ====================
+const TIPS = {
+  arcMinStrength: {
+    pl: ["Minimalna siła łuku", "Pokazuje tylko pary rozdziałów mające co najmniej tyle wspólnych odsyłaczy. Przesuń w prawo, aby odsiać słabsze powiązania i zobaczyć sam „szkielet” Biblii."],
+    en: ["Minimum arc strength", "Shows only chapter pairs sharing at least this many cross-references. Slide right to filter out noise and see Scripture's core backbone."],
+  },
+  netEdgeThresh: {
+    pl: ["Próg krawędzi (księga ↔ księga)", "Minimalna liczba odsyłaczy między dwiema księgami, by narysować linię w grafie kołowym. Wyższy próg zostawia tylko najsilniejsze mosty."],
+    en: ["Edge threshold (book ↔ book)", "Minimum cross-references between two books to draw a line on the circular graph. Higher values keep only the strongest links."],
+  },
+  lrMotifs: {
+    pl: ["Długodystansowe motywy / 100k słów", "Liczba rzadkich 3-wyrazowych fraz powracających w fragmentach oddalonych od siebie o co najmniej 25% długości tekstu (przeliczone na 100 tys. słów, by uczciwie porównywać krótkie i długie dzieła)."],
+    en: ["Long-distance motifs / 100k words", "Count of rare 3-word phrases recurring in segments at least 25% of the work apart (normalized per 100k words so short and long books compare fairly)."],
+  },
+  lrSim: {
+    pl: ["Spójność długodystansowa", "Średnie podobieństwo kosinusowe TF-IDF między segmentami oddalonymi o ≥25% długości tekstu. Im wyżej, tym częściej odległe części dzieła mówią o tym samym."],
+    en: ["Long-range similarity", "Average TF-IDF cosine similarity between segments ≥25% apart. Higher means distant parts of the text share more vocabulary and themes."],
+  },
+  crossHalf: {
+    pl: ["Spójność 1. ↔ 2. połowa", "Jak mocno pierwsza połowa dzieła (w Biblii głównie ST) zazębia się tematycznie i słownikowo z drugą połową."],
+    en: ["1st ↔ 2nd half similarity", "How strongly the first half of the work overlaps thematically and lexically with the second half."],
+  },
+  graphDensity: {
+    pl: ["Gęstość grafu", "Jaki odsetek wszystkich możliwych par segmentów/ksiąg przekroczył próg podobieństwa. Wyższa wartość = ściślej spleciona sieć."],
+    en: ["Graph density", "Share of all possible node pairs exceeding the similarity threshold. Higher values mean a more tightly woven network."],
+  },
+  meanSim: {
+    pl: ["Średnia spójność zbioru", "Średnie podobieństwo TF-IDF między każdą parą ksiąg w danym scenariuszu. Spadek po dodaniu grupy oznacza, że wprowadza ona słownictwo obce reszcie."],
+    en: ["Mean collection cohesion", "Average pairwise TF-IDF similarity across all books in the scenario. A drop means the added group diverges from the rest."],
+  },
+  canonFit: {
+    pl: ["Spójność z kanonem", "Średnie podobieństwo danego tekstu do wszystkich 66 ksiąg kanonu (0–100%)."],
+    en: ["Canon cohesion", "Average TF-IDF similarity of this text against all 66 canonical books (0–100%)."],
+  },
+  otNtBridge: {
+    pl: ["Most ST ↔ NT / Więź ze ST", "Średnie podobieństwo między księgami Starego i Nowego Testamentu. Pokazuje, jak mocno dany tekst wyrasta z języka i teologii ST."],
+    en: ["OT ↔ NT bridge", "Average similarity between Old and New Testament books. Shows how deeply a text is rooted in OT language and theology."],
+  },
+  zScore: {
+    pl: ["Z-score (odchylenie σ)", "Jak daleko tekst leży od średniej 66 ksiąg kanonu. 0σ = dokładnie na średniej; od −1σ do +1σ = typowy zakres; poniżej −1σ = wyraźnie odstaje. Podajemy oba modele: KJV-norm i współczesny WEB."],
+    en: ["Z-score (σ units)", "Distance from the 66-book canon mean in standard deviations. 0σ = average; −1σ to +1σ = typical range; below −1σ = clear outlier. Shown for both KJV-norm and modern WEB."],
+  },
+  zLenCtrl: {
+    pl: ["Z-score z kontrolą długości (340 tok.)", "Długie księgi naturalnie zawyżają wynik TF-IDF. Losujemy więc 25 równych okien po 340 tokenów z każdego tekstu, aby porównywać treść bez efektu długości."],
+    en: ["Length-controlled Z (340 tokens)", "Longer texts inflate raw TF-IDF similarity. Sampling 25 equal 340-token windows per text removes length bias so style/content compare fairly."],
+  },
+  zDelta: {
+    pl: ["Zmiana po kontroli długości", "Różnica między Z (kontrola 340 tok.) a Z (pełny tekst). Duży minus (np. 1 Henoch: −2,55σ) oznacza, że pierwotny wynik zawyżała długość księgi."],
+    en: ["Shift after length control", "Difference between length-controlled Z and full-text Z. A large drop (e.g., 1 Enoch: −2.55σ) shows the raw score was inflated by length."],
+  },
+  pcaMap: {
+    pl: ["Rzut PCA / SVD 2D", "Rzutowanie ponad 41 000 wymiarów słownictwa na płaski wykres 2D. Bliskie punkty mają podobne słownictwo i motywy; punkty na skraju wyraźnie odstają."],
+    en: ["PCA / SVD 2D projection", "Projects 41,000+ vocabulary dimensions onto 2D. Nearby dots share similar words and themes; outliers drift away from the core."],
+  },
+  verdictDistinctive: {
+    pl: ["Unikalne dla NWT", "Oddanie wersetu, którego nie stosuje żaden z głównych przekładów akademickich i kościelnych (np. „inne” w Kol 1:16 czy „pal męki”)."],
+    en: ["NWT-distinctive", "A rendering absent from mainstream scholarly/church translations (e.g., 'other' in Col 1:16 or 'torture stake')."],
+  },
+  verdictDebated: {
+    pl: ["Spór naukowy", "Uczciwe oznaczenie: podobne tłumaczenie lub interpunkcję dopuszczają również niektóre uznane przekłady (np. NRSV, RSV, KJV lub Moffatt)."],
+    en: ["Scholarly debate", "Honest label: similar wording or punctuation is shared by some respected translations (e.g., NRSV, RSV, KJV, or Moffatt)."],
+  },
+  verdictAgrees: {
+    pl: ["Zgodne z oryginałem", "W tym wersecie samo NWT zachowuje dosłowne brzmienie oryginału — pokazujemy go jako ważny most między ST a NT."],
+    en: ["Agrees with original", "NWT preserves the original wording here — included to highlight a striking OT ↔ NT parallel."],
+  },
+  nullThresh: {
+    pl: ["Próg odsyłaczy (≥1, ≥3, ≥10)", "Uwzględnia tylko pary rozdziałów mające co najmniej 1, 3 lub 10 wzajemnych odsyłaczy. Im wyższy próg, tym mniej przypadkowego szumu."],
+    en: ["Link threshold (≥1, ≥3, ≥10)", "Keeps only chapter pairs with at least 1, 3, or 10 cross-references. Higher thresholds filter out weak noise."],
+  },
+  edgesCnt: {
+    pl: ["Liczba krawędzi", "Ile unikalnych par rozdziałów (spośród 706 266 możliwych) jest połączonych na danym progu."],
+    en: ["Edge count", "How many unique chapter pairs (out of 706,266 possible) remain connected at this threshold."],
+  },
+  avgDegree: {
+    pl: ["Średni stopień wierzchołka", "Z iloma innymi rozdziałami przeciętnie łączy się jeden rozdział Biblii."],
+    en: ["Average degree", "Average number of other chapters connected to a single chapter."],
+  },
+  clustOnly: {
+    pl: ["Współczynnik klasteryzacji (C)", "Prawdopodobieństwo, że dwaj „sąsiedzi” rozdziału są też powiązani ze sobą (tworzą zwarte trójkąty tematyczne). Zakres 0–1."],
+    en: ["Clustering coefficient (C)", "Probability that two neighbors of a chapter also connect to each other (forming tight thematic triangles). Range 0–1."],
+  },
+  clustNull: {
+    pl: ["C / ER / CFG (Klasteryzacja)", "Rzeczywista klasteryzacja Biblii (C) zestawiona z grafem losowym Erdősa–Rényiego (ER) i modelem losowym zachowującym stopnie wierzchołków (CFG). Wyraźnie wyższe C oznacza prawdziwe skupiska tematyczne."],
+    en: ["C / ER / CFG (Clustering)", "Observed clustering (C) vs. Erdős–Rényi random graph (ER) and degree-preserving configuration model (CFG). Much higher C proves real thematic clusters."],
+  },
+  pathNull: {
+    pl: ["L / ER / CFG (Średnia ścieżka)", "Średnia liczba kroków między dowolnymi dwoma rozdziałami (L) porównana z modelami losowymi ER i CFG."],
+    en: ["L / ER / CFG (Avg. path)", "Average hops between any two chapters (L) compared against ER and CFG random null models."],
+  },
+  sigmaNull: {
+    pl: ["Indeks Małego Świata (σ)", "Wzór: (C / C_losowe) ÷ (L / L_losowe). Wartość σ > 1 oznacza sieć bardziej skupioną niż losowa; przy progu ≥10 Biblia osiąga σ = 48,47 (ER) i 11,91 (CFG)."],
+    en: ["Small-World Index (σ)", "Formula: (C / C_rand) ÷ (L / L_rand). σ > 1 signals more structure than random; at threshold ≥10 the Bible reaches σ = 48.47 (ER) and 11.91 (CFG)."],
+  },
+  modularity: {
+    pl: ["Modularność Louvain", "Mierzy, jak wyraźnie sieć dzieli się na osobne grupy tematyczne (0 = brak podziału, 0,3–0,7 = bardzo wyraźna struktura)."],
+    en: ["Louvain modularity", "Measures how cleanly a network splits into distinct thematic groups (0 = none, 0.3–0.7 = strong community structure)."],
+  },
+  nmiTip: {
+    pl: ["NMI (Normalized Mutual Information)", "Jak dobrze grupy wykryte przez algorytm bez podpowiedzi pokrywają się z prawdziwymi gatunkami/księgami (0 = przypadek, 1 = ideał)."],
+    en: ["NMI (Normalized Mutual Information)", "How closely unsupervised algorithm communities match real genres/books (0 = random, 1 = identical)."],
+  },
+  allRec: {
+    pl: ["Wszystkie powtarzające się 3-gramy", "Liczba rzadkich 3-wyrazowych fraz występujących w co najmniej 2 segmentach (niezależnie od odległości) na 100 tys. słów."],
+    en: ["All recurring 3-grams", "Rare 3-word phrases appearing in 2+ segments (at any distance) per 100k words."],
+  },
+  obsShuffle: {
+    pl: ["Współczynnik obs / shuffle", "Stosunek motywów długodystansowych w prawdziwej kolejności tekstu do losowego przetasowania 120 segmentów. Wartość ~0,12 (antologia kontrolna) oznacza osobne, niepowiązane bloki różnych autorów."],
+    en: ["obs / shuffle ratio", "Long-range motifs in actual text order divided by randomly shuffled 120 segments. Near ~0.12 (control anthology) indicates separate, unrelated author blocks."],
+  },
+};
+
+function setupGlobalTooltips() {
+  const tipEl = $("globalTip");
+  if (!tipEl) return;
+
+  const show = (target) => {
+    const key = target.getAttribute("data-tip");
+    const entry = TIPS[key]?.[state.uiLang];
+    if (!entry) return;
+    tipEl.innerHTML = `<strong>${entry[0]}</strong>${entry[1]}`;
+    tipEl.classList.remove("hidden");
+
+    const r = target.getBoundingClientRect();
+    const tw = tipEl.offsetWidth || 280;
+    const th = tipEl.offsetHeight || 90;
+    let left = r.left + r.width / 2 - tw / 2;
+    left = Math.max(10, Math.min(left, window.innerWidth - tw - 10));
+    let top = r.top - th - 10;
+    if (top < 10) top = r.bottom + 10;
+    tipEl.style.left = `${left}px`;
+    tipEl.style.top = `${top}px`;
+  };
+  const hide = () => tipEl.classList.add("hidden");
+
+  document.addEventListener("mouseover", (e) => {
+    const tEl = e.target.closest?.("[data-tip]");
+    if (tEl) show(tEl);
+  });
+  document.addEventListener("mouseout", (e) => {
+    if (e.target.closest?.("[data-tip]")) hide();
+  });
+  document.addEventListener("focusin", (e) => {
+    const tEl = e.target.closest?.("[data-tip]");
+    if (tEl) show(tEl);
+  });
+  document.addEventListener("focusout", (e) => {
+    if (e.target.closest?.("[data-tip]")) hide();
+  });
+  // Make all [data-tip] elements keyboard-focusable without overriding buttons
+  document.querySelectorAll("[data-tip]").forEach((el) => {
+    if (el.tagName !== "BUTTON" && !el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+  });
+  window.addEventListener("scroll", hide, { passive: true });
 }
 
 window.switchTab = switchTab;

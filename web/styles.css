@@ -1099,6 +1099,42 @@ mark { background: rgba(232, 184, 109, 0.35); color: #fff; border-radius: 3px; p
 .footer a { color: var(--gold); text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
 
+/* Global Smart Stat & Threshold Tooltips (hover / focus / tap) */
+[data-tip] {
+  border-bottom: 1px dotted rgba(232, 184, 109, 0.72);
+  cursor: help;
+  text-decoration: none;
+}
+[data-tip]:hover, [data-tip]:focus-visible {
+  color: var(--gold);
+  outline: none;
+}
+.chip[data-tip] {
+  border-bottom-style: dotted;
+  border-bottom-color: rgba(232, 184, 109, 0.72);
+}
+.global-tip {
+  position: fixed;
+  z-index: 150;
+  max-width: 310px;
+  padding: 10px 13px;
+  background: rgba(11, 16, 28, 0.97);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  color: #eef2f7;
+  font-family: var(--font-ui);
+  font-size: 0.81rem;
+  line-height: 1.5;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+  pointer-events: none;
+}
+.global-tip strong {
+  display: block;
+  color: var(--gold);
+  font-size: 0.82rem;
+  margin-bottom: 3px;
+}
+
 .toast {
   position: fixed;
   bottom: 22px;

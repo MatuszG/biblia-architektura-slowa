@@ -158,7 +158,7 @@
               </select>
             </label>
             <label class="control">
-              <span data-i18n="minStrength">Min. siła:</span> <strong id="arcMinVal">3</strong>
+              <span data-i18n="minStrength" data-tip="arcMinStrength">Min. siła:</span> <strong id="arcMinVal">3</strong>
               <input type="range" id="arcMinSlider" min="1" max="40" value="3" />
             </label>
           </div>
@@ -212,7 +212,7 @@
                 <button class="seg-btn" id="netModeMatrix" data-i18n="modeMatrix">Macierz 66×66</button>
               </div>
               <label class="control" id="netThreshControl">
-                <span data-i18n="edgeThresh">Próg:</span> <strong id="netThreshVal">150</strong>
+                <span data-i18n="edgeThresh" data-tip="netEdgeThresh">Próg:</span> <strong id="netThreshVal">150</strong>
                 <input type="range" id="netThreshSlider" min="20" max="600" step="10" value="150" />
               </label>
             </div>
@@ -403,10 +403,10 @@
                 <th data-i18n="thWork">Dzieło</th>
                 <th data-i18n="thAuthors">Autorzy / Epoka</th>
                 <th data-i18n="thWords">Słowa</th>
-                <th data-i18n="thMotifs">Długodyst. motywy / 100k</th>
-                <th data-i18n="thLrSim">Spójność długodyst.</th>
-                <th data-i18n="thCrossHalf">Spójność 1. ↔ 2. połowa</th>
-                <th data-i18n="thDensity">Gęstość grafu</th>
+                <th data-i18n="thMotifs" data-tip="lrMotifs">Długodyst. motywy / 100k</th>
+                <th data-i18n="thLrSim" data-tip="lrSim">Spójność długodyst.</th>
+                <th data-i18n="thCrossHalf" data-tip="crossHalf">Spójność 1. ↔ 2. połowa</th>
+                <th data-i18n="thDensity" data-tip="graphDensity">Gęstość grafu</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -460,9 +460,9 @@
               <tr>
                 <th data-i18n="thScenario">Scenariusz eksperymentu</th>
                 <th data-i18n="thBooksCnt">Księgi</th>
-                <th data-i18n="thMeanSim">Średnia spójność</th>
-                <th data-i18n="thGraphDens">Gęstość grafu</th>
-                <th data-i18n="thOtNtBridge">Most ST ↔ NT</th>
+                <th data-i18n="thMeanSim" data-tip="meanSim">Średnia spójność</th>
+                <th data-i18n="thGraphDens" data-tip="graphDensity">Gęstość grafu</th>
+                <th data-i18n="thOtNtBridge" data-tip="otNtBridge">Most ST ↔ NT</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -474,7 +474,7 @@
         <div class="card">
           <div class="card-header" style="margin-bottom:8px">
             <div>
-              <h3 data-i18n="canonMapTitle">Mapa semantyczna 85 ksiąg (PCA / SVD 2D)</h3>
+              <h3 data-i18n="canonMapTitle" data-tip="pcaMap">Mapa semantyczna 85 ksiąg (PCA / SVD 2D)</h3>
               <p class="muted" data-i18n="canonMapDesc">
                 Włączaj lub ukrywaj grupy poniżej. Najedź na punkt, aby zobaczyć Z-score dla obu modeli (KJV-norm i współczesny WEB) oraz najbliższych sąsiadów w kanonie.
               </p>
@@ -515,9 +515,9 @@
                 <th data-i18n="thGroup">Grupa</th>
                 <th data-i18n="thEra">Epoka</th>
                 <th data-i18n="thTokens">Tokeny</th>
-                <th data-i18n="thCanonFit">Spójność</th>
-                <th data-i18n="thZscore">Z (KJV / WEB)</th>
-                <th data-i18n="thOtFit">Więź ze ST</th>
+                <th data-i18n="thCanonFit" data-tip="canonFit">Spójność</th>
+                <th data-i18n="thZscore" data-tip="zScore">Z (KJV / WEB)</th>
+                <th data-i18n="thOtFit" data-tip="otNtBridge">Więź ze ST</th>
                 <th data-i18n="thNeighbors">Najbliższe księgi</th>
               </tr>
             </thead>
@@ -550,9 +550,9 @@
         </div>
         <div class="chip-row" id="auditVerdictChips" style="margin-bottom:14px">
           <button class="chip active" data-verdict="all" data-i18n="verdictAll">Wszystkie oceny (18)</button>
-          <button class="chip" data-verdict="distinctive" data-i18n="verdictDistinctive">Unikalne dla NWT (6)</button>
-          <button class="chip" data-verdict="debated" data-i18n="verdictDebated">Spór naukowy (11)</button>
-          <button class="chip" data-verdict="agrees" data-i18n="verdictAgrees">Zgodne z oryginałem (1)</button>
+          <button class="chip" data-verdict="distinctive" data-i18n="verdictDistinctive" data-tip="verdictDistinctive">Unikalne dla NWT (6)</button>
+          <button class="chip" data-verdict="debated" data-i18n="verdictDebated" data-tip="verdictDebated">Spór naukowy (11)</button>
+          <button class="chip" data-verdict="agrees" data-i18n="verdictAgrees" data-tip="verdictAgrees">Zgodne z oryginałem (1)</button>
         </div>
         <div id="auditCardsGrid" class="audit-grid"></div>
       </div>
@@ -619,11 +619,11 @@
             <table class="comp-table" id="nullModelsTable">
               <thead>
                 <tr>
-                  <th data-i18n="thThreshold">Próg</th>
-                  <th data-i18n="thEdges">Krawędzie</th>
-                  <th style="text-transform:none">C / ER / CFG</th>
-                  <th style="text-transform:none">L / ER / CFG</th>
-                  <th style="text-transform:none">σ (ER / CFG)</th>
+                  <th data-i18n="thThreshold" data-tip="nullThresh">Próg</th>
+                  <th data-i18n="thEdges" data-tip="edgesCnt">Krawędzie</th>
+                  <th style="text-transform:none" data-tip="clustNull">C / ER / CFG</th>
+                  <th style="text-transform:none" data-tip="pathNull">L / ER / CFG</th>
+                  <th style="text-transform:none" data-tip="sigmaNull">σ (ER / CFG)</th>
                 </tr>
               </thead>
               <tbody></tbody>
@@ -650,9 +650,9 @@
               <tr>
                 <th data-i18n="thWork">Dzieło / Wariant</th>
                 <th data-i18n="thWords">Słowa</th>
-                <th data-i18n="thLr25">Motywy ≥25% / 100k</th>
-                <th data-i18n="thAllRec">Wszystkie powt. / 100k</th>
-                <th style="text-transform:none">obs / shuffle</th>
+                <th data-i18n="thLr25" data-tip="lrMotifs">Motywy ≥25% / 100k</th>
+                <th data-i18n="thAllRec" data-tip="allRec">Wszystkie powt. / 100k</th>
+                <th style="text-transform:none" data-tip="obsShuffle">obs / shuffle</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -673,9 +673,9 @@
                 <th data-i18n="thBook">Tekst</th>
                 <th data-i18n="thGroup">Grupa</th>
                 <th data-i18n="thTokens">Tokeny</th>
-                <th data-i18n="thZFull">Z (pełny tekst)</th>
-                <th data-i18n="thZLen">Z (kontrola 340 tok.)</th>
-                <th data-i18n="thDelta">Zmiana</th>
+                <th data-i18n="thZFull" data-tip="zScore">Z (pełny tekst)</th>
+                <th data-i18n="thZLen" data-tip="zLenCtrl">Z (kontrola 340 tok.)</th>
+                <th data-i18n="thDelta" data-tip="zDelta">Zmiana</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -708,6 +708,7 @@
     </div>
   </div>
 
+  <div id="globalTip" class="global-tip hidden" role="tooltip"></div>
   <div id="toast" class="toast hidden"></div>
   <script src="app.js"></script>
 </body>
