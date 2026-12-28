@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
   <title>Biblia — Architektura Słowa | Graf Powiązań, Analiza i 15 Wydań</title>
   <meta name="description" content="Interaktywna analiza grafowa całej Biblii (341 528 powiązań), porównanie z literaturą światową, test kanonu na 85 księgach, audyt przekładów i czytnik w 15 wydaniach językowych." />
   <meta property="og:title" content="Biblia — Architektura Słowa" />
@@ -28,7 +29,15 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="helpBtn" class="help-btn" title="O projekcie i jak korzystać / About & Guide" aria-label="O projekcie i pomoc">?</button>
+        <button type="button" id="themeBtn" class="icon-circle-btn" title="Przełącz motyw jasny / ciemny" aria-label="Przełącz motyw jasny / ciemny" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button type="button" id="helpBtn" class="icon-circle-btn help-btn" title="O projekcie i jak korzystać / About & Guide" aria-label="O projekcie i pomoc">?</button>
         <div class="lang-switch" role="group" aria-label="Wybór języka / Language switcher">
           <button type="button" id="langBtnPl" class="flag-btn active" title="Polski" aria-label="Polski" aria-pressed="true">
             <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
@@ -52,7 +61,10 @@
     </div>
 
     <nav id="mainNav" class="nav-categories" role="navigation" aria-label="Kategorie główne">
-      <button type="button" class="cat-tab active" data-cat="home" data-i18n="catNavHome">🏠 Start</button>
+      <button type="button" class="cat-tab active" data-cat="home">
+        <svg class="cat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span data-i18n="catNavHome">Start</span>
+      </button>
       <button type="button" class="cat-tab" data-cat="overview" data-i18n="catNavOverview">1. Cały obraz</button>
       <button type="button" class="cat-tab" data-cat="evidence" data-i18n="catNavEvidence">2. Badania i dowody</button>
       <button type="button" class="cat-tab" data-cat="study" data-i18n="catNavStudy">3. Tekst i studium</button>
@@ -67,10 +79,10 @@
   <main class="container" id="mainContent">
     <div id="returnBar" class="return-bar hidden">
       <button type="button" id="returnBackBtn" class="return-back-btn"></button>
-      <button type="button" id="returnDismissBtn" class="return-dismiss" title="Ukryj">✕</button>
+      <button type="button" id="returnDismissBtn" class="return-dismiss" title="Ukryj" aria-label="Ukryj pasek powrotu">✕</button>
     </div>
-    <div id="loadingBanner" class="loading-banner">
-      <div class="spinner"></div>
+    <div id="loadingBanner" class="loading-banner" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
       <span data-i18n="loadingData">Ładowanie danych grafu biblijnego, analiz i przekładów...</span>
     </div>
 
@@ -98,17 +110,23 @@
 
       <div class="pillars-grid">
         <div class="pillar-card">
-          <div class="pillar-icon">🎯</div>
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+          </div>
           <h3 data-i18n="pillar1Title">Po co?</h3>
           <p data-i18n="pillar1Text">Pomóc ludziom odkrywać niezwykłą spójność Biblii, porównywać przekłady z oryginałem i uczyć się Słowa Bożego bez zgadywania.</p>
         </div>
         <div class="pillar-card">
-          <div class="pillar-icon">🔬</div>
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 16.5 15.4 7.5M9 18h6M18 9v6"/></svg>
+          </div>
           <h3 data-i18n="pillar2Title">Jak to działa?</h3>
           <p data-i18n="pillar2Text">Przeanalizowaliśmy wszystkie 31 102 wersety za pomocą teorii grafów, TF-IDF i modeli losowych. Każdy wynik da się odtworzyć skryptami.</p>
         </div>
         <div class="pillar-card">
-          <div class="pillar-icon">⚖️</div>
+          <div class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M6 7l-3 7h6l-3-7Zm12 0-3 7h6l-3-7ZM8 21h8"/></svg>
+          </div>
           <h3 data-i18n="pillar3Title">Uczciwie i bez manipulacji</h3>
           <p data-i18n="pillar3Text">Pokazujemy też ograniczenia metody, kontrolę długości tekstu oraz miejsca, w których wśród biblistów trwa realny spór.</p>
         </div>
@@ -127,7 +145,10 @@
             <p class="muted" data-i18n="dailySub">Prawdziwe połączenie z 60 najwyżej ocenianych mostów między Starym a Nowym Testamentem.</p>
           </div>
           <div class="controls-row">
-            <button type="button" id="shuffleDailyBtn" class="btn-ghost btn-sm" data-i18n="btnShuffleDaily">🎲 Losuj inny</button>
+            <button type="button" id="shuffleDailyBtn" class="btn-ghost btn-sm btn-with-icon">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+              <span data-i18n="btnShuffleDaily">Losuj inny</span>
+            </button>
           </div>
         </div>
         <div id="dailyBridgeBox" class="daily-bridge-box"></div>
@@ -184,7 +205,7 @@
         </div>
 
         <div class="canvas-wrap arc-wrap">
-          <canvas id="arcCanvas"></canvas>
+          <canvas id="arcCanvas" role="img" aria-label="Interaktywny wykres łukowy 1 189 rozdziałów Biblii i ich powiązań"></canvas>
           <div id="arcTooltip" class="tooltip hidden"></div>
         </div>
 
@@ -237,7 +258,7 @@
             </div>
           </div>
           <div class="canvas-wrap network-wrap">
-            <canvas id="networkCanvas"></canvas>
+            <canvas id="networkCanvas" role="img" aria-label="Graf kołowy i macierz ciepła 66×66 powiązań między księgami Biblii"></canvas>
             <div id="netTooltip" class="tooltip hidden"></div>
           </div>
         </div>
@@ -272,7 +293,7 @@
       <div class="network-layout">
         <div class="card">
           <div class="canvas-wrap network-wrap">
-            <canvas id="entityCanvas"></canvas>
+            <canvas id="entityCanvas" role="img" aria-label="Graf współwystępowania 42 postaci, miejsc i motywów teologicznych w Biblii"></canvas>
             <div id="entityTooltip" class="tooltip hidden"></div>
           </div>
           <div class="arc-legend">
@@ -286,7 +307,7 @@
           <h3 id="entSelectedTitle">—</h3>
           <div id="entSelectedMeta" class="muted"></div>
           <div class="mini-section-title" data-i18n="entBookDist">Rozkład występowania (66 ksiąg)</div>
-          <canvas id="entSparkCanvas" width="300" height="72" class="spark-canvas"></canvas>
+          <canvas id="entSparkCanvas" width="300" height="72" class="spark-canvas" role="img" aria-label="Wykres występowania wybranego pojęcia w 66 księgach Biblii"></canvas>
           <div class="mini-section-title" data-i18n="entTopBooks">Najczęstsze księgi</div>
           <div id="entTopBooks" class="chip-row"></div>
           <div class="mini-section-title" data-i18n="entCooccur">Współwystępuje z</div>
@@ -358,8 +379,8 @@
             <p class="muted" data-i18n="notesDrawerDesc">Zapisywane lokalnie w Twojej przeglądarce — możesz je w każdej chwili wyeksportować do pliku Markdown.</p>
           </div>
           <div class="controls-row">
-            <button id="exportNotesBtn" class="btn-primary" data-i18n="btnExportNotes">Eksportuj (.md)</button>
-            <button id="closeNotesBtn" class="btn-ghost">✕</button>
+            <button type="button" id="exportNotesBtn" class="btn-primary" data-i18n="btnExportNotes">Eksportuj (.md)</button>
+            <button type="button" id="closeNotesBtn" class="btn-ghost icon-close-btn" aria-label="Zamknij panel zakładek">✕</button>
           </div>
         </div>
         <div id="bookmarksList" class="search-results-list"></div>
@@ -368,7 +389,7 @@
       <div id="searchResultsBox" class="card hidden">
         <div class="card-header">
           <h3 id="searchResultsTitle">Wyniki wyszukiwania</h3>
-          <button id="closeSearchBtn" class="btn-ghost">✕</button>
+          <button type="button" id="closeSearchBtn" class="btn-ghost icon-close-btn" aria-label="Zamknij wyniki wyszukiwania">✕</button>
         </div>
         <div id="searchResultsList" class="search-results-list"></div>
       </div>
@@ -526,7 +547,7 @@
             <label class="chip-toggle"><input type="checkbox" value="nt_apocrypha" checked /> <i class="dot" style="background:#ef4444"></i> <span data-i18n="legGnostic">Apokryfy NT / Gnost. (7)</span></label>
           </div>
           <div class="canvas-wrap canon-map-wrap">
-            <canvas id="canonMapCanvas"></canvas>
+            <canvas id="canonMapCanvas" role="img" aria-label="Mapa semantyczna 2D (PCA/SVD) 85 ksiąg kanonicznych i pozakanonicznych"></canvas>
             <div id="canonTooltip" class="tooltip hidden"></div>
           </div>
         </div>
@@ -738,7 +759,7 @@
   <footer class="footer">
     <p>
       <span data-i18n="footerText">Dane odsyłaczy: OpenBible.info (CC-BY 4.0) · 15 wydań Biblii (UBG, KJV, YLT, WEB, ASV, BBE, Schlachter, RVR, APEE, Riveduta, NVI, Kralická, Vulgata, Modern Greek, WLC+TR) · Porównania: Project Gutenberg, Gnosis Archive, Early Christian Writings.</span>
-      · <a href="https://github.com/MatuszG/biblia-architektura-slowa" target="_blank" rel="noopener">GitHub</a>
+      · <a href="https://github.com/MatuszG/biblia-architektura-slowa" target="_blank" rel="noopener noreferrer">GitHub</a>
     </p>
   </footer>
 
@@ -747,7 +768,7 @@
     <div class="modal-card">
       <div class="card-header" style="margin-bottom:10px">
         <h2 id="helpModalTitle" data-i18n="helpTitle">O projekcie — szybko i konkretnie</h2>
-        <button type="button" id="closeHelpBtn" class="btn-ghost" aria-label="Zamknij">✕</button>
+        <button type="button" id="closeHelpBtn" class="btn-ghost icon-close-btn" aria-label="Zamknij">✕</button>
       </div>
       <div class="segmented" style="margin-bottom:12px" role="tablist">
         <button type="button" class="seg-btn active" id="helpTabAbout" role="tab" aria-selected="true" data-i18n="helpTabAbout">O projekcie</button>
@@ -763,7 +784,7 @@
   </div>
 
   <div id="globalTip" class="global-tip hidden" role="tooltip"></div>
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
 </html>

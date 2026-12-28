@@ -246,6 +246,27 @@ def audit_frontend_html_js():
     if not any("I18N" in e or "TIPS" in e or "data-tip" in e for e in ERRORS):
         ok(f"I18N parity verified ({len(pl_keys)} PL == {len(en_keys)} EN keys, 0 duplicates, {len(tip_keys)} tooltips)")
 
+    # CSS Craft, Accessibility & Security regression gates
+    css = open(os.path.join(WEB_DIR, "styles.css"), "r", encoding="utf-8").read()
+    trans_all = [i + 1 for i, ln in enumerate(css.splitlines()) if re.search(r"transition:\s*(all\b|0?\.\d+s\b)", ln)]
+    if trans_all:
+        fail(f"styles.css contains transition: all / shorthand on lines {trans_all}")
+    if "prefers-reduced-motion" not in css:
+        fail("styles.css missing @media (prefers-reduced-motion: reduce)")
+    if "hover: hover" not in css:
+        fail("styles.css missing @media (hover: hover) guard for touch devices")
+    if "data-theme=\"light\"" not in css:
+        fail("styles.css missing light theme ([data-theme=\"light\"]) tokens")
+    if "Content-Security-Policy" not in html:
+        fail("index.html missing Content-Security-Policy meta tag")
+    if 'aria-live="polite"' not in html:
+        fail("index.html missing aria-live=\"polite\" live region")
+    canvases_no_aria = [c for c in re.findall(r"<canvas[^>]*>", html) if "aria-label" not in c]
+    if canvases_no_aria:
+        fail(f"index.html canvases missing aria-label: {canvases_no_aria}")
+    if not any(x in e for e in ERRORS for x in ("styles.css", "Content-Security-Policy", "aria-live", "canvases")):
+        ok("CSS craft, dual theme, reduced-motion, touch-guard, CSP & canvas a11y gates passed")
+
 
 def main():
     print("Running Biblia — Architektura Słowa Pipeline Audit...")

@@ -12,6 +12,12 @@ const I18N = {
     ariaSearchScope: "Zakres wyszukiwania",
     ariaBookSelect: "Wybierz księgę",
     ariaChapSelect: "Wybierz rozdział",
+    ariaTheme: "Przełącz motyw jasny / ciemny",
+    ariaArcCanvas: "Interaktywny wykres łukowy 1 189 rozdziałów Biblii i ich powiązań",
+    ariaNetCanvas: "Graf kołowy i macierz ciepła 66×66 powiązań między księgami Biblii",
+    ariaEntCanvas: "Graf współwystępowania 42 postaci, miejsc i motywów teologicznych w Biblii",
+    ariaSparkCanvas: "Wykres występowania wybranego pojęcia w 66 księgach Biblii",
+    ariaCanonCanvas: "Mapa semantyczna 2D (PCA/SVD) 85 ksiąg kanonicznych i pozakanonicznych",
     presetPlOrig: "PL + Hebr./Gr.",
     presetPlEnOrig: "3× PL + EN + Oryg.",
     loadingEdition: "Ładowanie wybranego wydania Biblii...",
@@ -19,7 +25,7 @@ const I18N = {
     appTitle: "Biblia — Architektura Słowa",
     appSubtitle: "341 528 powiązań · 85 ksiąg w teście kanonu · 15 wydań",
     tabStart: "Start",
-    catNavHome: "🏠 Start",
+    catNavHome: "Start",
     catNavOverview: "1. Cały obraz",
     catNavEvidence: "2. Badania i dowody",
     catNavStudy: "3. Tekst i studium",
@@ -52,7 +58,7 @@ const I18N = {
     exploreSub: "Wybierz jeden z 9 modułów — wszystkie są darmowe i działają prosto w przeglądarce.",
     dailyTitle: "Werset i most dnia (ST ↔ NT)",
     dailySub: "Prawdziwe połączenie z 60 najwyżej ocenianych mostów między Starym a Nowym Testamentem.",
-    btnShuffleDaily: "🎲 Losuj inny",
+    btnShuffleDaily: "Losuj inny",
     presetsLabel: "Szybkie zestawy:",
     xrefAll: "Wszystkie",
     xrefOt: "Tylko ST",
@@ -220,6 +226,12 @@ const I18N = {
     ariaSearchScope: "Search scope",
     ariaBookSelect: "Select book",
     ariaChapSelect: "Select chapter",
+    ariaTheme: "Toggle light / dark theme",
+    ariaArcCanvas: "Interactive arc diagram of all 1,189 Bible chapters and their cross-references",
+    ariaNetCanvas: "Circular network and 66×66 heatmap matrix of Bible book connections",
+    ariaEntCanvas: "Co-occurrence graph of 42 biblical people, places, and theological motifs",
+    ariaSparkCanvas: "Distribution chart of the selected concept across all 66 Bible books",
+    ariaCanonCanvas: "2D semantic map (PCA/SVD) of 85 canonical and extra-canonical books",
     presetPlOrig: "PL + Heb./Grk.",
     presetPlEnOrig: "3× PL + EN + Orig.",
     loadingEdition: "Loading selected Bible edition...",
@@ -227,7 +239,7 @@ const I18N = {
     appTitle: "The Bible — Architecture of the Word",
     appSubtitle: "341,528 links · 85-book canon test · 15 editions",
     tabStart: "Home",
-    catNavHome: "🏠 Home",
+    catNavHome: "Home",
     catNavOverview: "1. Big Picture",
     catNavEvidence: "2. Evidence & Tests",
     catNavStudy: "3. Text & Study",
@@ -260,7 +272,7 @@ const I18N = {
     exploreSub: "Pick any of the 9 modules — free, open-source, and running right in your browser.",
     dailyTitle: "Daily Verse Bridge (OT ↔ NT)",
     dailySub: "A real link from the top 60 highest-voted Old-to-New Testament bridges.",
-    btnShuffleDaily: "🎲 Shuffle",
+    btnShuffleDaily: "Shuffle",
     presetsLabel: "Quick presets:",
     xrefAll: "All",
     xrefOt: "OT only",
@@ -446,6 +458,20 @@ const STORAGE_KEYS = {
   fontSize: "biblia_reader_fs_v1",
   uiLang: "biblia_ui_lang_v1",
   readerLangs: "biblia_reader_langs_v1",
+  theme: "biblia_theme_v1",
+};
+
+const SVG_ATTR = 'viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const ICONS = {
+  arc: `<svg ${SVG_ATTR}><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M2 18h20"/></svg>`,
+  network: `<svg ${SVG_ATTR}><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><path d="M10.8 6.9 6.2 15.1M13.2 6.9l4.6 8.2M7.2 17h9.6"/></svg>`,
+  entities: `<svg ${SVG_ATTR}><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>`,
+  compare: `<svg ${SVG_ATTR}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+  canon: `<svg ${SVG_ATTR}><path d="M9 3h6M10 3v6.5L5.2 18a2 2 0 0 0 1.7 3h10.2a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>`,
+  method: `<svg ${SVG_ATTR}><path d="M4 19h16M4 5l6 6-6 6M14 15h6M14 9h6"/></svg>`,
+  reader: `<svg ${SVG_ATTR}><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5Z"/></svg>`,
+  audit: `<svg ${SVG_ATTR}><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/><path d="M8.5 11h5"/></svg>`,
+  hubs: `<svg ${SVG_ATTR}><path d="M4 6h16M4 12h10M4 18h14"/><circle cx="19" cy="12" r="2"/></svg>`,
 };
 
 const DATA_CACHE_NAME = "biblia-data-v2";
@@ -466,9 +492,11 @@ function writeStorage(key, val) {
 
 const savedUiLang = readStorage(STORAGE_KEYS.uiLang, "pl");
 const savedReaderLangs = readStorage(STORAGE_KEYS.readerLangs, null);
+const savedTheme = readStorage(STORAGE_KEYS.theme, null);
 
 const state = {
   uiLang: savedUiLang === "en" ? "en" : "pl",
+  theme: savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark",
   activeTab: "start",
   navOriginStack: [],   // [{ tab, label, scrollY }] for "← Back to ..." return pill
   graph: null,
@@ -562,6 +590,65 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
+function getCanvasPalette() {
+  const isLight = state.theme === "light";
+  return isLight ? {
+    isLight: true,
+    grid: "rgba(120,85,42,0.16)",
+    divider: "rgba(140,82,10,0.55)",
+    axisLabel: "#44403c",       // 9.1:1 on #f5f0e6
+    label: "#292524",
+    labelSel: "#8c520a",
+    headerGold: "#8c520a",
+    nodeSel: "#1c1917",
+    nodeRing: "#8c520a",
+    edgeMuted: "rgba(120,85,42,0.14)",
+    edgeFocus: "rgba(140,82,10,0.78)",
+    edgeCross: "rgba(126,34,206,0.72)",
+    edgeCrossMuted: "rgba(126,34,206,0.14)",
+    gnosticLbl: "#b91c1c",
+    fathersLbl: "#7e22ce",
+    canonLbl: "#44403c",
+    sparkOt: "#b45309",
+    sparkNt: "#1d4ed8",
+  } : {
+    isLight: false,
+    grid: "rgba(148,163,184,0.16)",
+    divider: "rgba(232,184,109,0.55)",
+    axisLabel: "#94a3b8",       // 7.68:1 on #070b13 (WCAG AA PASS!)
+    label: "#cbd5e1",
+    labelSel: "#ffffff",
+    headerGold: "#e8b86d",
+    nodeSel: "#ffffff",
+    nodeRing: "#e8b86d",
+    edgeMuted: "rgba(148,163,184,0.1)",
+    edgeFocus: "rgba(232,184,109,0.72)",
+    edgeCross: "rgba(168,85,247,0.75)",
+    edgeCrossMuted: "rgba(168,85,247,0.09)",
+    gnosticLbl: "#fca5a5",
+    fathersLbl: "#d8b4fe",
+    canonLbl: "#cbd5e1",
+    sparkOt: "#f59e0b",
+    sparkNt: "#38bdf8",
+  };
+}
+
+function applyTheme(mode, persist = true) {
+  state.theme = mode === "light" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  if (persist) writeStorage(STORAGE_KEYS.theme, state.theme);
+  const btn = $("themeBtn");
+  if (btn) btn.setAttribute("aria-pressed", String(state.theme === "light"));
+  if (state.graph) {
+    drawArcDiagram();
+    drawNetworkView();
+    drawEntityGraph();
+    renderEntitySidebar(state.entSelectedIdx);
+    drawCanonMap();
+    renderComparison();
+  }
+}
+
 function syncHeaderHeight() {
   const topbar = $("topbar");
   if (!topbar) return;
@@ -591,6 +678,8 @@ function applyUiLang() {
   // Update localized titles & aria-labels
   const setAttr = (id, attr, key) => { const el = $(id); if (el) el.setAttribute(attr, t(key)); };
   setAttr("brandHome", "title", "ariaBrand");
+  setAttr("themeBtn", "title", "ariaTheme");
+  setAttr("themeBtn", "aria-label", "ariaTheme");
   setAttr("helpBtn", "aria-label", "ariaHelp");
   setAttr("helpBtn", "title", "ariaHelp");
   setAttr("mainNav", "aria-label", "ariaMainNav");
@@ -598,6 +687,11 @@ function applyUiLang() {
   setAttr("searchScopeSelect", "aria-label", "ariaSearchScope");
   setAttr("readerBook", "aria-label", "ariaBookSelect");
   setAttr("readerChapter", "aria-label", "ariaChapSelect");
+  setAttr("arcCanvas", "aria-label", "ariaArcCanvas");
+  setAttr("networkCanvas", "aria-label", "ariaNetCanvas");
+  setAttr("entityCanvas", "aria-label", "ariaEntCanvas");
+  setAttr("entSparkCanvas", "aria-label", "ariaSparkCanvas");
+  setAttr("canonMapCanvas", "aria-label", "ariaCanonCanvas");
 
   const plBtn = $("langBtnPl"), enBtn = $("langBtnEn");
   if (plBtn && enBtn) {
@@ -690,6 +784,7 @@ function getVerseText(code, bIdx, chap, verse) {
 
 // ==================== INITIALIZATION ====================
 async function init() {
+  applyTheme(state.theme, false);
   document.documentElement.style.setProperty("--reader-font-size", `${state.fontSizeRem}rem`);
   updateBookmarkBadge();
   syncHeaderHeight();
@@ -798,6 +893,7 @@ function setupNavigation() {
   });
   window.addEventListener("hashchange", () => { handleHashRoute(); });
   $("helpBtn").addEventListener("click", openHelpModal);
+  $("themeBtn")?.addEventListener("click", () => applyTheme(state.theme === "light" ? "dark" : "light", true));
   $("closeHelpBtn").addEventListener("click", closeHelpModal);
   $("helpTabAbout").addEventListener("click", () => {
     $("helpTabAbout").classList.add("active");
@@ -958,7 +1054,7 @@ function renderFlowBar() {
       <strong>${t(TAB_LABELS[nextKey])}</strong>
     </button>` : `<button type="button" class="flow-btn next" onclick="switchTab('start')">
       <small>${isPl ? "Zakończono trasę" : "End of tour"} →</small>
-      <strong>${isPl ? "🏠 Wróć na Start" : "🏠 Back to Home"}</strong>
+      <strong>${isPl ? "Wróć na Start" : "Back to Home"}</strong>
     </button>`}
   `;
 }
@@ -1191,6 +1287,7 @@ function drawArcDiagram() {
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, W, H);
 
+  const pal = getCanvasPalette();
   const padX = 28;
   const baseY = H - 58;
   const usableW = W - padX * 2;
@@ -1205,8 +1302,8 @@ function drawArcDiagram() {
     const yearToX = (y) => padX + ((y + 1850) / 2000) * usableW;
 
     // Gridlines for centuries
-    ctx.strokeStyle = "rgba(148,163,184,0.12)";
-    ctx.fillStyle = "#64748b";
+    ctx.strokeStyle = pal.grid;
+    ctx.fillStyle = pal.axisLabel;
     ctx.font = "10px Inter, sans-serif";
     ctx.textAlign = "center";
     for (const yr of [-1800, -1500, -1200, -900, -600, -300, 0, 100]) {
@@ -1267,13 +1364,13 @@ function drawArcDiagram() {
       const r = isSel ? 7 : Math.max(3, Math.min(6, 2.5 + Math.sqrt(tot) * 0.025));
       ctx.beginPath();
       ctx.arc(bx, baseY + 6, r, 0, Math.PI * 2);
-      ctx.fillStyle = isSel ? "#fff" : (CAT_COLORS[b.category_en] || "#e8b86d");
+      ctx.fillStyle = isSel ? pal.nodeSel : (CAT_COLORS[b.category_en] || pal.headerGold);
       ctx.globalAlpha = selBook >= 0 && !isSel ? 0.35 : 0.92;
       ctx.fill();
       ctx.globalAlpha = 1;
       if (isSel || keyLabels[idx]) {
         const [ox, oy] = keyLabels[idx] || [0, 23];
-        ctx.fillStyle = isSel ? "#fff" : "#cbd5e1";
+        ctx.fillStyle = isSel ? pal.labelSel : pal.label;
         ctx.font = isSel ? "bold 10px Inter, sans-serif" : "9px Inter, sans-serif";
         ctx.fillText(b.osis, bx + ox, baseY + oy);
       }
@@ -1324,7 +1421,7 @@ function drawArcDiagram() {
 
   const ntX = chapX(ntStartChap);
   ctx.save();
-  ctx.strokeStyle = "rgba(232,184,109,0.5)";
+  ctx.strokeStyle = pal.divider;
   ctx.setLineDash([4, 4]);
   ctx.beginPath(); ctx.moveTo(ntX, 12); ctx.lineTo(ntX, baseY + 34); ctx.stroke();
   ctx.restore();
@@ -1334,8 +1431,8 @@ function drawArcDiagram() {
     const x1 = chapX(b.chap_offset), x2 = chapX(b.chap_offset + b.chapters);
     const w = Math.max(x2 - x1 - 0.8, 1.2);
     const isSel = idx === selBook;
-    ctx.fillStyle = isSel ? "#fff" : (CAT_COLORS[b.category_en] || "#e8b86d");
-    ctx.globalAlpha = selBook >= 0 && !isSel ? 0.35 : 0.9;
+    ctx.fillStyle = isSel ? pal.nodeSel : (CAT_COLORS[b.category_en] || pal.headerGold);
+    ctx.globalAlpha = selBook >= 0 && !isSel ? 0.35 : 0.92;
     ctx.fillRect(x1, baseY + 4, w, isSel ? 16 : 12);
     ctx.globalAlpha = 1;
 
@@ -1344,14 +1441,14 @@ function drawArcDiagram() {
     ctx.font = isSel ? "bold 10.5px Inter, sans-serif" : "9.5px Inter, sans-serif";
     const textW = ctx.measureText(lbl).width;
     if (isSel || (w >= 14 && center - textW / 2 > lastLabelRight + 11)) {
-      ctx.fillStyle = isSel ? "#fff" : "#94a3b8";
+      ctx.fillStyle = isSel ? pal.labelSel : pal.axisLabel;
       ctx.textAlign = "center";
       ctx.fillText(lbl, center, baseY + 31);
       lastLabelRight = center + textW / 2;
     }
   });
 
-  ctx.fillStyle = "#e8b86d";
+  ctx.fillStyle = pal.headerGold;
   ctx.font = "600 11px Cinzel, serif";
   ctx.textAlign = "left";
   ctx.fillText(state.uiLang === "pl" ? "STARY TESTAMENT (39 ksiąg)" : "OLD TESTAMENT (39 books)", padX, baseY + 49);
@@ -1372,7 +1469,7 @@ function renderArcBookDetails(bIdx) {
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
       <div>
-        <strong style="font-size:1.08rem;color:#e8b86d">${bookName(b.id)}</strong>
+        <strong style="font-size:1.08rem;color:var(--gold)">${escapeHtml(bookName(b.id))}</strong>
         <span class="badge" style="margin-left:8px">${b.testament === "OT" ? t("ot") : t("nt")} · ${state.uiLang === "pl" ? b.category_pl : b.category_en}</span>
       </div>
       <button class="btn-primary btn-sm" onclick="jumpToReader(${b.id}, 1, 1)">${t("readBookBtn")}</button>
@@ -1486,6 +1583,7 @@ function drawNetworkView() {
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, W, H);
 
+  const pal = getCanvasPalette();
   const books = state.graph.books;
   const mat = state.graph.book_matrix;
 
@@ -1501,23 +1599,30 @@ function drawNetworkView() {
         const val = mat[r][c];
         const norm = Math.min(Math.log1p(val) / Math.log1p(1500), 1);
         const isCross = books[r].testament !== books[c].testament;
-        const rr = Math.floor(10 + norm * (isCross ? 175 : 235));
-        const gg = Math.floor(14 + norm * (isCross ? 85 : 175));
-        const bb = Math.floor(28 + norm * (isCross ? 225 : 70));
-        ctx.fillStyle = `rgb(${rr},${gg},${bb})`;
+        if (pal.isLight) {
+          const rr = Math.floor(245 - norm * (isCross ? 115 : 85));
+          const gg = Math.floor(240 - norm * (isCross ? 195 : 155));
+          const bb = Math.floor(230 - norm * (isCross ? 45 : 210));
+          ctx.fillStyle = `rgb(${rr},${gg},${bb})`;
+        } else {
+          const rr = Math.floor(10 + norm * (isCross ? 175 : 235));
+          const gg = Math.floor(14 + norm * (isCross ? 85 : 175));
+          const bb = Math.floor(28 + norm * (isCross ? 225 : 70));
+          ctx.fillStyle = `rgb(${rr},${gg},${bb})`;
+        }
         ctx.fillRect(ox + c * cell, oy + r * cell, Math.ceil(cell), Math.ceil(cell));
       }
     }
 
     // Highlight selected book row/col
-    ctx.strokeStyle = "rgba(255,255,255,0.65)";
+    ctx.strokeStyle = pal.isLight ? "rgba(28,25,23,0.72)" : "rgba(255,255,255,0.65)";
     ctx.lineWidth = 1;
     ctx.strokeRect(ox, oy + state.netSelectedBook * cell, size, cell);
     ctx.strokeRect(ox + state.netSelectedBook * cell, oy, cell, size);
 
     // OT/NT divider
     const split = 39 * cell;
-    ctx.strokeStyle = "rgba(232,184,109,0.75)";
+    ctx.strokeStyle = pal.divider;
     ctx.setLineDash([4, 3]);
     ctx.beginPath();
     ctx.moveTo(ox + split, oy); ctx.lineTo(ox + split, oy + size);
@@ -1526,7 +1631,7 @@ function drawNetworkView() {
     ctx.setLineDash([]);
 
     // Key axis labels
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = pal.axisLabel;
     ctx.font = "9px Inter, sans-serif";
     for (const idx of [0, 4, 18, 22, 26, 39, 44, 65]) {
       ctx.textAlign = "right";
@@ -1551,7 +1656,7 @@ function drawNetworkView() {
       y: cy + Math.sin(angle) * R,
       angle,
       r: Math.max(4.5, Math.min(12, 3.8 + Math.sqrt(totalLinks) * 0.042)),
-      color: CAT_COLORS[b.category_en] || "#e8b86d",
+      color: CAT_COLORS[b.category_en] || pal.headerGold,
     };
   });
 
@@ -1566,7 +1671,7 @@ function drawNetworkView() {
       ctx.beginPath();
       ctx.moveTo(p1.x, p1.y);
       ctx.quadraticCurveTo(cx, cy, p2.x, p2.y);
-      ctx.strokeStyle = isFocusEdge ? (isCross ? "rgba(168,85,247,0.75)" : "rgba(232,184,109,0.68)") : (isCross ? "rgba(168,85,247,0.08)" : "rgba(148,163,184,0.08)");
+      ctx.strokeStyle = isFocusEdge ? (isCross ? pal.edgeCross : pal.edgeFocus) : (isCross ? pal.edgeCrossMuted : pal.edgeMuted);
       ctx.lineWidth = isFocusEdge ? Math.min(0.8 + w / 250, 3.5) : 0.7;
       ctx.stroke();
     }
@@ -1576,9 +1681,9 @@ function drawNetworkView() {
     const isFocus = i === focus;
     ctx.beginPath();
     ctx.arc(p.x, p.y, isFocus ? p.r + 3 : p.r, 0, Math.PI * 2);
-    ctx.fillStyle = isFocus ? "#fff" : p.color;
+    ctx.fillStyle = isFocus ? pal.nodeSel : p.color;
     ctx.fill();
-    if (isFocus) { ctx.strokeStyle = "#e8b86d"; ctx.lineWidth = 2.5; ctx.stroke(); }
+    if (isFocus) { ctx.strokeStyle = pal.nodeRing; ctx.lineWidth = 2.5; ctx.stroke(); }
 
     const lx = cx + Math.cos(p.angle) * (R + 17);
     const ly = cy + Math.sin(p.angle) * (R + 17);
@@ -1590,7 +1695,7 @@ function drawNetworkView() {
     ctx.textAlign = align;
     ctx.textBaseline = "middle";
     ctx.font = isFocus ? "bold 10.5px Inter, sans-serif" : "9.2px Inter, sans-serif";
-    ctx.fillStyle = isFocus ? "#e8b86d" : "#cbd5e1";
+    ctx.fillStyle = isFocus ? pal.headerGold : pal.label;
     const nm = bookName(i);
     ctx.fillText(nm.length > 12 ? books[i].osis : nm, 0, 0);
     ctx.restore();
@@ -1679,6 +1784,7 @@ function drawEntityGraph() {
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, W, H);
 
+  const pal = getCanvasPalette();
   const entities = state.extra.entities;
   const visible = entities.map((e, idx) => ({ e, idx })).filter(({ e }) => state.entCategory === "all" || e.category === state.entCategory);
   const visibleSet = new Set(visible.map((v) => v.idx));
@@ -1693,7 +1799,7 @@ function drawEntityGraph() {
       y: cy + Math.sin(angle) * R,
       angle,
       r: Math.max(5.5, Math.min(15, 4.5 + Math.log1p(e.total) * 1.15)),
-      color: ENTITY_COLORS[e.category] || "#fff",
+      color: ENTITY_COLORS[e.category] || pal.headerGold,
     };
   });
   const posByIdx = Object.fromEntries(entPositions.map((p) => [p.idx, p]));
@@ -1706,7 +1812,7 @@ function drawEntityGraph() {
     ctx.beginPath();
     ctx.moveTo(p1.x, p1.y);
     ctx.quadraticCurveTo(cx, cy, p2.x, p2.y);
-    ctx.strokeStyle = isF ? "rgba(232,184,109,0.72)" : "rgba(148,163,184,0.1)";
+    ctx.strokeStyle = isF ? pal.edgeFocus : pal.edgeMuted;
     ctx.lineWidth = isF ? Math.min(0.8 + cnt / 90, 3.2) : 0.7;
     ctx.stroke();
   });
@@ -1715,9 +1821,9 @@ function drawEntityGraph() {
     const isF = p.idx === focus;
     ctx.beginPath();
     ctx.arc(p.x, p.y, isF ? p.r + 3 : p.r, 0, Math.PI * 2);
-    ctx.fillStyle = isF ? "#fff" : p.color;
+    ctx.fillStyle = isF ? pal.nodeSel : p.color;
     ctx.fill();
-    if (isF) { ctx.strokeStyle = "#e8b86d"; ctx.lineWidth = 2.5; ctx.stroke(); }
+    if (isF) { ctx.strokeStyle = pal.nodeRing; ctx.lineWidth = 2.5; ctx.stroke(); }
 
     const lx = cx + Math.cos(p.angle) * (R + 20);
     const ly = cy + Math.sin(p.angle) * (R + 20);
@@ -1729,7 +1835,7 @@ function drawEntityGraph() {
     ctx.textAlign = align;
     ctx.textBaseline = "middle";
     ctx.font = isF ? "bold 10.5px Inter, sans-serif" : "9.5px Inter, sans-serif";
-    ctx.fillStyle = isF ? "#e8b86d" : "#cbd5e1";
+    ctx.fillStyle = isF ? pal.headerGold : pal.label;
     ctx.fillText(state.uiLang === "pl" ? p.e.pl : p.e.en, 0, 0);
     ctx.restore();
   });
@@ -1754,11 +1860,12 @@ function renderEntitySidebar(idx) {
   const ctx = sp.getContext("2d");
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, sw, sh);
+  const pal = getCanvasPalette();
   const maxV = Math.max(...ent.per_book, 1);
   const bw = sw / 66;
   ent.per_book.forEach((v, b) => {
     const h = (v / maxV) * (sh - 10);
-    ctx.fillStyle = b < 39 ? "#f59e0b" : "#38bdf8";
+    ctx.fillStyle = b < 39 ? pal.sparkOt : pal.sparkNt;
     ctx.fillRect(b * bw, sh - h - 2, Math.max(bw - 0.8, 1), h);
   });
 
@@ -1990,8 +2097,8 @@ function setupReaderControls() {
       ? `<p class="muted">${state.uiLang === "pl" ? "Brak wyników w wybranym zakresie i przekładzie." : "No matches found in selected scope and translation."}</p>`
       : hits.map((h) => `
           <div class="search-hit" role="button" tabindex="0" onclick="jumpToReader(${h.b}, ${h.c}, ${h.v})">
-            <strong style="color:#e8b86d">${escapeHtml(bookName(h.b))} ${h.c}:${h.v}</strong>
-            <p style="font-size:0.83rem;margin-top:4px;color:#dbe4f0">${escapeHtml(h.text).replace(rx, "<mark>$1</mark>")}</p>
+            <strong style="color:var(--gold)">${escapeHtml(bookName(h.b))} ${h.c}:${h.v}</strong>
+            <p style="font-size:0.83rem;margin-top:4px;color:var(--text-soft)">${escapeHtml(h.text).replace(rx, "<mark>$1</mark>")}</p>
           </div>`).join("");
   };
   $("bibleSearchBtn").addEventListener("click", runSearch);
@@ -2016,9 +2123,9 @@ function renderBookmarksDrawer() {
     const txt = getVerseText(state.langPrimary, b, c, v);
     return `
       <div class="search-hit" role="button" tabindex="0" onclick="jumpToReader(${b}, ${c}, ${v})">
-        <strong style="color:#e8b86d">${state.bookmarks[k] ? "★ " : ""}${escapeHtml(bookName(b))} ${c}:${v}</strong>
-        <p style="font-size:0.8rem;color:#cbd5e1;margin-top:3px">${escapeHtml(txt.slice(0, 110))}${txt.length > 110 ? "…" : ""}</p>
-        ${note ? `<p style="font-size:0.78rem;color:#38bdf8;margin-top:5px">📝 ${escapeHtml(note)}</p>` : ""}
+        <strong style="color:var(--gold)">${state.bookmarks[k] ? "★ " : ""}${escapeHtml(bookName(b))} ${c}:${v}</strong>
+        <p style="font-size:0.8rem;color:var(--text-body);margin-top:3px">${escapeHtml(txt.slice(0, 110))}${txt.length > 110 ? "…" : ""}</p>
+        ${note ? `<p style="font-size:0.78rem;color:var(--blue);margin-top:5px">${escapeHtml(note)}</p>` : ""}
       </div>`;
   }).join("");
 }
@@ -2117,8 +2224,8 @@ async function selectVerseInReader(vNum, updateHash = true) {
   if (state.readerTrail.length > 0) {
     $("trailBar").classList.remove("hidden");
     $("trailBar").innerHTML = state.readerTrail.map(([tb, tc, tv]) =>
-      `<span class="trail-chip" onclick="jumpToReader(${tb}, ${tc}, ${tv}, false)">${bookName(tb)} ${tc}:${tv}</span> →`
-    ).join(" ") + ` <strong style="color:#e8b86d">${bookName(state.readerBook)} ${state.readerChap}:${vNum}</strong>`;
+      `<span class="trail-chip" onclick="jumpToReader(${tb}, ${tc}, ${tv}, false)">${escapeHtml(bookName(tb))} ${tc}:${tv}</span> →`
+    ).join(" ") + ` <strong style="color:var(--gold)">${escapeHtml(bookName(state.readerBook))} ${state.readerChap}:${vNum}</strong>`;
   } else {
     $("trailBar").classList.add("hidden");
   }
@@ -2133,7 +2240,7 @@ async function selectVerseInReader(vNum, updateHash = true) {
 
   $("xrefTitle").textContent = `${bookName(state.readerBook)} ${state.readerChap}:${vNum}`;
   $("xrefCountBadge").textContent = state.xrefFilter === "all" ? String(allLinks.length) : `${links.length} / ${allLinks.length}`;
-  $("xrefSelectedVerse").innerHTML = `<strong style="color:#e8b86d">${bookName(state.readerBook)} ${state.readerChap}:${vNum}</strong><br/>${escapeHtml(curText)}`;
+  $("xrefSelectedVerse").innerHTML = `<strong style="color:var(--gold)">${escapeHtml(bookName(state.readerBook))} ${state.readerChap}:${vNum}</strong><br/>${escapeHtml(curText)}`;
 
   if (links.length === 0) {
     if (allLinks.length > 0 && state.xrefFilter !== "all") {
@@ -2203,7 +2310,7 @@ function renderComparison() {
       <td>${escapeHtml(isPl ? w.name_pl : w.name_en)}</td>
       <td><span class="muted">${escapeHtml(isPl ? (w.authors_pl || w.authors) : (w.authors_en || w.authors))}</span><br/><small class="muted">${escapeHtml(isPl ? (w.era_pl || w.era) : (w.era_en || w.era))}</small></td>
       <td>${fmt(w.total_words)}</td>
-      <td><strong style="color:${idx === 0 ? "#fbbf24" : "#e2e8f0"}">${w.long_dist_motifs_per_100k}</strong></td>
+      <td><strong style="color:${idx === 0 ? "var(--gold)" : "var(--text)"}">${w.long_dist_motifs_per_100k}</strong></td>
       <td>${(w.mean_lr_sim * 100).toFixed(2)}%</td>
       <td>${(w.mean_cross_half_sim * 100).toFixed(2)}%</td>
       <td>${(w.lr_graph_density * 100).toFixed(1)}%</td>
@@ -2228,17 +2335,22 @@ function renderComparison() {
 
   $("heatmapsGrid").innerHTML = works.map((w, idx) => `
     <div class="heatmap-card ${idx === 0 ? "is-bible" : ""}">
-      <div><strong style="font-size:0.84rem;color:${idx === 0 ? "#e8b86d" : "#eef2f8"}">${escapeHtml(isPl ? w.name_pl : w.name_en)}</strong><div class="muted" style="font-size:0.72rem">${escapeHtml(isPl ? (w.authors_pl || w.authors) : (w.authors_en || w.authors))}</div></div>
+      <div><strong style="font-size:0.84rem;color:${idx === 0 ? "var(--gold)" : "var(--text)"}">${escapeHtml(isPl ? w.name_pl : w.name_en)}</strong><div class="muted" style="font-size:0.72rem">${escapeHtml(isPl ? (w.authors_pl || w.authors) : (w.authors_en || w.authors))}</div></div>
       <canvas id="heat-${idx}" class="heatmap-canvas" width="160" height="160"></canvas>
       <div class="muted" style="font-size:0.73rem">${isPl ? "Motywy:" : "Motifs:"} <strong>${w.long_dist_motifs_per_100k}</strong></div>
     </div>`).join("");
 
+  const isLight = state.theme === "light";
   works.forEach((w, idx) => {
     const c = $(`heat-${idx}`), ctx = c.getContext("2d"), N = w.heatmap.length, cell = c.width / N;
     for (let r = 0; r < N; r++) {
       for (let col = 0; col < N; col++) {
         const norm = Math.min(w.heatmap[r][col] / 0.22, 1);
-        ctx.fillStyle = `rgb(${Math.floor(12 + norm * (idx === 0 ? 235 : 90))},${Math.floor(18 + norm * (idx === 0 ? 175 : 165))},${Math.floor(35 + norm * (idx === 0 ? 75 : 220))})`;
+        if (isLight) {
+          ctx.fillStyle = `rgb(${Math.floor(246 - norm * (idx === 0 ? 105 : 215))},${Math.floor(241 - norm * (idx === 0 ? 160 : 165))},${Math.floor(231 - norm * (idx === 0 ? 220 : 50))})`;
+        } else {
+          ctx.fillStyle = `rgb(${Math.floor(12 + norm * (idx === 0 ? 235 : 90))},${Math.floor(18 + norm * (idx === 0 ? 175 : 165))},${Math.floor(35 + norm * (idx === 0 ? 75 : 220))})`;
+        }
         ctx.fillRect(col * cell, r * cell, Math.ceil(cell), Math.ceil(cell));
       }
     }
@@ -2348,7 +2460,7 @@ function renderCanonTest() {
       <div class="bar-row">
         <div class="bar-meta">
           <span>${isCanon ? "✦ " : ""}${isPl ? g.name_pl : g.name_en}</span>
-          <span><strong style="color:${isCanon ? "#fbbf24" : "#f87171"}">${(g.sim_canon * 100).toFixed(2)}%</strong>
+          <span><strong style="color:${isCanon ? "var(--gold)" : "var(--neg)"}">${(g.sim_canon * 100).toFixed(2)}%</strong>
           <small class="muted"> (${g.z_score >= 0 ? "+" : ""}${g.z_score}σ / WEB ${g.z_score_web >= 0 ? "+" : ""}${g.z_score_web}σ)</small></span>
         </div>
         <div class="bar-track"><div class="bar-fill ${isCanon ? "is-bible" : "is-ctrl"}" style="width:${(g.sim_canon / maxG) * 100}%"></div></div>
@@ -2387,11 +2499,12 @@ function drawCanonMap() {
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, W, H);
 
+  const pal = getCanvasPalette();
   const pad = 42, isPl = state.uiLang === "pl";
-  ctx.strokeStyle = "rgba(148,163,184,0.14)";
+  ctx.strokeStyle = pal.grid;
   ctx.beginPath(); ctx.moveTo(pad, H / 2); ctx.lineTo(W - pad, H / 2); ctx.moveTo(W / 2, pad); ctx.lineTo(W / 2, H - pad); ctx.stroke();
 
-  const colors = { canon_ot: "#f59e0b", canon_nt: "#38bdf8", deutero: "#10b981", ot_apocrypha: "#10b981", fathers: "#a855f7", nt_apocrypha: "#ef4444" };
+  const colors = { canon_ot: "#d97706", canon_nt: "#0284c7", deutero: "#059669", ot_apocrypha: "#059669", fathers: "#9333ea", nt_apocrypha: "#dc2626" };
   canonPoints = state.canonTest.books
     .filter((b) => state.canonVisibleGroups.has(b.group))
     .map((b) => ({ b, px: pad + ((b.x + 1) / 2) * (W - pad * 2), py: pad + ((1 - b.y) / 2) * (H - pad * 2) }));
@@ -2443,7 +2556,7 @@ function drawCanonMap() {
       const hit = placedBoxes.some((r) => !(bx + w < r.x || bx > r.x + r.w || by + h < r.y || by > r.y + r.h));
       if (!hit) {
         placedBoxes.push({ x: bx, y: by, w, h });
-        ctx.fillStyle = b.group === "nt_apocrypha" ? "#fca5a5" : (b.group === "fathers" ? "#d8b4fe" : "#cbd5e1");
+        ctx.fillStyle = b.group === "nt_apocrypha" ? pal.gnosticLbl : (b.group === "fathers" ? pal.fathersLbl : pal.canonLbl);
         ctx.textAlign = "left";
         ctx.fillText(lbl, bx + 2, py + dy);
         break;
@@ -2501,21 +2614,21 @@ function renderTranslationAudit() {
       ? { distinctive: "Unikalne dla NWT", debated: "Spór naukowy", agrees: "Zgodne z oryginałem" }[verdict]
       : { distinctive: "NWT-distinctive", debated: "Scholarly debate", agrees: "Agrees w/ original" }[verdict];
     const badgeStyle = verdict === "agrees"
-      ? "border-color:rgba(56,189,248,0.45);color:#7dd3fc;background:rgba(56,189,248,0.12)"
+      ? "border-color:var(--info);color:var(--info);background:rgba(56,189,248,0.12)"
       : verdict === "debated"
-        ? "border-color:rgba(245,158,11,0.45);color:#fde68a;background:rgba(245,158,11,0.12)"
-        : "border-color:rgba(248,113,113,0.45);color:#fca5a5;background:rgba(239,68,68,0.12)";
+        ? "border-color:var(--warn);color:var(--warn);background:rgba(245,158,11,0.12)"
+        : "border-color:var(--neg);color:var(--neg);background:var(--row-ctrl)";
     const nwtBoxCls = verdict === "agrees" ? "is-context" : (verdict === "debated" ? "is-debated" : "is-nwt");
     return `
       <div class="audit-card">
         <div class="audit-card-head">
           <div>
-            <strong style="font-size:1.05rem;color:#e8b86d">${isPl ? c.ref_pl : c.ref_en}</strong>
-            <span class="badge" style="margin-left:8px">${isPl ? c.category_pl : c.category_en}</span>
+            <strong style="font-size:1.05rem;color:var(--gold)">${escapeHtml(isPl ? c.ref_pl : c.ref_en)}</strong>
+            <span class="badge" style="margin-left:8px">${escapeHtml(isPl ? c.category_pl : c.category_en)}</span>
             <span class="badge" style="margin-left:6px;${badgeStyle}">${verdictLabel}</span>
-            <span class="muted" style="margin-left:8px;font-size:0.78rem">${isPl ? c.change_type_pl : c.change_type_en}</span>
+            <span class="muted" style="margin-left:8px;font-size:0.78rem">${escapeHtml(isPl ? c.change_type_pl : c.change_type_en)}</span>
           </div>
-          <button class="btn-primary btn-sm" onclick="jumpToReader(${c.b}, ${c.c}, ${c.v})">${isPl ? "Otwórz w czytniku" : "Open in Reader"}</button>
+          <button type="button" class="btn-primary btn-sm" onclick="jumpToReader(${c.b}, ${c.c}, ${c.v})">${isPl ? "Otwórz w czytniku" : "Open in Reader"}</button>
         </div>
         <div class="audit-compare-cols">
           <div class="audit-box is-orig">
@@ -2526,8 +2639,8 @@ function renderTranslationAudit() {
           <div class="audit-box">
             <span class="audit-box-label">${isPl ? "Klasyczne przekłady (UBG · Dosłowny YLT · KJV)" : "Classic Translations (YLT · KJV · UBG)"}</span>
             <div><strong>UBG:</strong> ${escapeHtml(c.ubg_text)}</div>
-            <div style="margin-top:5px;color:#cbd5e1"><strong>YLT:</strong> ${escapeHtml(c.ylt_text)}</div>
-            <div style="margin-top:4px;color:#94a3b8;font-size:0.8rem"><strong>KJV:</strong> ${escapeHtml(c.kjv_text)}</div>
+            <div style="margin-top:5px;color:var(--text-body)"><strong>YLT:</strong> ${escapeHtml(c.ylt_text)}</div>
+            <div style="margin-top:4px;color:var(--text-muted);font-size:0.8rem"><strong>KJV:</strong> ${escapeHtml(c.kjv_text)}</div>
           </div>
           <div class="audit-box ${nwtBoxCls}">
             <span class="audit-box-label">${isPl ? "Przekład Nowego Świata (NWT — Świadkowie Jehowy)" : "New World Translation (NWT — Jehovah's Witnesses)"}</span>
@@ -2654,7 +2767,7 @@ function renderMethodology() {
       <td>${fmt(tRow.edges)}</td>
       <td><strong>${tRow.C}</strong> / ${tRow.C_er} / ${tRow.C_config}</td>
       <td>${tRow.L} / ${tRow.L_er} / ${tRow.L_config}</td>
-      <td><strong class="delta-pos">${tRow.sigma_er}</strong> / <strong style="color:#7dd3fc">${tRow.sigma_config}</strong></td>
+      <td><strong class="delta-pos">${tRow.sigma_er}</strong> / <strong style="color:var(--info)">${tRow.sigma_config}</strong></td>
     </tr>`).join("");
 
   const ct = r.graph.cross_testament;
@@ -2685,7 +2798,7 @@ function renderMethodology() {
           <strong>#${idx + 1} · ${gLabel}</strong> <span class="muted">(${c.size} ${isPl ? "rozdz." : "ch."} · ${isPl ? "ST:" : "OT:"} ${Math.round(c.ot_share * 100)}%)</span>
           <div class="muted" style="font-size:0.75rem">${booksStr}</div>
         </div>
-        ${isMix ? `<span class="badge" style="color:#d8b4fe;border-color:rgba(168,85,247,0.5)">${isPl ? "ST+NT" : "OT+NT"}</span>` : ""}
+        ${isMix ? `<span class="badge" style="color:var(--purple);border-color:var(--purple);background:var(--row-fathers)">${isPl ? "ST+NT" : "OT+NT"}</span>` : ""}
       </div>`;
   }).join("");
 
@@ -2747,27 +2860,27 @@ function renderHome() {
       titlePl: "1. Cały obraz", titleEn: "1. The Big Picture",
       subPl: "Zacznij tutaj — zobacz strukturę całej Biblii z lotu ptaka.", subEn: "Start here — see Scripture's whole network at a glance.",
       items: [
-        { tab: "arc", icon: "🌈", badge: "1 189", tPl: "Tęcza i Oś czasu", tEn: "Arcs & Timeline", dPl: "Połączenia między rozdziałami oraz łuki proroctw w czasie.", dEn: "Chapter links and prophecies leaping across centuries." },
-        { tab: "network", icon: "🕸️", badge: "66×66", tPl: "Graf 66 Ksiąg", tEn: "66-Book Graph", dPl: "Kołowa sieć i macierz ciepła między każdą parą ksiąg.", dEn: "Circular network and heatmap matrix for every pair of books." },
-        { tab: "entities", icon: "🧭", badge: "42", tPl: "Postacie i Motywy", tEn: "People & Motifs", dPl: "Dokładne zliczenia kluczowych pojęć (Bóg, Przymierze, Baranek, Łaska…).", dEn: "Exact counts for 42 key people, places, and themes." },
+        { tab: "arc", badge: "1 189", tPl: "Tęcza i Oś czasu", tEn: "Arcs & Timeline", dPl: "Połączenia między rozdziałami oraz łuki proroctw w czasie.", dEn: "Chapter links and prophecies leaping across centuries." },
+        { tab: "network", badge: "66×66", tPl: "Graf 66 Ksiąg", tEn: "66-Book Graph", dPl: "Kołowa sieć i macierz ciepła między każdą parą ksiąg.", dEn: "Circular network and heatmap matrix for every pair of books." },
+        { tab: "entities", badge: "42", tPl: "Postacie i Motywy", tEn: "People & Motifs", dPl: "Dokładne zliczenia kluczowych pojęć (Bóg, Przymierze, Baranek, Łaska…).", dEn: "Exact counts for 42 key people, places, and themes." },
       ],
     },
     {
       titlePl: "2. Badania i dowody", titleEn: "2. Evidence & Tests",
       subPl: "Sprawdź porównanie z innymi książkami, test kanonu i modele losowe.", subEn: "Check literary benchmarks, canon testing, and null models.",
       items: [
-        { tab: "compare", icon: "📊", badge: "7", tPl: "Porównanie z książkami", tEn: "Book Comparison", dPl: "Biblia vs. Szekspir, Tołstoj, Homer, Koran, Dante i kontrola.", dEn: "Bible vs. Shakespeare, Tolstoy, Homer, Quran, Dante & control." },
-        { tab: "canon", icon: "🧪", badge: "85", tPl: "Test Kanonu", tEn: "Canon Test", dPl: "Co się dzieje po dodaniu apokryfów gnostyckich i Ojców Apostolskich.", dEn: "What happens when Gnostic apocrypha & Apostolic Fathers are added." },
-        { tab: "method", icon: "📐", badge: "σ", tPl: "Metodologia", tEn: "Methodology", dPl: "Modele losowe, Louvain, test bez paraleli i kontrola długości.", dEn: "Null models, Louvain, parallel-free & length-controlled tests." },
+        { tab: "compare", badge: "7", tPl: "Porównanie z książkami", tEn: "Book Comparison", dPl: "Biblia vs. Szekspir, Tołstoj, Homer, Koran, Dante i kontrola.", dEn: "Bible vs. Shakespeare, Tolstoy, Homer, Quran, Dante & control." },
+        { tab: "canon", badge: "85", tPl: "Test Kanonu", tEn: "Canon Test", dPl: "Co się dzieje po dodaniu apokryfów gnostyckich i Ojców Apostolskich.", dEn: "What happens when Gnostic apocrypha & Apostolic Fathers are added." },
+        { tab: "method", badge: "σ", tPl: "Metodologia", tEn: "Methodology", dPl: "Modele losowe, Louvain, test bez paraleli i kontrola długości.", dEn: "Null models, Louvain, parallel-free & length-controlled tests." },
       ],
     },
     {
       titlePl: "3. Tekst i studium", titleEn: "3. Text & Study",
       subPl: "Wejdź w sam tekst — czytaj w 15 wydaniach, porównuj i notuj.", subEn: "Dive into the text — read 15 editions, audit translations & take notes.",
       items: [
-        { tab: "reader", icon: "📖", badge: "15", tPl: "Czytnik Wielojęzyczny", tEn: "Multilingual Reader", dPl: "Do 3 przekładów naraz (w tym hebrajski i grecki), odsyłacze i notatki.", dEn: "Up to 3 editions side-by-side (incl. Hebrew & Greek) with cross-refs." },
-        { tab: "audit", icon: "🔍", badge: "18", tPl: "Audyt Przekładów", tEn: "Translation Audit", dPl: "Oryginał vs. UBG/YLT/KJV vs. NWT — z uczciwymi ocenami sporów.", dEn: "Original vs. UBG/YLT/KJV vs. NWT with transparent verdicts." },
-        { tab: "hubs", icon: "✨", badge: "29", tPl: "Ścieżki i Węzły", tEn: "Paths & Hubs", dPl: "5 krótkich ścieżek nauki oraz najsilniejsze mosty ST ↔ NT.", dEn: "5 guided study paths plus strongest OT ↔ NT bridges." },
+        { tab: "reader", badge: "15", tPl: "Czytnik Wielojęzyczny", tEn: "Multilingual Reader", dPl: "Do 3 przekładów naraz (w tym hebrajski i grecki), odsyłacze i notatki.", dEn: "Up to 3 editions side-by-side (incl. Hebrew & Greek) with cross-refs." },
+        { tab: "audit", badge: "18", tPl: "Audyt Przekładów", tEn: "Translation Audit", dPl: "Oryginał vs. UBG/YLT/KJV vs. NWT — z uczciwymi ocenami sporów.", dEn: "Original vs. UBG/YLT/KJV vs. NWT with transparent verdicts." },
+        { tab: "hubs", badge: "29", tPl: "Ścieżki i Węzły", tEn: "Paths & Hubs", dPl: "5 krótkich ścieżek nauki oraz najsilniejsze mosty ST ↔ NT.", dEn: "5 guided study paths plus strongest OT ↔ NT bridges." },
       ],
     },
   ];
@@ -2783,7 +2896,7 @@ function renderHome() {
         ${g.items.map((m) => `
           <div class="module-card" role="button" tabindex="0" onclick="switchTab('${m.tab}')">
             <div class="module-card-top">
-              <span class="module-card-title">${m.icon} ${isPl ? m.tPl : m.tEn}</span>
+              <span class="module-card-title"><span class="mod-icon">${ICONS[m.tab] || ""}</span>${isPl ? m.tPl : m.tEn}</span>
               <span class="badge">${m.badge}</span>
             </div>
             <p>${isPl ? m.dPl : m.dEn}</p>
@@ -2834,41 +2947,41 @@ async function renderDailyBridge() {
 function renderHelpModal() {
   const isPl = state.uiLang === "pl";
   const items = isPl ? [
-    ["🎯 O co tu chodzi?", "Pokazujemy spójność całej Biblii na otwartych danych oraz ułatwiamy jej czytanie równolegle po polsku, angielsku, w innych językach i w oryginale (hebrajski + grecki)."],
-    ["📊 Jak czytać liczbę σ (sigma) i Z-score?", "Z-score mówi, czy dany tekst pasuje do średniej kanonu. 0σ to środek normy; wartości ujemne (np. −1,5σ) oznaczają wyraźne odstawanie od reszty ksiąg."],
-    ["⚖️ Czy wyniki są uczciwe?", "Tak. Do porównań z innymi książkami i apokryfami nie używamy ręcznych odsyłaczy biblistów — wszystko liczy ten sam algorytm TF-IDF, a wyniki sprawdzamy na modelach losowych."],
-    ["📚 Skąd pochodzą dane?", "Odsyłacze: OpenBible.info (CC-BY 4.0). Teksty: domena publiczna / otwarte wydania (UBG, KJV, YLT, WEB, WLC, TR). Książki: Project Gutenberg, Gnosis Archive, Early Christian Writings."],
+    ["O co tu chodzi?", "Pokazujemy spójność całej Biblii na otwartych danych oraz ułatwiamy jej czytanie równolegle po polsku, angielsku, w innych językach i w oryginale (hebrajski + grecki)."],
+    ["Jak czytać liczbę σ (sigma) i Z-score?", "Z-score mówi, czy dany tekst pasuje do średniej kanonu. 0σ to środek normy; wartości ujemne (np. −1,5σ) oznaczają wyraźne odstawanie od reszty ksiąg."],
+    ["Czy wyniki są uczciwe?", "Tak. Do porównań z innymi książkami i apokryfami nie używamy ręcznych odsyłaczy biblistów — wszystko liczy ten sam algorytm TF-IDF, a wyniki sprawdzamy na modelach losowych."],
+    ["Skąd pochodzą dane?", "Odsyłacze: OpenBible.info (CC-BY 4.0). Teksty: domena publiczna / otwarte wydania (UBG, KJV, YLT, WEB, WLC, TR). Książki: Project Gutenberg, Gnosis Archive, Early Christian Writings."],
   ] : [
-    ["🎯 What is this?", "We explore the internal unity of the Bible using open data, paired with a clean reader across 15 editions including Hebrew and Greek originals."],
-    ["📊 What do σ (sigma) and Z-score mean?", "Z-score shows how close a text sits to the canon average. 0σ is average; negative values (like −1.5σ) mean a clear divergence from the core."],
-    ["⚖️ Is the comparison fair?", "Yes. Literature and canon tests deliberately exclude hand-curated cross-references — everything runs through the same TF-IDF pipeline plus null-model checks."],
-    ["📚 Where do the data come from?", "Cross-references: OpenBible.info (CC-BY 4.0). Bibles: public-domain/open editions. Benchmarks: Project Gutenberg, Gnosis Archive, Early Christian Writings."],
+    ["What is this?", "We explore the internal unity of the Bible using open data, paired with a clean reader across 15 editions including Hebrew and Greek originals."],
+    ["What do σ (sigma) and Z-score mean?", "Z-score shows how close a text sits to the canon average. 0σ is average; negative values (like −1.5σ) mean a clear divergence from the core."],
+    ["Is the comparison fair?", "Yes. Literature and canon tests deliberately exclude hand-curated cross-references — everything runs through the same TF-IDF pipeline plus null-model checks."],
+    ["Where do the data come from?", "Cross-references: OpenBible.info (CC-BY 4.0). Bibles: public-domain/open editions. Benchmarks: Project Gutenberg, Gnosis Archive, Early Christian Writings."],
   ];
-  $("helpGrid").innerHTML = items.map(([h, p]) => `<div class="help-item"><h4>${h}</h4><p>${p}</p></div>`).join("");
+  $("helpGrid").innerHTML = items.map(([h, p]) => `<div class="help-item"><h3>${h}</h3><p>${p}</p></div>`).join("");
   const glossary = isPl ? [
-    ["🔤 TF-IDF (analiza ważności słów)", "Wyobraź sobie, że komputer skreśla nudne słowa jak „i”, „oraz”, „jest”, a wzmacnia te rzadkie, które naprawdę wyróżniają dany temat (np. „przymierze”, „baranek”, „odkupienie”). Na tej podstawie porównuje teksty bez ludzkich uprzedzeń."],
-    ["🔁 3-gramy (3-wyrazowe frazy)", "Zestawy trzech kolejnych ważnych słów obok siebie. Jeśli taka sama rzadka trójka pojawia się np. na początku i na końcu książki (≥25% długości tekstu), traktujemy ją jako powracający motyw."],
-    ["📏 Z-score (odchylenie σ)", "Pokazuje, jak bardzo tekst pasuje do średniej 66 ksiąg Biblii. 0σ = idealnie w środku; od −1σ do +1σ = normalny zakres; poniżej −1σ = tekst wyraźnie odstaje jak „ciało obce”."],
-    ["🎲 Modele zerowe (ER i CFG)", "Sztuczne, losowe „kopie” sieci o takiej samej wielkości. ER łączy rozdziały zupełnie na ślepo; CFG losuje połączenia, ale zostawia każdemu rozdziałowi tyle samo linków co w Biblii. Dzięki temu wiemy, co jest przypadkiem, a co prawdziwą strukturą."],
-    ["🧩 Indeks Małego Świata (σ)", "Sprawdza, czy sieć tworzy zwarte grupy tematyczne, a jednocześnie pozwala szybko przejść z każdego rozdziału do każdego innego. Wartość wyraźnie powyżej 1 oznacza strukturę, której nie dałby przypadek."],
-    ["🕸️ Wspólnoty Louvain i Modularność", "Algorytm, który sam grupuje rozdziały w „dzielnice” tematyczne bez zaglądania do spisu treści. Modularność (0–1) mówi, jak wyraźnie te dzielnice się od siebie oddzielają (0,47 to bardzo mocny podział)."],
-    ["🎯 NMI (trafność grupowania)", "Skala od 0 (całkowity przypadek) do 1 (idealne dopasowanie) mówiąca, jak dobrze grupy znalezione przez komputer pokrywają się z prawdziwymi gatunkami ksiąg."],
-    ["🗺️ Mapa 2D (PCA / SVD)", "Spłaszcza tysiące wymiarów słownictwa do zwykłego wykresu z kropkami. Kropki leżące blisko siebie mówią o podobnych tematach; kropki daleko na uboczu używają zupełnie innego języka."],
-    ["🔀 Test przetasowania (obs / shuffle)", "Porównujemy prawdziwą kolejność książki z jej losowo wymieszanymi fragmentami. W posklejanej antologii różnych autorów wskaźnik spada blisko 0,12, bo autorzy nie nawiązują do siebie nawzajem."],
-    ["✂️ Kontrola długości (okna po 340 słów)", "Długa księga zawsze ma większą szansę użyć wspólnych słów niż krótki list. Dlatego z każdego tekstu losujemy 25 równych kawałków po 340 słów — wtedy test mierzy treść, a nie objętość."],
+    ["TF-IDF (analiza ważności słów)", "Wyobraź sobie, że komputer skreśla nudne słowa jak „i”, „oraz”, „jest”, a wzmacnia te rzadkie, które naprawdę wyróżniają dany temat (np. „przymierze”, „baranek”, „odkupienie”). Na tej podstawie porównuje teksty bez ludzkich uprzedzeń."],
+    ["3-gramy (3-wyrazowe frazy)", "Zestawy trzech kolejnych ważnych słów obok siebie. Jeśli taka sama rzadka trójka pojawia się np. na początku i na końcu książki (≥25% długości tekstu), traktujemy ją jako powracający motyw."],
+    ["Z-score (odchylenie σ)", "Pokazuje, jak bardzo tekst pasuje do średniej 66 ksiąg Biblii. 0σ = idealnie w środku; od −1σ do +1σ = normalny zakres; poniżej −1σ = tekst wyraźnie odstaje jak „ciało obce”."],
+    ["Modele zerowe (ER i CFG)", "Sztuczne, losowe „kopie” sieci o takiej samej wielkości. ER łączy rozdziały zupełnie na ślepo; CFG losuje połączenia, ale zostawia każdemu rozdziałowi tyle samo linków co w Biblii. Dzięki temu wiemy, co jest przypadkiem, a co prawdziwą strukturą."],
+    ["Indeks Małego Świata (σ)", "Sprawdza, czy sieć tworzy zwarte grupy tematyczne, a jednocześnie pozwala szybko przejść z każdego rozdziału do każdego innego. Wartość wyraźnie powyżej 1 oznacza strukturę, której nie dałby przypadek."],
+    ["Wspólnoty Louvain i Modularność", "Algorytm, który sam grupuje rozdziały w „dzielnice” tematyczne bez zaglądania do spisu treści. Modularność (0–1) mówi, jak wyraźnie te dzielnice się od siebie oddzielają (0,47 to bardzo mocny podział)."],
+    ["NMI (trafność grupowania)", "Skala od 0 (całkowity przypadek) do 1 (idealne dopasowanie) mówiąca, jak dobrze grupy znalezione przez komputer pokrywają się z prawdziwymi gatunkami ksiąg."],
+    ["Mapa 2D (PCA / SVD)", "Spłaszcza tysiące wymiarów słownictwa do zwykłego wykresu z kropkami. Kropki leżące blisko siebie mówią o podobnych tematach; kropki daleko na uboczu używają zupełnie innego języka."],
+    ["Test przetasowania (obs / shuffle)", "Porównujemy prawdziwą kolejność książki z jej losowo wymieszanymi fragmentami. W posklejanej antologii różnych autorów wskaźnik spada blisko 0,12, bo autorzy nie nawiązują do siebie nawzajem."],
+    ["Kontrola długości (okna po 340 słów)", "Długa księga zawsze ma większą szansę użyć wspólnych słów niż krótki list. Dlatego z każdego tekstu losujemy 25 równych kawałków po 340 słów — wtedy test mierzy treść, a nie objętość."],
   ] : [
-    ["🔤 TF-IDF (word-weight analysis)", "Imagine a computer crossing out filler words like 'the', 'and', 'is', and spotlighting distinctive words that define a topic (like 'covenant', 'lamb', 'redemption'). This lets us compare books automatically with zero human bias."],
-    ["🔁 3-grams (3-word phrases)", "Three consecutive meaningful words. When the same rare triple reappears far away (≥25% of the book apart), it counts as a long-distance recurring motif."],
-    ["📏 Z-score (σ units)", "Measures how closely a book fits the 66-book Bible average. 0σ = right in the middle; −1σ to +1σ = normal range; below −1σ = a clear statistical outlier."],
-    ["🎲 Null models (ER & CFG)", "Synthetic random copies of the network built for comparison. ER connects chapters completely blindly; CFG randomizes links while keeping each chapter's exact link count. This separates real design from chance."],
-    ["🧩 Small-World Index (σ)", "Checks whether chapters cluster into tight themes while still remaining only a few hops apart. Values well above 1 mean far more structure than chance produces."],
-    ["🕸️ Louvain communities & Modularity", "An algorithm that groups chapters into thematic neighborhoods without seeing the table of contents. Modularity (0–1) shows how cleanly those groups separate (0.47 is very clear)."],
-    ["🎯 NMI (clustering match)", "A 0-to-1 score (0 = random, 1 = exact match) measuring how closely the computer's unsupervised groups align with real biblical genres."],
-    ["🗺️ 2D Map (PCA / SVD)", "Flattens 41,000+ vocabulary dimensions into a readable scatter plot. Nearby dots share vocabulary and themes; distant outliers speak a different conceptual language."],
-    ["🔀 Shuffle test (obs / shuffle)", "Compares real text order against randomly shuffled chunks. A stitched multi-author anthology drops near ~0.12 because separate authors don't echo one another."],
-    ["✂️ Length control (340-word windows)", "Longer books naturally share more words than short letters. Sampling 25 equal 340-word windows ensures the test measures content, not book length."],
+    ["TF-IDF (word-weight analysis)", "Imagine a computer crossing out filler words like 'the', 'and', 'is', and spotlighting distinctive words that define a topic (like 'covenant', 'lamb', 'redemption'). This lets us compare books automatically with zero human bias."],
+    ["3-grams (3-word phrases)", "Three consecutive meaningful words. When the same rare triple reappears far away (≥25% of the book apart), it counts as a long-distance recurring motif."],
+    ["Z-score (σ units)", "Measures how closely a book fits the 66-book Bible average. 0σ = right in the middle; −1σ to +1σ = normal range; below −1σ = a clear statistical outlier."],
+    ["Null models (ER & CFG)", "Synthetic random copies of the network built for comparison. ER connects chapters completely blindly; CFG randomizes links while keeping each chapter's exact link count. This separates real design from chance."],
+    ["Small-World Index (σ)", "Checks whether chapters cluster into tight themes while still remaining only a few hops apart. Values well above 1 mean far more structure than chance produces."],
+    ["Louvain communities & Modularity", "An algorithm that groups chapters into thematic neighborhoods without seeing the table of contents. Modularity (0–1) shows how cleanly those groups separate (0.47 is very clear)."],
+    ["NMI (clustering match)", "A 0-to-1 score (0 = random, 1 = exact match) measuring how closely the computer's unsupervised groups align with real biblical genres."],
+    ["2D Map (PCA / SVD)", "Flattens 41,000+ vocabulary dimensions into a readable scatter plot. Nearby dots share vocabulary and themes; distant outliers speak a different conceptual language."],
+    ["Shuffle test (obs / shuffle)", "Compares real text order against randomly shuffled chunks. A stitched multi-author anthology drops near ~0.12 because separate authors don't echo one another."],
+    ["Length control (340-word windows)", "Longer books naturally share more words than short letters. Sampling 25 equal 340-word windows ensures the test measures content, not book length."],
   ];
-  const gHtml = glossary.map(([h, p]) => `<div class="help-item"><h4>${h}</h4><p>${p}</p></div>`).join("");
+  const gHtml = glossary.map(([h, p]) => `<div class="help-item"><h3>${h}</h3><p>${p}</p></div>`).join("");
   if ($("helpGlossaryGrid")) $("helpGlossaryGrid").innerHTML = gHtml;
   if ($("glossaryGrid")) $("glossaryGrid").innerHTML = gHtml;
 }
@@ -2993,12 +3106,21 @@ function setupGlobalTooltips() {
   const tipEl = $("globalTip");
   if (!tipEl) return;
 
-  const show = (target) => {
+  // Warm sequential tooltip state (emil-design-engineering):
+  // 160ms delay on first hover; 0ms instant switch when moving to another tooltip within 350ms
+  let openTimer = null;
+  let warmTimer = null;
+  let isWarm = false;
+
+  const showNow = (target, warm = false) => {
     const key = target.getAttribute("data-tip");
     const entry = TIPS[key]?.[state.uiLang];
     if (!entry) return;
-    tipEl.innerHTML = `<strong>${entry[0]}</strong>${entry[1]}`;
+    tipEl.classList.toggle("is-warm", warm);
+    tipEl.innerHTML = `<strong>${escapeHtml(entry[0])}</strong>${escapeHtml(entry[1])}`;
     tipEl.classList.remove("hidden");
+    isWarm = true;
+    clearTimeout(warmTimer);
 
     const r = target.getBoundingClientRect();
     const tw = tipEl.offsetWidth || 280;
@@ -3010,27 +3132,34 @@ function setupGlobalTooltips() {
     tipEl.style.left = `${left}px`;
     tipEl.style.top = `${top}px`;
   };
-  const hide = () => tipEl.classList.add("hidden");
+  const hide = () => {
+    clearTimeout(openTimer);
+    tipEl.classList.add("hidden");
+    clearTimeout(warmTimer);
+    warmTimer = setTimeout(() => { isWarm = false; }, 350);
+  };
 
   document.addEventListener("mouseover", (e) => {
     const tEl = e.target.closest?.("[data-tip]");
-    if (tEl) show(tEl);
+    if (!tEl) return;
+    clearTimeout(openTimer);
+    if (isWarm) showNow(tEl, true);
+    else openTimer = setTimeout(() => showNow(tEl, false), 160);
   });
   document.addEventListener("mouseout", (e) => {
     if (e.target.closest?.("[data-tip]")) hide();
   });
   document.addEventListener("focusin", (e) => {
     const tEl = e.target.closest?.("[data-tip]");
-    if (tEl) show(tEl);
+    if (tEl) showNow(tEl, isWarm);
   });
   document.addEventListener("focusout", (e) => {
     if (e.target.closest?.("[data-tip]")) hide();
   });
-  // Touch / click toggle for mobile users (skip buttons so chips still filter cleanly)
   document.addEventListener("click", (e) => {
     const tEl = e.target.closest?.("[data-tip]");
     if (tEl && tEl.tagName !== "BUTTON") {
-      show(tEl);
+      showNow(tEl, false);
     } else if (!tEl) {
       hide();
     }

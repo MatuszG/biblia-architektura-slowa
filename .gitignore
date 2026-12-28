@@ -1,5 +1,12 @@
+# Secrets & local environment files
+.env
+.env.*
+
 # Raw downloaded datasets (reproducible via scripts/download_data.py)
 /data/
+
+# Local workspace agent skills (imported from Claude / Anthropic — keep out of public repo)
+/.agents/skills/
 
 # Python cache
 __pycache__/

@@ -20,11 +20,12 @@ Interaktywna analiza grafowa całej Biblii (**31 102 wersetów**, **1 189 rozdzi
   - **Audyt Przekładów (18 przypadków):** oryginał hebrajski/grecki, klasyczne przekłady (UBG, YLT, KJV) i NWT z jawnym podziałem na `distinctive` / `debated` / `agrees`.
   - **Ścieżki i Węzły:** 5 tematycznych ścieżek studium z zapisywanym postępem (i przyciskiem resetu), 60 najsilniejszych mostów ST ↔ NT oraz 40 wersetów-zworników.
 
-## Typografia i UX
+## Typografia, Motywy i UX
 
-- **Czcionki:** `Lora` (nagłówki i liczby), `Literata` (tekst Biblii), `Frank Ruhl Libre` (hebrajski WLC, RTL), `Inter` (interfejs i tabele), `Cinzel` (znak marki).
-- **Nawigacja:** dwupoziomowy pasek kategorii, pasek powrotu po skokach do wersetów, nawigacja krok po kroku na dole każdej zakładki, obsługa Wstecz/Dalej w przeglądarce.
-- **Dostępność i responsywność:** przełącznik języka z ostrymi **flagami SVG (`PL` / `EN`)**, 28 dwujęzycznych dymków (`[data-tip]`) i **Słownik pojęć prostym językiem**, pełna obsługa klawiatury (`Tab`, focus trap w modalu, link „Przejdź do treści”), responsywny układ mobile (`375px+`, 0 px poziomego overflow) oraz tryb druku (`@media print`).
+- **Dwa motywy (WCAG 2.1 AA):** domyślny ciemny **Midnight Manuscript** oraz ciepły jasny **Warm Vellum** (`[data-theme="light"]`, przełącznik `☀ / ☾` w nagłówku z pełnym przerysowaniem wykresów Canvas).
+- **Czcionki:** `Lora` (nagłówki i liczby, `text-wrap: balance`), `Literata` (tekst Biblii, `text-wrap: pretty`), `Frank Ruhl Libre` (hebrajski WLC, RTL), `Inter` (interfejs i tabele), `Cinzel` (znak marki).
+- **Nawigacja:** dwupoziomowy pasek kategorii z autorskimi ikonami SVG, pasek powrotu po skokach do wersetów, nawigacja krok po kroku na dole każdej zakładki, obsługa Wstecz/Dalej w przeglądarce.
+- **Dostępność, ruch i bezpieczeństwo:** przełącznik języka z ostrymi **flagami SVG (`PL` / `EN`)**, 28 dwujęzycznych dymków (`[data-tip]`) z inteligentnym opóźnieniem sekwencyjnym i **Słownikiem pojęć prostym językiem**, pełna obsługa klawiatury (`Tab`, focus trap w modalu, link „Przejdź do treści”, `aria-live`, `role="img"` na canvasach), `@media (prefers-reduced-motion: reduce)`, `@media (hover: hover)`, brak `transition: all`, CSP `<meta>`, `0 px` poziomego overflow (`375 / 768 / 1440 px`) oraz tryb druku (`@media print`).
 
 ## Uruchomienie lokalne, odtworzenie analiz i audyt
 
