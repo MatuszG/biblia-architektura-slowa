@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblia — Graf Powiązań, Analiza i Czytnik Wielojęzyczny</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <h1 data-i18n="appTitle">Biblia — Architektura Słowa</h1>
+        <p class="subtitle" data-i18n="appSubtitle">Graf 341 528 powiązań · Analiza porównawcza · 11 wydań językowych</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="arc" data-i18n="tabArc">Tęcza Powiązań</button>
+      <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">Graf 66 Ksiąg</button>
+      <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik Wielojęzyczny</button>
+      <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie z Książkami</button>
+      <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Proroctwa i Węzły</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="uiLangToggle" class="lang-pill" title="Zmień język interfejsu / Switch UI language">PL / EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Loading Banner -->
+    <div id="loadingBanner" class="loading-banner">
+      <div class="spinner"></div>
+      <span data-i18n="loadingData">Ładowanie danych grafu biblijnego i analiz...</span>
+    </div>
+
+    <!-- ==================== TAB 1: ARC DIAGRAM ==================== -->
+    <section id="tab-arc" class="tab-panel active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="arcTitle">Tęcza Powiązań Biblijnych (1 189 rozdziałów)</h2>
+            <p class="muted" data-i18n="arcDesc">
+              Każdy łuk łączy dwa rozdziały posiadające wzajemne odsyłacze (cytaty, aluzje, proroctwa). Kolor łuku odpowiada odległości między księgami. Kliknij dowolną księgę na dole, aby odizolować jej sieć powiązań lub przejść do tekstu.
+            </p>
+          </div>
+          <div class="controls-row">
+            <label class="control">
+              <span data-i18n="filterTestament">Zakres:</span>
+              <select id="arcFilter">
+                <option value="all" data-i18n="optAll">Wszystkie powiązania</option>
+                <option value="ot_nt" data-i18n="optOtNt">Tylko Stary ↔ Nowy Testament</option>
+                <option value="ot" data-i18n="optOt">Tylko Stary Testament</option>
+                <option value="nt" data-i18n="optNt">Tylko Nowy Testament</option>
+              </select>
+            </label>
+            <label class="control">
+              <span data-i18n="filterBook">Księga:</span>
+              <select id="arcBookSelect">
+                <option value="-1" data-i18n="optAllBooks">Wszystkie 66 ksiąg</option>
+              </select>
+            </label>
+            <label class="control">
+              <span data-i18n="minStrength">Min. siła: <strong id="arcMinVal">3</strong></span>
+              <input type="range" id="arcMinSlider" min="1" max="40" value="3" />
+            </label>
+          </div>
+        </div>
+
+        <div class="canvas-wrap arc-wrap">
+          <canvas id="arcCanvas"></canvas>
+          <div id="arcTooltip" class="tooltip hidden"></div>
+        </div>
+
+        <div class="arc-legend">
+          <span><i class="dot" style="background:#f59e0b"></i> <span data-i18n="legClose">Bliskie księgi</span></span>
+          <span><i class="dot" style="background:#10b981"></i> <span data-i18n="legMid">Średni dystans</span></span>
+          <span><i class="dot" style="background:#38bdf8"></i> <span data-i18n="legFar">Daleki dystans</span></span>
+          <span><i class="dot" style="background:#a855f7"></i> <span data-i18n="legCross">Stary ↔ Nowy Testament</span></span>
+          <span class="legend-right muted" id="arcCountLabel"></span>
+        </div>
+      </div>
+
+      <div class="info-grid-2">
+        <div class="card">
+          <h3 data-i18n="topoTitle">Topologia sieci („Efekt Małego Świata”)</h3>
+          <p class="muted" data-i18n="topoDesc">
+            Analiza teorii grafów dla 1 189 rozdziałów pokazuje, że Biblia tworzy niezwykle zwartą sieć — średnia odległość między dowolnymi dwoma rozdziałami wynosi zaledwie <strong>1,80 kroku</strong> (maksymalna średnica grafu to 3).
+          </p>
+          <div id="topoStats" class="mini-stats"></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="selectedBookTitle">Wybrana księga</h3>
+          <div id="arcBookDetails" class="book-details-empty" data-i18n="arcBookHint">
+            Kliknij na pasek księgi pod wykresem lub wybierz ją z listy powyżej, aby zobaczyć jej autora, epokę, statystyki oraz najsilniej powiązane księgi.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 66-BOOK NETWORK ==================== -->
+    <section id="tab-network" class="tab-panel">
+      <div class="network-layout">
+        <div class="card network-canvas-card">
+          <div class="card-header">
+            <div>
+              <h2 data-i18n="netTitle">Graf Powiązań 66 Ksiąg Biblii</h2>
+              <p class="muted" data-i18n="netDesc">
+                Węzły ułożone chronologicznie/kanonicznie w okręgu według kategorii. Grubość linii oznacza liczbę odsyłaczy między księgami. Kliknij księgę, aby zbadać jej połączenia przez stulecia.
+              </p>
+            </div>
+            <label class="control">
+              <span data-i18n="edgeThresh">Próg krawędzi: <strong id="netThreshVal">150</strong></span>
+              <input type="range" id="netThreshSlider" min="20" max="600" step="10" value="150" />
+            </label>
+          </div>
+          <div class="canvas-wrap network-wrap">
+            <canvas id="networkCanvas"></canvas>
+            <div id="netTooltip" class="tooltip hidden"></div>
+          </div>
+        </div>
+
+        <aside class="card network-sidebar">
+          <h3 id="netBookTitle" data-i18n="netSelectPrompt">Wybierz księgę na grafie</h3>
+          <div id="netBookMeta" class="muted"></div>
+          <div id="netBookConnections" class="conn-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MULTILINGUAL READER ==================== -->
+    <section id="tab-reader" class="tab-panel">
+      <div class="card reader-toolbar">
+        <div class="reader-nav-group">
+          <select id="readerBook"></select>
+          <select id="readerChapter"></select>
+          <button id="prevChapBtn" class="btn-icon" title="Poprzedni rozdział">◀</button>
+          <button id="nextChapBtn" class="btn-icon" title="Następny rozdział">▶</button>
+        </div>
+
+        <div class="reader-lang-group">
+          <label class="control">
+            <span data-i18n="langPrimary">Język 1:</span>
+            <select id="langPrimary"></select>
+          </label>
+          <label class="control">
+            <span data-i18n="langSecondary">Język 2 (równolegle):</span>
+            <select id="langSecondary"></select>
+          </label>
+          <label class="control">
+            <span data-i18n="langTertiary">Język 3 (opcjonalnie):</span>
+            <select id="langTertiary"></select>
+          </label>
+        </div>
+
+        <div class="reader-search-group">
+          <input type="search" id="bibleSearchInput" placeholder="Szukaj w Biblii (np. miłość, pasterz)..." />
+          <button id="bibleSearchBtn" class="btn-primary" data-i18n="btnSearch">Szukaj</button>
+        </div>
+      </div>
+
+      <div id="searchResultsBox" class="card hidden">
+        <div class="card-header">
+          <h3 id="searchResultsTitle">Wyniki wyszukiwania</h3>
+          <button id="closeSearchBtn" class="btn-ghost">✕</button>
+        </div>
+        <div id="searchResultsList" class="search-results-list"></div>
+      </div>
+
+      <div class="reader-layout">
+        <article class="card reader-text-card">
+          <div class="reader-chapter-header">
+            <h2 id="readerHeading">Rodzaju 1</h2>
+            <span id="readerMetaBadge" class="badge"></span>
+          </div>
+          <p class="muted reader-hint" data-i18n="readerHint">
+            Kliknij dowolny werset, aby po prawej stronie zobaczyć wszystkie jego biblijne powiązania z ponad 341 tys. odsyłaczy.
+          </p>
+          <div id="versesContainer" class="verses-container"></div>
+        </article>
+
+        <aside class="card xref-panel">
+          <div class="xref-header">
+            <h3 id="xrefTitle" data-i18n="xrefTitle">Odsyłacze wersetu</h3>
+            <span id="xrefCountBadge" class="badge">0</span>
+          </div>
+          <div id="xrefSelectedVerse" class="xref-selected-box muted" data-i18n="xrefPrompt">
+            Kliknij werset po lewej stronie, aby zbadać jego powiązania w całej Biblii.
+          </div>
+          <div id="xrefList" class="xref-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LITERATURE COMPARISON ==================== -->
+    <section id="tab-compare" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="compTitle">Obiektywne porównanie algorytmiczne: Biblia a literatura światowa</h2>
+        <p class="muted" data-i18n="compIntro">
+          Aby porównanie było w 100% uczciwe (bez używania ręcznych odsyłaczy biblistów), <strong>każde dzieło zostało podzielone na dokładnie 120 równych segmentów</strong> i przepuszczone przez ten sam algorytm TF-IDF (unigramy + bigramy, analiza grafu semantycznego oraz rzadkich powracających motywów na dystansie ≥ 25% długości tekstu).
+        </p>
+
+        <div class="comp-highlight-box" id="compHighlight"></div>
+
+        <div class="table-wrap">
+          <table class="comp-table" id="compTable">
+            <thead>
+              <tr>
+                <th data-i18n="thWork">Dzieło</th>
+                <th data-i18n="thAuthors">Autorzy / Epoka</th>
+                <th data-i18n="thWords">Słowa</th>
+                <th data-i18n="thMotifs">Długodyst. motywy / 100k</th>
+                <th data-i18n="thLrSim">Spójność długodyst.</th>
+                <th data-i18n="thCrossHalf">Spójność 1. ↔ 2. połowa</th>
+                <th data-i18n="thDensity">Gęstość grafu</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-grid-2">
+        <div class="card">
+          <h3 data-i18n="chartMotifsTitle">Powracające rzadkie motywy na dystansie ≥ 25% dzieła (na 100 tys. słów)</h3>
+          <p class="muted" data-i18n="chartMotifsDesc">
+            Zwróć uwagę na porównanie Biblii (~40 autorów, ~1500 lat) z wieloautorską antologią kontrolną (4 autorów z różnych epok) oraz z dziełami pojedynczych autorów.
+          </p>
+          <div id="motifsBarChart" class="bar-chart"></div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="methodTitle">Wnioski metodologiczne i uczciwa interpretacja</h3>
+          <ul class="method-list" id="methodList"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="heatmapTitle">Strukturalne „linie papilarne” (mapy samopodobieństwa 40×40)</h3>
+        <p class="muted" data-i18n="heatmapDesc">
+          Każdy kwadrat pokazuje podobieństwo treściowe między częścią X a częścią Y danego dzieła. Jasne punkty daleko od przekątnej oznaczają silne nawiązania między początkiem a końcem księgi.
+        </p>
+        <div id="heatmapsGrid" class="heatmaps-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PROPHECIES & HUBS ==================== -->
+    <section id="tab-hubs" class="tab-panel">
+      <div class="info-grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 data-i18n="ctTitle">Najsilniejsze mosty: Stary ↔ Nowy Testament</h2>
+              <p class="muted" data-i18n="ctDesc">
+                Najwyżej oceniane powiązania łączące proroctwa, psalmy i zapowiedzi Starego Testamentu z ich wypełnieniem w Nowym Testamencie — pisane w odstępie od 500 do 1500 lat.
+              </p>
+            </div>
+          </div>
+          <div id="crossTestamentList" class="hubs-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 data-i18n="hubsTitle">Najważniejsze „węzły” (Hubs) całej Biblii</h2>
+              <p class="muted" data-i18n="hubsDesc">
+                Wersety o największej liczbie połączeń w całym grafie biblijnym — teologiczne zworniki całej Księgi. Kliknij dowolny, aby otworzyć go w czytniku wielojęzycznym.
+              </p>
+            </div>
+          </div>
+          <div id="topHubsList" class="hubs-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <span data-i18n="footerText">Dane odsyłaczy: OpenBible.info (CC-BY 4.0) · Teksty Biblii: wydania otwarte i domena publiczna (UBG, KJV, BBE, Schlachter, RVR, APEE, Vulgata, WLC, TR) · Książki porównawcze: Project Gutenberg.</span>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

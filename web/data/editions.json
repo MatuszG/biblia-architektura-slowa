@@ -1,0 +1,68 @@
+[
+  {
+    "code": "pl_ubg",
+    "label": "Polski — Uwspółcześniona Biblia Gdańska",
+    "lang": "PL",
+    "rtl": false
+  },
+  {
+    "code": "en_kjv",
+    "label": "English — King James Version",
+    "lang": "EN",
+    "rtl": false
+  },
+  {
+    "code": "en_bbe",
+    "label": "English — Basic English",
+    "lang": "EN",
+    "rtl": false
+  },
+  {
+    "code": "de_sch1951",
+    "label": "Deutsch — Schlachter 1951",
+    "lang": "DE",
+    "rtl": false
+  },
+  {
+    "code": "es_rvr1960",
+    "label": "Español — Reina-Valera 1960",
+    "lang": "ES",
+    "rtl": false
+  },
+  {
+    "code": "fr_apee",
+    "label": "Français — La Bible de l'Épée",
+    "lang": "FR",
+    "rtl": false
+  },
+  {
+    "code": "it_irb20",
+    "label": "Italiano — Riveduta 2020",
+    "lang": "IT",
+    "rtl": false
+  },
+  {
+    "code": "pt_nvi",
+    "label": "Português — Nova Versão Internacional",
+    "lang": "PT",
+    "rtl": false
+  },
+  {
+    "code": "la_vulg",
+    "label": "Latina — Vulgata",
+    "lang": "LA",
+    "rtl": false
+  },
+  {
+    "code": "el_fpb",
+    "label": "Ελληνικά — Modern Greek",
+    "lang": "EL",
+    "rtl": false
+  },
+  {
+    "code": "orig_he_grc",
+    "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)",
+    "lang": "HE/GRC",
+    "rtl_ot": true
+  }
+]
