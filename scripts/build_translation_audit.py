@@ -261,6 +261,88 @@ CASES = [
     },
 ]
 
+# ---------------------------------------------------------------------------------------
+# FAIRNESS LAYER: classify each case honestly.
+#   distinctive = rendering essentially unique to NWT among major translations
+#   debated     = genuine scholarly debate; NWT reading shared by some respected translations
+#   agrees      = NWT agrees with the original wording (used to show internal biblical links)
+# ---------------------------------------------------------------------------------------
+FAIRNESS = {
+    "John 1:1": ("distinctive",
+        "Rzadkie: Moffatt i Goodspeed piszą „Słowo było boskie”; „a god” poza NWT występuje głównie w małych przekładach (np. Emphatic Diaglott). Główny nurt (KJV, NASB, ESV, NIV, UBG, BT): „Bogiem”.",
+        "Rare: Moffatt and Goodspeed render 'the Word was divine'; 'a god' appears mainly in minor versions (e.g., Emphatic Diaglott). Mainstream (KJV, NASB, ESV, NIV): 'God'.", None, None),
+    "Colossians 1:16": ("distinctive",
+        "Żaden z głównych przekładów nie dodaje słowa „inne”.", "No major translation adds 'other'.", None, None),
+    "John 8:58": ("debated",
+        "Moffatt i Goodspeed: „istniałem, zanim Abraham się narodził”. Większość przekładów: „Ja jestem”.",
+        "Moffatt and Goodspeed: 'I existed before Abraham was born'. Most translations: 'I am'.", None, None),
+    "Zechariah 12:10": ("debated",
+        "To samo odczytanie mają RSV („na tego, którego przebili”), NRSV i NABRE — opierając się na kilku rękopisach hebrajskich i na cytacie w J 19:37. Tekst masorecki (WLC) ma jednak „na Mnie”.",
+        "RSV, NRSV and NABRE share this reading ('the one whom they pierced'), following some Hebrew manuscripts and the quotation in John 19:37. The Masoretic text (WLC) reads 'on Me'.",
+        "Tekst masorecki (WLC) ma „elaj” (אֵלַי) — „na Mnie”, w ustach JHWH; NT (J 19:37, Ap 1:7) odnosi werset do przebitego Jezusa. Odczytanie „na tego” nie jest jednak wymysłem NWT: mają je też RSV, NRSV i NABRE, korzystając z kilku rękopisów hebrajskich i z cytatu w J 19:37. Różnica realnie osłabia utożsamienie przebitego z JHWH, ale to spór tekstologiczny, a nie fałszerstwo.",
+        "The Masoretic text (WLC) reads 'elay' (אֵלַי) — 'on Me', spoken by YHWH; the NT (John 19:37, Rev 1:7) applies it to the pierced Jesus. But 'the one whom' is not an NWT invention: RSV, NRSV and NABRE adopt it too, following some Hebrew manuscripts and John 19:37. The difference does weaken the identification with YHWH, but it is a text-critical debate, not a forgery."),
+    "Hebrews 1:6": ("distinctive",
+        "Główny nurt: „niech Mu oddają pokłon/cześć”. Szczególne jest tu to, że NWT zmieniło własne wcześniejsze brzmienie.",
+        "Mainstream: 'worship him'. What is notable is that NWT changed its own earlier wording.", None, None),
+    "Titus 2:13": ("debated",
+        "KJV i ASV też dopuszczają odczyt jako dwie osoby („the great God and our Saviour”). NIV, ESV, NASB, BT: jedna osoba. Reguła Sharpa jest mocnym, ale dyskutowanym argumentem.",
+        "KJV and ASV are also ambiguous ('the great God and our Saviour'). NIV, ESV, NASB: one person. Sharp's rule is a strong but debated argument.", None, None),
+    "Hebrews 1:8": ("debated",
+        "„Bóg jest twoim tronem” podaje też Moffatt oraz przypis RSV jako możliwą alternatywę. Większość: „Twój tron, o Boże”.",
+        "Moffatt and the RSV margin also offer 'God is your throne'. Most: 'Your throne, O God'.", None, None),
+    "John 1:18": ("debated",
+        "Odczyt „jednorodzony Bóg” (z najstarszych rękopisów) mają też NASB i ESV, ale wielką literą. Różnica w NWT dotyczy głównie zapisu małą literą.",
+        "NASB and ESV also follow 'only begotten God' (oldest MSS) but capitalize it. NWT's difference is mainly the lowercase.", None, None),
+    "Romans 9:5": ("debated",
+        "Taką samą interpunkcję (osobna doksologia) mają RSV, NEB, Goodspeed i Moffatt. Rękopisy nie miały interpunkcji — to klasyczny spór egzegetyczny.",
+        "RSV, NEB, Goodspeed and Moffatt punctuate the same way (separate doxology). Manuscripts had no punctuation — a classic exegetical debate.", None, None),
+    "Acts 20:28": ("debated",
+        "NRSV ma w tekście głównym dokładnie „krwią własnego Syna”. Gramatycznie „tou idiou” może znaczyć „swojego Własnego (Jedynego)”.",
+        "NRSV's main text reads exactly 'the blood of his own Son'. Grammatically 'tou idiou' can mean 'of His Own (one)'.",
+        "Grecki tekst: „dia tou haimatos tou idiou” — „przez krew własną” albo „przez krew Swojego Własnego”. Słowa „Syn” (huios) nie ma w tekście, ale NRSV, podobnie jak NWT, dopowiada je w tekście głównym, a wielu badaczy (np. B. Metzger) uznaje takie rozumienie za gramatycznie możliwe. To spór interpretacyjny, nie fałszerstwo specyficzne dla NWT.",
+        "Greek: 'dia tou haimatos tou idiou' — 'through His own blood' or 'through the blood of His Own'. 'Son' (huios) is absent, but NRSV, like NWT, supplies it in the main text, and scholars such as B. Metzger regard that reading as grammatically possible. An interpretive debate, not an NWT-specific forgery."),
+    "Romans 10:13": ("distinctive",
+        "Wśród głównych przekładów tylko NWT wstawia imię Boże w NT (237×). Inne: „Pan” (Kyrios).",
+        "Among major translations only NWT inserts the divine name in the NT (237×). Others: 'Lord' (Kyrios).",
+        "Wszystkie zachowane greckie rękopisy tego fragmentu mają „Kyriou” (Pana), nie tetragram. Kontekst Rz 10:9–13 wskazuje, że tym „Panem” jest Jezus (Paweł odnosi do Niego proroctwo Joela 3:5 o JHWH). NWT wstawia „Jehowa” 237 razy w NT bez poparcia w greckich rękopisach NT — choć warto wiedzieć, że Paweł cytuje tu ST, gdzie w hebrajskim faktycznie stoi JHWH.",
+        "All surviving Greek manuscripts of this passage read 'Kyriou' (Lord), never the Tetragrammaton. Romans 10:9–13 identifies that 'Lord' as Jesus (Paul applies Joel 2:32 about YHWH to Him). NWT inserts 'Jehovah' 237 times in the NT without Greek NT manuscript support — though Paul is quoting an OT text where the Hebrew does read YHWH."),
+    "Genesis 1:2": ("debated",
+        "Sformułowanie „czynna siła” jest unikalne dla NWT, ale bezosobowe ujęcie mają też NRSV i NJPS („wiatr od Boga”). Większość: „Duch Boży”.",
+        "The phrase 'active force' is unique to NWT, but NRSV and NJPS also render it impersonally ('a wind from God'). Most: 'Spirit of God'.", None, None),
+    "Luke 23:43": ("debated",
+        "Taką interpunkcję stosują nieliczne przekłady (Rotherham, Lamsa). Rękopisy nie miały interpunkcji; większość przekładów: „dziś będziesz ze mną”.",
+        "A few translations punctuate this way (Rotherham, Lamsa). Manuscripts had no punctuation; most translations: 'today you will be with me'.", None, None),
+    "Matthew 25:46": ("distinctive",
+        "„Wieczne odcięcie” występuje tylko w NWT. Uzasadnienie NWT: „kolasis” w klasycznej grece znaczyło pierwotnie „przycinanie” roślin.",
+        "'Everlasting cutting-off' is unique to NWT. NWT's rationale: 'kolasis' in classical Greek originally meant pruning.", None, None),
+    "Philippians 2:6": ("debated",
+        "Słowo „harpagmos” leksykalnie może znaczyć „coś do zagarnięcia”; RSV: „nie uważał równości z Bogiem za coś, czego należy się kurczowo trzymać”. Różnica polega na tym, czy równość była już posiadana.",
+        "'Harpagmos' can lexically mean 'something to be seized'; RSV: 'did not count equality with God a thing to be grasped'. The debate is whether equality was already possessed.", None, None),
+    "2 Peter 1:1": ("debated",
+        "Uwaga: KJV również rozdziela tu dwie osoby („of God and our Saviour Jesus Christ”) — widać to w kolumnie KJV obok! Większość nowych przekładów (NIV, ESV, NASB): jedna osoba.",
+        "Note: KJV also separates two persons here ('of God and our Saviour Jesus Christ') — visible in the KJV column! Most modern translations (NIV, ESV, NASB): one person.",
+        "Konstrukcja grecka jest taka sama jak w Tt 2:13 (reguła Sharpa): jeden rodzajnik „tou” łączy „Boga naszego i Zbawiciela Jezusa Chrystusa”, co sugeruje jedną osobę. W 2 P 1:11 tę samą składnię („tou kyriou hēmōn kai sōtēros”) NWT oddaje już jako jedną osobę — to realna niekonsekwencja. Uczciwie trzeba jednak dodać, że KJV także rozdziela tu dwie osoby.",
+        "Same Greek construction as Titus 2:13 (Sharp's rule): one article 'tou' joins 'our God and Savior Jesus Christ', suggesting one person. In 2 Pet 1:11 NWT renders the identical syntax ('tou kyriou hēmōn kai sōtēros') as one person — a real inconsistency. To be fair, the KJV also separates two persons here."),
+    "Matthew 27:32": ("distinctive",
+        "„Pal męki” jest unikalny dla NWT. Wszystkie główne przekłady: „krzyż”.",
+        "'Torture stake' is unique to NWT. All major translations: 'cross'.",
+        "W klasycznej grece „stauros” oznaczał pal, ale w rzymskiej praktyce I wieku egzekucje odbywały się zwykle na belce poprzecznej (patibulum). Najmocniejszy dowód pochodzi z najwcześniejszej literatury chrześcijańskiej: List Barnaby 9:7 (~70–130 n.e., jest w naszym korpusie!) mówi, że krzyż ma kształt litery „T”. Podobnie pisze Justyn Męczennik (Dialog 91). Liczba mnoga „gwoździ” w J 20:25 to argument pomocniczy, nie rozstrzygający.",
+        "Classical Greek 'stauros' meant a stake, but 1st-century Roman executions typically used a crossbeam (patibulum). The strongest evidence comes from the earliest Christian literature: Epistle of Barnabas 9:7 (~70–130 AD, included in our corpus!) says the cross has the shape of the letter 'T'. Justin Martyr says the same (Dialogue 91). Plural 'nails' in John 20:25 is supportive, not conclusive."),
+    "Revelation 1:17–18": ("agrees",
+        "NWT zachowuje tu oryginalne brzmienie.", "NWT preserves the original wording here.", None, None),
+}
+
+missing = [c["ref_en"] for c in CASES if c["ref_en"] not in FAIRNESS]
+assert not missing, f"Missing fairness verdicts: {missing}"
+for c in CASES:
+    verdict, sh_pl, sh_en, an_pl, an_en = FAIRNESS[c["ref_en"]]
+    c["verdict"] = verdict
+    c["shared_pl"] = sh_pl
+    c["shared_en"] = sh_en
+    if an_pl:
+        c["analysis_pl"] = an_pl
+        c["analysis_en"] = an_en
+
 out_cases = []
 for item in CASES:
     b, c, v = item["b"], item["c"], item["v"]

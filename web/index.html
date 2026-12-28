@@ -30,6 +30,7 @@
         <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu</button>
         <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt Przekładów</button>
         <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Ścieżki i Węzły</button>
+        <button class="nav-tab" data-tab="method" data-i18n="tabMethod">Metodologia</button>
       </nav>
 
       <div class="header-actions">
@@ -77,7 +78,7 @@
               </select>
             </label>
             <label class="control">
-              <span data-i18n="minStrength">Min. siła: <strong id="arcMinVal">3</strong></span>
+              <span data-i18n="minStrength">Min. siła:</span> <strong id="arcMinVal">3</strong>
               <input type="range" id="arcMinSlider" min="1" max="40" value="3" />
             </label>
           </div>
@@ -99,9 +100,9 @@
 
       <div class="info-grid-2">
         <div class="card">
-          <h3 data-i18n="topoTitle">Topologia sieci („Efekt Małego Świata”)</h3>
+          <h3 data-i18n="topoTitle">Topologia sieci i modele zerowe</h3>
           <p class="muted" data-i18n="topoDesc">
-            Analiza teorii grafów dla 1 189 rozdziałów pokazuje, że Biblia tworzy niezwykle zwartą sieć — średnia odległość między dowolnymi dwoma rozdziałami wynosi zaledwie 1,80 kroku (maksymalna średnica grafu to 3).
+            Przy progu ≥1 rozdziały dzieli średnio 1,79–1,80 kroku — ale duża część tego efektu wynika z wysokiej gęstości (20% wszystkich par). Prawdziwa struktura „Małego Świata” ujawnia się po odfiltrowaniu szumu: przy progu ≥10 współczynnik σ wynosi aż <strong>48,47</strong> względem grafu losowego ER i <strong>11,91</strong> względem modelu zachowującego stopnie. Zobacz pełną weryfikację w zakładce <strong>Metodologia</strong>.
           </p>
           <div id="topoStats" class="mini-stats"></div>
         </div>
@@ -131,7 +132,7 @@
                 <button class="seg-btn" id="netModeMatrix" data-i18n="modeMatrix">Macierz 66×66</button>
               </div>
               <label class="control" id="netThreshControl">
-                <span data-i18n="edgeThresh">Próg: <strong id="netThreshVal">150</strong></span>
+                <span data-i18n="edgeThresh">Próg:</span> <strong id="netThreshVal">150</strong>
                 <input type="range" id="netThreshSlider" min="20" max="600" step="10" value="150" />
               </label>
             </div>
@@ -452,12 +453,18 @@
             <input type="search" id="auditSearchInput" placeholder="Filtruj (np. Jana, Kolosan, Bóg)..." />
           </div>
         </div>
-        <div class="chip-row" id="auditFilterChips" style="margin-bottom:14px">
+        <div class="chip-row" id="auditFilterChips" style="margin-bottom:8px">
           <button class="chip active" data-group="all" data-i18n="auditAll">Wszystkie (18)</button>
           <button class="chip" data-group="deity" data-i18n="auditDeity">Bóstwo Chrystusa</button>
           <button class="chip" data-group="name" data-i18n="auditName">Imię Boże i Duch</button>
           <button class="chip" data-group="prophecy" data-i18n="auditProphecy">Proroctwa ST ↔ NT</button>
           <button class="chip" data-group="other" data-i18n="auditOther">Krzyż i wieczność</button>
+        </div>
+        <div class="chip-row" id="auditVerdictChips" style="margin-bottom:14px">
+          <button class="chip active" data-verdict="all" data-i18n="verdictAll">Wszystkie oceny (18)</button>
+          <button class="chip" data-verdict="distinctive" data-i18n="verdictDistinctive">Unikalne dla NWT (6)</button>
+          <button class="chip" data-verdict="debated" data-i18n="verdictDebated">Spór naukowy (11)</button>
+          <button class="chip" data-verdict="agrees" data-i18n="verdictAgrees">Zgodne z oryginałem (1)</button>
         </div>
         <div id="auditCardsGrid" class="audit-grid"></div>
       </div>
@@ -501,6 +508,90 @@
             </div>
           </div>
           <div id="topHubsList" class="hubs-list"></div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== TAB 9: METHODOLOGY & ROBUSTNESS ==================== -->
+    <section id="tab-method" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="methodPageTitle">Metodologia, modele zerowe i uczciwa weryfikacja twierdzeń</h2>
+        <p class="muted" data-i18n="methodPageIntro">
+          Żeby ta strona była naprawdę wiarygodna — zarówno dla wierzących, jak i sceptyków — uruchomiliśmy niezależny zestaw testów odporności (<code>scripts/analyze_robustness.py</code>): modele losowe (Erdős–Rényi i zachowujący stopnie model konfiguracyjny), wykrywanie wspólnot Louvain, test z usunięciem znanych tekstów paralelnych oraz test kanonu ze ścisłą kontrolą długości tekstu (okna po 340 tokenów).
+        </p>
+        <div class="comp-highlight-box" id="methodSummaryBox"></div>
+      </div>
+
+      <div class="info-grid-2">
+        <div class="card">
+          <h3 data-i18n="nullTitle">A. Graf rozdziałów kontra modele losowe</h3>
+          <p class="muted" style="margin-bottom:10px" data-i18n="nullDesc">
+            Porównanie klasteryzacji (C) i średniej ścieżki (L) z grafami losowymi o identycznej liczbie krawędzi (ER) i stopniach wierzchołków (CFG).
+          </p>
+          <div class="table-wrap">
+            <table class="comp-table" id="nullModelsTable">
+              <thead>
+                <tr>
+                  <th data-i18n="thThreshold">Próg</th>
+                  <th data-i18n="thEdges">Krawędzie</th>
+                  <th style="text-transform:none">C / ER / CFG</th>
+                  <th style="text-transform:none">L / ER / CFG</th>
+                  <th style="text-transform:none">σ (ER / CFG)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="crossExpNote" class="audit-analysis" style="margin-top:12px"></div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="louvainTitle">A2. 7 wspólnot wykrytych bez nadzoru (Louvain, próg ≥3)</h3>
+          <p class="muted" style="margin-bottom:10px" id="louvainMetrics"></p>
+          <div id="louvainList" class="conn-list" style="max-height:360px"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="litRobTitle">B. Odporność porównania literackiego (bez ksiąg paralelnych + test przetasowania)</h3>
+        <p class="muted" style="margin-bottom:10px" data-i18n="litRobDesc">
+          Co się stanie, gdy usuniemy z Biblii znane powtórzenia (1–2 Kronik, Ewangelię Marka i Łukasza, List Judy)? Wskaźnik <code>obs / shuffle</code> porównuje liczbę motywów długodystansowych z losową permutacją 120 segmentów: wartości bliskie 0,1 oznaczają dzieło posklejane z osobnych bloków (antologia).
+        </p>
+        <div class="table-wrap">
+          <table class="comp-table" id="litRobTable">
+            <thead>
+              <tr>
+                <th data-i18n="thWork">Dzieło / Wariant</th>
+                <th data-i18n="thWords">Słowa</th>
+                <th data-i18n="thLr25">Motywy ≥25% / 100k</th>
+                <th data-i18n="thAllRec">Wszystkie powt. / 100k</th>
+                <th style="text-transform:none">obs / shuffle</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="canonLenTitle">C. Test Kanonu ze ścisłą kontrolą długości (okna po 340 tokenów × 25)</h3>
+        <p class="muted" style="margin-bottom:6px" data-i18n="canonLenDesc">
+          Dłuższe księgi naturalnie zawyżają wynik TF-IDF. Równe okna po 340 tokenów ujawniają, że 1 Księga Henocha (16 769 tok.) spada z +1,04σ do −1,51σ, a krótki list Ignacego do Rzymian (688 tok.) wraca z −1,00σ do +0,01σ.
+        </p>
+        <div id="lenGroupMeans" class="chip-row" style="margin-bottom:12px"></div>
+        <div class="table-wrap">
+          <table class="comp-table" id="canonLenTable">
+            <thead>
+              <tr>
+                <th data-i18n="thBook">Tekst</th>
+                <th data-i18n="thGroup">Grupa</th>
+                <th data-i18n="thTokens">Tokeny</th>
+                <th data-i18n="thZFull">Z (pełny tekst)</th>
+                <th data-i18n="thZLen">Z (kontrola 340 tok.)</th>
+                <th data-i18n="thDelta">Zmiana</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
       </div>
     </section>

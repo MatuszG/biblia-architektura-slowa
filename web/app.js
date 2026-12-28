@@ -13,6 +13,27 @@ const I18N = {
     tabCanon: "Test Kanonu",
     tabAudit: "Audyt Przekładów",
     tabHubs: "Ścieżki i Węzły",
+    tabMethod: "Metodologia",
+    verdictAll: "Wszystkie oceny (18)",
+    verdictDistinctive: "Unikalne dla NWT (6)",
+    verdictDebated: "Spór naukowy (11)",
+    verdictAgrees: "Zgodne z oryginałem (1)",
+    methodPageTitle: "Metodologia, modele zerowe i uczciwa weryfikacja twierdzeń",
+    methodPageIntro: "Niezależny zestaw testów odporności (scripts/analyze_robustness.py): modele losowe (Erdős–Rényi i model konfiguracyjny zachowujący stopnie), wspólnoty Louvain, usunięcie tekstów paralelnych oraz kontrola długości tekstu w teście kanonu (okna 340 tokenów).",
+    nullTitle: "A. Graf rozdziałów kontra modele losowe",
+    nullDesc: "Porównanie klasteryzacji (C) i średniej ścieżki (L) z grafami losowymi o identycznej liczbie krawędzi (ER) i stopniach wierzchołków (CFG).",
+    louvainTitle: "A2. 7 wspólnot wykrytych bez nadzoru (Louvain, próg ≥3)",
+    litRobTitle: "B. Odporność porównania literackiego (bez ksiąg paralelnych + test przetasowania)",
+    litRobDesc: "Co się dzieje po usunięciu znanych tekstów paralelnych (1–2 Kronik, Marek, Łukasz, Juda)? Wskaźnik obs / shuffle porównuje liczbę motywów długodystansowych z losową permutacją 120 segmentów.",
+    canonLenTitle: "C. Test Kanonu ze ścisłą kontrolą długości (okna po 340 tokenów × 25)",
+    canonLenDesc: "Dłuższe księgi naturalnie zawyżają wynik TF-IDF. Równe okna 340 tokenów ujawniają, że 1 Księga Henocha (16 769 tok.) spada z +1,04σ do −1,51σ, a krótki list Ignacego (688 tok.) wraca z −1,00σ do +0,01σ.",
+    thThreshold: "Próg",
+    thEdges: "Krawędzie",
+    thLr25: "Motywy ≥25% / 100k",
+    thAllRec: "Wszystkie powt. / 100k",
+    thZFull: "Z (pełny tekst)",
+    thZLen: "Z (kontrola 340 tok.)",
+    thDelta: "Zmiana",
     loadingData: "Ładowanie danych grafu biblijnego, analiz i przekładów...",
     arcTitle: "Tęcza Powiązań Biblijnych (1 189 rozdziałów)",
     arcDesc: "Każdy łuk łączy dwa rozdziały posiadające wzajemne odsyłacze (cytaty, aluzje, proroctwa). Przełącz na „Oś czasu”, aby zobaczyć skoki proroctw przez 1 500 lat historii.",
@@ -30,8 +51,8 @@ const I18N = {
     legMid: "Średni dystans",
     legFar: "Daleki dystans",
     legCross: "Stary ↔ Nowy Testament",
-    topoTitle: "Topologia sieci („Efekt Małego Świata”)",
-    topoDesc: "Analiza teorii grafów dla 1 189 rozdziałów pokazuje, że Biblia tworzy niezwykle zwartą sieć — średnia odległość między dowolnymi dwoma rozdziałami wynosi zaledwie 1,80 kroku (maksymalna średnica grafu to 3).",
+    topoTitle: "Topologia sieci i modele zerowe",
+    topoDesc: "Przy progu ≥1 rozdziały dzieli średnio 1,79–1,80 kroku — duża część tego efektu wynika z gęstości (20% par). Prawdziwa struktura „Małego Świata” ujawnia się po odfiltrowaniu szumu: przy progu ≥10 indeks σ wynosi 48,47 (ER) i 11,91 (CFG). Szczegóły w zakładce Metodologia.",
     selectedBookTitle: "Wybrana księga",
     arcBookHint: "Kliknij na pasek księgi pod wykresem lub wybierz ją z listy powyżej, aby zobaczyć jej autora, epokę, statystyki oraz najsilniej powiązane księgi.",
     netTitle: "Graf Powiązań 66 Ksiąg Biblii",
@@ -141,6 +162,27 @@ const I18N = {
     tabCanon: "Canon Test",
     tabAudit: "Translation Audit",
     tabHubs: "Paths & Hubs",
+    tabMethod: "Methodology",
+    verdictAll: "All verdicts (18)",
+    verdictDistinctive: "NWT-distinctive (6)",
+    verdictDebated: "Scholarly debate (11)",
+    verdictAgrees: "Agrees w/ original (1)",
+    methodPageTitle: "Methodology, Null Models & Honest Verification",
+    methodPageIntro: "Independent robustness suite (scripts/analyze_robustness.py): Erdős–Rényi and degree-preserving configuration null models, Louvain communities, parallel-text removal, and a strict length-controlled canon test (340-token windows).",
+    nullTitle: "A. Chapter Graph vs. Random Null Models",
+    nullDesc: "Comparing clustering (C) and average path length (L) against random graphs with the same edge count (ER) and degree sequence (CFG).",
+    louvainTitle: "A2. 7 Unsupervised Communities (Louvain, threshold ≥3)",
+    litRobTitle: "B. Literature Benchmark Robustness (minus parallels + shuffle null)",
+    litRobDesc: "What happens when known parallel accounts (1–2 Chronicles, Mark, Luke, Jude) are removed? The obs / shuffle ratio compares long-range motifs against random permutations of the 120 segments.",
+    canonLenTitle: "C. Length-Controlled Canon Test (340-token windows × 25)",
+    canonLenDesc: "Longer books inflate raw TF-IDF similarity. Equal 340-token windows reveal that 1 Enoch (16,769 tok.) drops from +1.04σ to −1.51σ, while short Ignatius to the Romans (688 tok.) rises from −1.00σ to +0.01σ.",
+    thThreshold: "Threshold",
+    thEdges: "Edges",
+    thLr25: "Motifs ≥25% / 100k",
+    thAllRec: "All recurring / 100k",
+    thZFull: "Z (full text)",
+    thZLen: "Z (340-tok. control)",
+    thDelta: "Shift",
     loadingData: "Loading Bible graph, analytics, and translations...",
     arcTitle: "Bible Cross-Reference Rainbow (1,189 Chapters)",
     arcDesc: "Each arc links two chapters connected by quotations, allusions, or prophecy. Switch to 'Timeline' to see prophecies leaping across 1,500 years of history.",
@@ -158,8 +200,8 @@ const I18N = {
     legMid: "Mid-range",
     legFar: "Long-range",
     legCross: "Old ↔ New Testament",
-    topoTitle: "Network Topology (“Small-World” Effect)",
-    topoDesc: "Graph theory analysis of all 1,189 chapters reveals an extraordinarily tight network — the average shortest path between any two chapters is just 1.80 hops (diameter: 3).",
+    topoTitle: "Network Topology & Null Models",
+    topoDesc: "At threshold ≥1 chapters sit 1.79–1.80 hops apart — largely due to high density (20% of pairs). The true small-world signal emerges after filtering noise: at threshold ≥10, σ reaches 48.47 (ER) and 11.91 (degree-preserving). See the Methodology tab for details.",
     selectedBookTitle: "Selected Book",
     arcBookHint: "Click any book bar below the diagram or select one above to inspect its author, era, statistics, and strongest connected books.",
     netTitle: "66-Book Cross-Reference Network",
@@ -307,6 +349,7 @@ const state = {
   canonTest: null,
   translationAudit: null,
   extra: null,
+  robustness: null,
   editions: [],
   biblesCache: {},
   xrefsCache: {},
@@ -332,6 +375,7 @@ const state = {
   studyDone: readStorage(STORAGE_KEYS.study, {}),
   canonVisibleGroups: new Set(["canon_ot", "canon_nt", "deutero", "ot_apocrypha", "fathers", "nt_apocrypha"]),
   auditGroup: "all",
+  auditVerdict: "all",
   auditQuery: "",
 };
 
@@ -382,6 +426,7 @@ function applyUiLang() {
     renderTranslationAudit();
     renderStudyPaths();
     renderHubsAndProphecies();
+    renderMethodology();
   }
 }
 
@@ -415,13 +460,14 @@ async function init() {
   updateBookmarkBadge();
 
   try {
-    const [graphRes, compRes, edRes, canonRes, auditRes, extraRes] = await Promise.all([
+    const [graphRes, compRes, edRes, canonRes, auditRes, extraRes, robRes] = await Promise.all([
       fetch("data/bible_graph.json"),
       fetch("data/comparison.json"),
       fetch("data/editions.json"),
       fetch("data/canon_test.json"),
       fetch("data/translation_compare.json"),
       fetch("data/extra_analytics.json"),
+      fetch("data/robustness.json"),
     ]);
     state.graph = await graphRes.json();
     state.comparison = await compRes.json();
@@ -429,6 +475,7 @@ async function init() {
     state.canonTest = await canonRes.json();
     state.translationAudit = await auditRes.json();
     state.extra = await extraRes.json();
+    state.robustness = await robRes.json();
 
     await Promise.all([
       loadBibleEdition("pl_ubg"),
@@ -456,6 +503,7 @@ async function init() {
     renderTranslationAudit();
     renderStudyPaths();
     renderHubsAndProphecies();
+    renderMethodology();
 
     // Restore route from URL hash if present (e.g., #reader/42/1/1)
     if (!handleHashRoute()) {
@@ -472,7 +520,7 @@ function handleHashRoute() {
   const hash = window.location.hash.replace(/^#/, "");
   if (!hash) return false;
   const parts = hash.split("/");
-  const validTabs = ["arc", "network", "entities", "reader", "compare", "canon", "audit", "hubs"];
+  const validTabs = ["arc", "network", "entities", "reader", "compare", "canon", "audit", "hubs", "method"];
   if (!validTabs.includes(parts[0])) return false;
 
   if (parts[0] === "reader" && parts.length >= 2) {
@@ -1667,12 +1715,12 @@ function renderCanonTest() {
   const scFathers = scs[3];
 
   $("canonHighlight").innerHTML = isPl
-    ? `<strong>Kluczowy wniosek z weryfikacji na 85 tekstach (z kontrolą Ojców Apostolskich i testem WEB):</strong><br/>
-       • <strong>Wszystkie 7 odrzuconych ewangelii gnostyckich / apokryfów NT</strong> osiąga <strong>ujemny Z-score</strong> w <em>obu</em> niezależnych modelach (KJV-norm: <code>-0.58σ</code> do <code>-1.88σ</code>; współczesny WEB: <code>-0.34σ</code> do <code>-1.80σ</code>). Wstrzyknięcie ich do kanonu <strong>obniża gęstość grafu o ${scGnostic.delta_dens_pct}%</strong> i spójność o <strong>${scGnostic.delta_sim_pct}%</strong>.<br/>
-       • <strong>Kontrola — Ojcowie Apostolscy (~70–110 n.e., poza kanonem):</strong> <em>1 List Klemensa</em> (<code>+1.07σ</code> / WEB <code>+0.92σ</code>) i <em>List Barnaby</em> (<code>+0.82σ</code> / WEB <code>+0.52σ</code>) są głęboko zakorzenione w Piśmie — cała grupa <strong>wzmacnia most ST ↔ NT o +${scFathers.delta_ot_nt_pct}%</strong>! To dowodzi, że spadek przy ewangeliach gnostyckich wynika z ich obcej teologii i słownictwa, a nie ze stylu przekładu.`
-    : `<strong>Key Result Across 85 Texts (with Apostolic Fathers Control & Modern-WEB Cross-Check):</strong><br/>
-       • <strong>All 7 rejected Gnostic / NT apocryphal gospels</strong> score <strong>negative Z-scores</strong> in <em>both</em> models (KJV-norm: <code>-0.58σ</code> to <code>-1.88σ</code>; modern WEB: <code>-0.34σ</code> to <code>-1.80σ</code>). Injecting them <strong>drops graph density by ${scGnostic.delta_dens_pct}%</strong> and mean cohesion by <strong>${scGnostic.delta_sim_pct}%</strong>.<br/>
-       • <strong>Control — Apostolic Fathers (~70–110 AD, non-canonical):</strong> <em>1 Clement</em> (<code>+1.07σ</code> / WEB <code>+0.92σ</code>) and <em>Barnabas</em> (<code>+0.82σ</code> / WEB <code>+0.52σ</code>) quote Scripture deeply — lifting the <strong>OT ↔ NT bridge by +${scFathers.delta_ot_nt_pct}%</strong>! This confirms the Gnostic drop reflects theological/lexical divergence, not translation era.`;
+    ? `<strong>Kluczowy wniosek z weryfikacji na 85 tekstach (+ ścisła kontrola długości w zakładce Metodologia):</strong><br/>
+       • <strong>Wszystkie 7 odrzuconych ewangelii gnostyckich / apokryfów NT</strong> osiąga <strong>ujemny Z-score</strong> w <em>obu</em> modelach pełnotekstowych (KJV-norm: <code>−0.58σ</code> do <code>−1.88σ</code>; WEB: <code>−0.34σ</code> do <code>−1.80σ</code>) <strong>oraz po wyrównaniu długości tekstu</strong> (okna 340 tokenów: średnia <code>−1.13σ</code>, <em>Apokryf Jana</em> <code>−2.26σ</code>).<br/>
+       • <strong>Ważna poprawka uczciwości:</strong> w surowym modelu <em>1 Księga Henocha</em> (16 769 tok.) wyglądała na dopasowaną (<code>+1.04σ</code>), ale po kontroli długości spada do <strong><code>−1.51σ</code></strong>. Odwrotnie krótki <em>Ignacy do Rzymian</em> (688 tok.) wraca z <code>−1.00σ</code> do <strong><code>+0.01σ</code></strong>. <em>Ojcowie Apostolscy</em> jako grupa dają średnio <code>−0.15σ</code> (wewnątrz normy kanonu) i wzmacniają most ST ↔ NT o <strong>+${scFathers.delta_ot_nt_pct}%</strong>.`
+    : `<strong>Key Result Across 85 Texts (+ Strict Length Control in Methodology tab):</strong><br/>
+       • <strong>All 7 rejected Gnostic / NT apocryphal gospels</strong> score <strong>negative Z-scores</strong> in <em>both</em> full-text models (KJV-norm: <code>−0.58σ</code> to <code>−1.88σ</code>; WEB: <code>−0.34σ</code> to <code>−1.80σ</code>) <strong>and after strict length control</strong> (340-token windows: mean <code>−1.13σ</code>, <em>Apocryphon of John</em> <code>−2.26σ</code>).<br/>
+       • <strong>Important fairness correction:</strong> in the raw model, <em>1 Enoch</em> (16,769 tok.) looked well-aligned (<code>+1.04σ</code>), yet under equal 340-token windows it drops to <strong><code>−1.51σ</code></strong>. Conversely, short <em>Ignatius to the Romans</em> (688 tok.) recovers from <code>−1.00σ</code> to <strong><code>+0.01σ</code></strong>. The <em>Apostolic Fathers</em> average <code>−0.15σ</code> (inside the canonical range) and lift the OT ↔ NT bridge by <strong>+${scFathers.delta_ot_nt_pct}%</strong>.`;
 
   const fmtD = (val) => `<span class="${val > 0 ? "delta-pos" : (val < 0 ? "delta-neg" : "delta-neu")}">${val > 0 ? "+" : ""}${val}%</span>`;
   $("canonScenarioTable").querySelector("tbody").innerHTML = scs.map((sc, i) => `
@@ -1806,6 +1854,14 @@ function setupAuditControls() {
       renderTranslationAudit();
     });
   });
+  document.querySelectorAll("#auditVerdictChips .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#auditVerdictChips .chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.auditVerdict = btn.getAttribute("data-verdict");
+      renderTranslationAudit();
+    });
+  });
   $("auditSearchInput").addEventListener("input", (e) => {
     state.auditQuery = e.target.value.trim().toLowerCase();
     renderTranslationAudit();
@@ -1817,8 +1873,9 @@ function renderTranslationAudit() {
   const isPl = state.uiLang === "pl";
   const cases = state.translationAudit.cases.filter((c) => {
     if (state.auditGroup !== "all" && c.group !== state.auditGroup) return false;
+    if (state.auditVerdict !== "all" && c.verdict !== state.auditVerdict) return false;
     if (state.auditQuery) {
-      const blob = `${c.ref_pl} ${c.ref_en} ${c.category_pl} ${c.analysis_pl} ${c.analysis_en} ${c.ubg_text}`.toLowerCase();
+      const blob = `${c.ref_pl} ${c.ref_en} ${c.category_pl} ${c.analysis_pl} ${c.analysis_en} ${c.shared_pl || ""} ${c.ubg_text}`.toLowerCase();
       if (!blob.includes(state.auditQuery)) return false;
     }
     return true;
@@ -1831,17 +1888,24 @@ function renderTranslationAudit() {
 
   $("auditCardsGrid").innerHTML = cases.map((c) => {
     const isRtlOrig = c.b < 39;
-    const isContext = c.kind === "context";
-    const badgeStyle = isContext
+    const verdict = c.verdict || (c.kind === "context" ? "agrees" : "distinctive");
+    const verdictLabel = isPl
+      ? { distinctive: "Unikalne dla NWT", debated: "Spór naukowy", agrees: "Zgodne z oryginałem" }[verdict]
+      : { distinctive: "NWT-distinctive", debated: "Scholarly debate", agrees: "Agrees w/ original" }[verdict];
+    const badgeStyle = verdict === "agrees"
       ? "border-color:rgba(56,189,248,0.45);color:#7dd3fc;background:rgba(56,189,248,0.12)"
-      : "border-color:rgba(248,113,113,0.45);color:#fca5a5;background:rgba(239,68,68,0.12)";
+      : verdict === "debated"
+        ? "border-color:rgba(245,158,11,0.45);color:#fde68a;background:rgba(245,158,11,0.12)"
+        : "border-color:rgba(248,113,113,0.45);color:#fca5a5;background:rgba(239,68,68,0.12)";
+    const nwtBoxCls = verdict === "agrees" ? "is-context" : (verdict === "debated" ? "is-debated" : "is-nwt");
     return `
       <div class="audit-card">
         <div class="audit-card-head">
           <div>
             <strong style="font-size:1.05rem;color:#e8b86d">${isPl ? c.ref_pl : c.ref_en}</strong>
             <span class="badge" style="margin-left:8px">${isPl ? c.category_pl : c.category_en}</span>
-            <span class="badge" style="margin-left:6px;${badgeStyle}">${isPl ? c.change_type_pl : c.change_type_en}</span>
+            <span class="badge" style="margin-left:6px;${badgeStyle}">${verdictLabel}</span>
+            <span class="muted" style="margin-left:8px;font-size:0.78rem">${isPl ? c.change_type_pl : c.change_type_en}</span>
           </div>
           <button class="btn-primary btn-sm" onclick="jumpToReader(${c.b}, ${c.c}, ${c.v})">${isPl ? "Otwórz w czytniku" : "Open in Reader"}</button>
         </div>
@@ -1857,12 +1921,13 @@ function renderTranslationAudit() {
             <div style="margin-top:5px;color:#cbd5e1"><strong>YLT:</strong> ${c.ylt_text}</div>
             <div style="margin-top:4px;color:#94a3b8;font-size:0.8rem"><strong>KJV:</strong> ${c.kjv_text}</div>
           </div>
-          <div class="audit-box ${isContext ? "is-context" : "is-nwt"}">
+          <div class="audit-box ${nwtBoxCls}">
             <span class="audit-box-label">${isPl ? "Przekład Nowego Świata (NWT — Świadkowie Jehowy)" : "New World Translation (NWT — Jehovah's Witnesses)"}</span>
             <div>${isPl ? c.nwt_pl : c.nwt_en}</div>
           </div>
         </div>
         <div class="audit-analysis"><strong>${isPl ? "Analiza rękopiśmienna i gramatyczna:" : "Manuscript & Grammatical Analysis:"}</strong> ${isPl ? c.analysis_pl : c.analysis_en}</div>
+        ${(c.shared_pl || c.shared_en) ? `<div class="audit-shared-note"><strong>${isPl ? "Kontekst porównawczy przekładów:" : "Cross-translation context:"}</strong> ${isPl ? c.shared_pl : c.shared_en}</div>` : ""}
       </div>`;
   }).join("");
 }
@@ -1929,6 +1994,95 @@ function renderHubsAndProphecies() {
       </div>
       <div class="hub-verse-preview">${getVerseText(lang, h.b, h.c, h.v)}</div>
     </div>`).join("");
+}
+
+// ==================== TAB 9: METHODOLOGY & ROBUSTNESS ====================
+function renderMethodology() {
+  if (!state.robustness || !state.canonTest) return;
+  const r = state.robustness;
+  const isPl = state.uiLang === "pl";
+  const t10 = r.graph.thresholds[2];
+  const noPar = r.literature.find((x) => x.key === "bible_no_parallels");
+  const ctrl = r.literature.find((x) => x.key === "control");
+  const lc = r.canon_length_control;
+
+  $("methodSummaryBox").innerHTML = isPl
+    ? `<strong>Co przetrwało najostrzejsze testy krytyczne?</strong><br/>
+       1. <strong>Sieć rozdziałów:</strong> przy progu ≥10 klasteryzacja rośnie do <strong>${t10.C}</strong> wobec <strong>${t10.C_er}</strong> (ER) i <strong>${t10.C_config}</strong> (CFG) — σ = <strong>${t10.sigma_er}</strong> (ER) / <strong>${t10.sigma_config}</strong> (CFG). Algorytm Louvain bez znajomości spisu treści odtwarza gatunki (NMI = ${r.graph.communities.nmi_genre}) i łączy <strong>Objawienie z Danielem i Zachariaszem</strong> w jedną wspólnotę!<br/>
+       2. <strong>Porównanie literackie po usunięciu paraleli:</strong> nawet bez 1–2 Kronik, Marka, Łukasza i Judy Biblia ma <strong>${noPar.lr_motifs_per_100k}</strong> długodyst. motywów / 100k słów (<strong>${(noPar.lr_motifs_per_100k / ctrl.lr_motifs_per_100k).toFixed(1)}× więcej</strong> niż antologia 4 autorów: ${ctrl.lr_motifs_per_100k}).<br/>
+       3. <strong>Test kanonu po kontroli długości (340 tok.):</strong> <em>wszystkie 7 apokryfów NT</em> pozostaje ujemnych (średnia <code>${lc.group_mean_z.nt_apocrypha}σ</code>), podczas gdy Ojcowie Apostolscy dają <code>${lc.group_mean_z.fathers >= 0 ? "+" : ""}${lc.group_mean_z.fathers}σ</code>, a księgi deuterokanoniczne <code>+${lc.group_mean_z.deutero}σ</code>.`
+    : `<strong>What Survived the Strictest Stress Tests?</strong><br/>
+       1. <strong>Chapter network:</strong> at threshold ≥10, clustering hits <strong>${t10.C}</strong> vs. <strong>${t10.C_er}</strong> (ER) and <strong>${t10.C_config}</strong> (CFG) — σ = <strong>${t10.sigma_er}</strong> (ER) / <strong>${t10.sigma_config}</strong> (CFG). Unsupervised Louvain recovers genres (NMI = ${r.graph.communities.nmi_genre}) and groups <strong>Revelation with Daniel & Zechariah</strong>!<br/>
+       2. <strong>Literature benchmark minus parallels:</strong> even without 1–2 Chronicles, Mark, Luke, and Jude, the Bible retains <strong>${noPar.lr_motifs_per_100k}</strong> long-range motifs / 100k words (<strong>${(noPar.lr_motifs_per_100k / ctrl.lr_motifs_per_100k).toFixed(1)}×</strong> the 4-author anthology: ${ctrl.lr_motifs_per_100k}).<br/>
+       3. <strong>Length-controlled canon test (340 tok.):</strong> <em>all 7 NT apocrypha</em> remain negative (mean <code>${lc.group_mean_z.nt_apocrypha}σ</code>), while Apostolic Fathers average <code>${lc.group_mean_z.fathers >= 0 ? "+" : ""}${lc.group_mean_z.fathers}σ</code> and Deuterocanonicals <code>+${lc.group_mean_z.deutero}σ</code>.`;
+
+  $("nullModelsTable").querySelector("tbody").innerHTML = r.graph.thresholds.map((tRow) => `
+    <tr>
+      <td><strong>≥ ${tRow.threshold}</strong></td>
+      <td>${fmt(tRow.edges)}</td>
+      <td><strong>${tRow.C}</strong> / ${tRow.C_er} / ${tRow.C_config}</td>
+      <td>${tRow.L} / ${tRow.L_er} / ${tRow.L_config}</td>
+      <td><strong class="delta-pos">${tRow.sigma_er}</strong> / <strong style="color:#7dd3fc">${tRow.sigma_config}</strong></td>
+    </tr>`).join("");
+
+  const ct = r.graph.cross_testament;
+  $("crossExpNote").innerHTML = isPl
+    ? `<strong>Udział mostów ST ↔ NT:</strong> obserwowany <strong>${(ct.observed * 100).toFixed(1)}%</strong> wobec losowego (zachowującego stopnie) <strong>${(ct.expected * 100).toFixed(1)}%</strong>. Księgi wciąż chętniej łączą się w obrębie swojego Testamentu — ale ponad jedna piąta całej sieci (72 224 powiązania) przekracza granicę między Testamentami.`
+    : `<strong>Cross-testament share (OT ↔ NT):</strong> observed <strong>${(ct.observed * 100).toFixed(1)}%</strong> vs. degree-preserving expectation <strong>${(ct.expected * 100).toFixed(1)}%</strong>. Books cluster preferentially within their own Testament, yet over one fifth of all links (72,224) cross between Testaments.`;
+
+  const cm = r.graph.communities;
+  $("louvainMetrics").innerHTML = isPl
+    ? `Modularność: <strong>${cm.modularity}</strong> · NMI (gatunek): <strong>${cm.nmi_genre}</strong> · NMI (księga): <strong>${cm.nmi_book}</strong> · NMI (Testament): <strong>${cm.nmi_testament}</strong>`
+    : `Modularity: <strong>${cm.modularity}</strong> · NMI (genre): <strong>${cm.nmi_genre}</strong> · NMI (book): <strong>${cm.nmi_book}</strong> · NMI (Testament): <strong>${cm.nmi_testament}</strong>`;
+
+  $("louvainList").innerHTML = cm.top.map((c, idx) => {
+    const booksStr = c.top_books.map((tb) => `${bookName(tb.b)} (${tb.chapters})`).join(", ");
+    const isMix = c.ot_share > 0.1 && c.ot_share < 0.9;
+    return `
+      <div class="conn-item" style="${isMix ? "border-color:rgba(168,85,247,0.55);background:rgba(168,85,247,0.08)" : ""}">
+        <div>
+          <strong>#${idx + 1} · ${c.top_genre_en}</strong> <span class="muted">(${c.size} ch. · ${isPl ? "ST:" : "OT:"} ${Math.round(c.ot_share * 100)}%)</span>
+          <div class="muted" style="font-size:0.75rem">${booksStr}</div>
+        </div>
+        ${isMix ? `<span class="badge" style="color:#d8b4fe;border-color:rgba(168,85,247,0.5)">ST+NT</span>` : ""}
+      </div>`;
+  }).join("");
+
+  $("litRobTable").querySelector("tbody").innerHTML = r.literature.map((row) => {
+    const cls = row.key === "bible_full" ? "bible-row" : (row.key === "control" ? "ctrl-row" : (row.is_bible ? "fathers-row" : ""));
+    return `
+      <tr class="${cls}">
+        <td>${isPl ? row.name_pl : row.name_en}</td>
+        <td>${fmt(row.total_words)}</td>
+        <td><strong>${row.lr_motifs_per_100k}</strong></td>
+        <td>${row.recurring_per_100k}</td>
+        <td><strong>${row.lr_ratio_vs_shuffle.toFixed(3)}</strong></td>
+      </tr>`;
+  }).join("");
+
+  // C. Length-controlled canon test table
+  const rawById = Object.fromEntries(state.canonTest.books.map((b) => [b.id, b]));
+  const grpLabels = isPl
+    ? { canon_ot: "Kanon ST", canon_nt: "Kanon NT", deutero: "Deuterok.", ot_apocrypha: "Henoch (ST)", fathers: "Ojcowie Ap.", nt_apocrypha: "Apokryfy NT" }
+    : { canon_ot: "Canon OT", canon_nt: "Canon NT", deutero: "Deuteroc.", ot_apocrypha: "1 Enoch (OT)", fathers: "Apostolic Fathers", nt_apocrypha: "NT Apocrypha" };
+  $("lenGroupMeans").innerHTML = Object.entries(lc.group_mean_z)
+    .map(([g, z]) => `<span class="badge">${grpLabels[g] || g}: ${z >= 0 ? "+" : ""}${z}σ</span>`).join(" ");
+
+  $("canonLenTable").querySelector("tbody").innerHTML = lc.books.slice(66).map((b) => {
+    const raw = rawById[b.id];
+    const rawZ = raw ? raw.z_score : 0;
+    const diff = +(b.z_len_ctrl - rawZ).toFixed(2);
+    const cls = b.group === "nt_apocrypha" ? "ctrl-row" : (b.group === "fathers" ? "fathers-row" : "");
+    return `
+      <tr class="${cls}">
+        <td><strong>${isPl ? b.name_pl : b.name_en}</strong></td>
+        <td><span class="muted">${grpLabels[b.group] || b.group}</span></td>
+        <td>${fmt(b.tokens)}</td>
+        <td><span class="${rawZ < 0 ? "delta-neg" : "delta-pos"}">${rawZ >= 0 ? "+" : ""}${rawZ}σ</span></td>
+        <td><strong class="${b.z_len_ctrl < 0 ? "delta-neg" : "delta-pos"}">${b.z_len_ctrl >= 0 ? "+" : ""}${b.z_len_ctrl}σ</strong></td>
+        <td><span class="${diff < 0 ? "delta-neg" : "delta-pos"}">${diff >= 0 ? "+" : ""}${diff}σ</span></td>
+      </tr>`;
+  }).join("");
 }
 
 window.jumpToReader = jumpToReader;
