@@ -423,10 +423,12 @@
       <div class="card">
         <h2 data-i18n="compTitle">Porównanie z literaturą światową</h2>
         <p class="muted" data-i18n="compIntro">
-          Wszystkie 7 dzieł (120 segmentów każde) przeszło przez identyczny algorytm TF-IDF — bez ręcznych odsyłaczy biblijnych.
+          Wszystkie 7 dzieł (120 segmentów każde) przeszło przez identyczną analizę ważności słów (TF-IDF) — bez ręcznych odsyłaczy biblijnych.
         </p>
-        <p class="muted" style="margin-top:4px;font-size:0.8rem">
-          <span data-tip="tfidfTip">TF-IDF</span> · <span data-tip="lrMotifs">3-gramy ≥25%</span> · <span data-tip="graphDensity">Gęstość grafu</span>
+        <p class="muted" style="margin-top:6px;font-size:0.82rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <span data-tip="tfidfTip" data-i18n="chipTfidf">Analiza słów (TF-IDF)</span> ·
+          <span data-tip="lrMotifs" data-i18n="chipTrigrams">3-wyrazowe frazy (≥25%)</span> ·
+          <span data-tip="graphDensity" data-i18n="chipDens">Gęstość sieci</span>
         </p>
 
         <div class="takeaways-grid" id="compHighlight"></div>
@@ -478,12 +480,12 @@
       <div class="card">
         <h2 data-i18n="canonTitle">Test Kanonu (85 ksiąg): Apokryfy i Ojcowie Apostolscy</h2>
         <p class="muted" data-i18n="canonIntro">
-          Co się stanie, gdy do 66 ksiąg Biblii dodamy teksty pozakanoniczne? Poniżej wyniki testu nienadzorowanego TF-IDF.
+          Co się stanie, gdy do 66 ksiąg Biblii dodamy teksty pozakanoniczne? Poniżej wyniki automatycznej analizy słów (TF-IDF).
         </p>
         <details class="more-info">
-          <summary data-i18n="moreHow">Jak dokładnie sprawdziliśmy te 85 tekstów?</summary>
+          <summary data-i18n="moreHow">Jak dokładnie sprawdziliśmy te 85 tekstów? (prostym językiem)</summary>
           <p data-i18n="canonIntroFull">
-            Do 66 ksiąg kanonu wstrzyknęliśmy oddzielnie: 7 ksiąg deuterokanonicznych ST, 1 Księgę Henocha, 4 ortodoksyjne pisma Ojców Apostolskich (Didache, 1 Klemensa, Barnaby, Ignacego) jako grupę kontrolną oraz 7 odrzuconych ewangelii gnostyckich / apokryfów NT. Wszystko policzyliśmy we wspólnej przestrzeni 41 561 pojęć i zweryfikowaliśmy na współczesnym przekładzie angielskim (WEB) oraz w oknach po 340 tokenów.
+            Do 66 ksiąg kanonu dołożyliśmy osobno: 7 ksiąg deuterokanonicznych ST, 1 Księgę Henocha, 4 ortodoksyjne pisma Ojców Apostolskich (Didache, 1 Klemensa, Barnaby, Ignacego) jako grupę kontrolną oraz 7 odrzuconych ewangelii gnostyckich / apokryfów NT. Komputer policzył podobieństwo używanych słów i dwuwyrazowych zwrotów we wspólnej puli 41 561 pojęć — a potem sprawdziliśmy to samo na współczesnym przekładzie angielskim (WEB) oraz na równych próbkach po 340 słów.
           </p>
         </details>
 
@@ -667,6 +669,9 @@
               <tbody></tbody>
             </table>
           </div>
+          <p class="muted" style="margin-top:8px;font-size:0.79rem" data-i18n="nullLegendPlain">
+            <strong>Skróty:</strong> C = skupienie w prawdziwej Biblii · ER = sieć całkowicie losowa · CFG = losowa, ale z taką samą liczbą połączeń na rozdział · L = średnia liczba kroków między rozdziałami.
+          </p>
           <div id="crossExpNote" class="audit-analysis" style="margin-top:12px"></div>
         </div>
 
@@ -720,6 +725,11 @@
           </table>
         </div>
       </div>
+      <div class="card">
+        <h3 data-i18n="glossaryTitle">Słownik pojęć — prostym językiem</h3>
+        <p class="muted" style="margin-bottom:12px" data-i18n="glossarySub">Nie musisz być programistą ani statystykiem. Każde użyte na stronie pojęcie wyjaśniamy w jednym prostym zdaniu:</p>
+        <div id="glossaryGrid" class="help-grid" style="margin-bottom:0"></div>
+      </div>
     </section>
     <div id="tabFlowBar" class="tab-flow-bar hidden"></div>
   </main>
@@ -738,7 +748,12 @@
         <h2 id="helpModalTitle" data-i18n="helpTitle">O projekcie — szybko i konkretnie</h2>
         <button type="button" id="closeHelpBtn" class="btn-ghost" aria-label="Zamknij">✕</button>
       </div>
+      <div class="segmented" style="margin-bottom:12px" role="tablist">
+        <button type="button" class="seg-btn active" id="helpTabAbout" data-i18n="helpTabAbout">O projekcie</button>
+        <button type="button" class="seg-btn" id="helpTabGlossary" data-i18n="helpTabGlossary">Słownik pojęć (prostym językiem)</button>
+      </div>
       <div class="help-grid" id="helpGrid"></div>
+      <div class="help-grid hidden" id="helpGlossaryGrid"></div>
       <div class="modal-footer">
         <button type="button" class="btn-primary" onclick="closeHelpModal(); switchTab('method')" data-i18n="helpGoMethod">Zobacz pełną metodologię</button>
         <button type="button" class="btn-ghost" onclick="closeHelpModal()" data-i18n="helpClose">Zamknij</button>

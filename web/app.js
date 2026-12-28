@@ -32,7 +32,7 @@ const I18N = {
     pillar1Title: "Po co?",
     pillar1Text: "Pomóc ludziom odkrywać niezwykłą spójność Biblii, porównywać przekłady z oryginałem i uczyć się Słowa Bożego bez zgadywania.",
     pillar2Title: "Jak to działa?",
-    pillar2Text: "Przeanalizowaliśmy wszystkie 31 102 wersety za pomocą teorii grafów, TF-IDF i modeli losowych. Każdy wynik da się odtworzyć skryptami.",
+    pillar2Text: "Wszystkie 31 102 wersety sprawdziliśmy komputerowo: mapą powiązań, analizą ważności słów (TF-IDF) i porównaniem z siecią losową. Każdy wynik da się odtworzyć.",
     pillar3Title: "Uczciwie i bez manipulacji",
     pillar3Text: "Pokazujemy też ograniczenia metody, kontrolę długości tekstu oraz miejsca, w których wśród biblistów trwa realny spór.",
     exploreTitle: "Od czego chcesz zacząć?",
@@ -49,6 +49,11 @@ const I18N = {
     chainSub: "Kliknij dowolny werset poniżej, aby otworzyć go równolegle po polsku, angielsku i w oryginale.",
     moreHow: "Jak dokładnie sprawdziliśmy te 85 tekstów?",
     helpTitle: "O projekcie — szybko i konkretnie",
+    helpTabAbout: "O projekcie",
+    helpTabGlossary: "Słownik pojęć (prostym językiem)",
+    glossaryTitle: "Słownik pojęć — prostym językiem",
+    glossarySub: "Nie musisz być programistą ani statystykiem. Każde użyte na stronie pojęcie wyjaśniamy w jednym prostym zdaniu:",
+    nullLegendPlain: "Skróty: C = skupienie w prawdziwej Biblii · ER = sieć całkowicie losowa · CFG = losowa, ale z taką samą liczbą połączeń na rozdział · L = średnia liczba kroków między rozdziałami.",
     helpGoMethod: "Zobacz pełną metodologię",
     helpClose: "Zamknij",
     verdictAll: "Wszystkie oceny (18)",
@@ -128,7 +133,10 @@ const I18N = {
     btnBookmarked: "★ Zapisano",
     btnSaveNote: "Zapisz notatkę",
     compTitle: "Porównanie z literaturą światową",
-    compIntro: "Wszystkie 7 dzieł (120 segmentów każde) przeszło przez identyczny algorytm TF-IDF — bez ręcznych odsyłaczy biblijnych.",
+    compIntro: "Wszystkie 7 dzieł (120 równych części każde) przeszło przez identyczną analizę ważności słów (TF-IDF) — bez ręcznych odsyłaczy biblijnych.",
+    chipTfidf: "Analiza słów (TF-IDF)",
+    chipTrigrams: "3-wyrazowe frazy (≥25%)",
+    chipDens: "Gęstość sieci",
     thWork: "Dzieło",
     thAuthors: "Autorzy / Epoka",
     thWords: "Słowa",
@@ -142,8 +150,9 @@ const I18N = {
     heatmapTitle: "Strukturalne „linie papilarne” (mapy samopodobieństwa 40×40)",
     heatmapDesc: "Każdy kwadrat pokazuje podobieństwo treściowe między częścią X a częścią Y danego dzieła. Jasne punkty daleko od przekątnej oznaczają silne nawiązania między początkiem a końcem księgi.",
     canonTitle: "Test Kanonu (85 ksiąg): Apokryfy i Ojcowie Apostolscy",
-    canonIntro: "Co się stanie, gdy do 66 ksiąg Biblii dodamy teksty pozakanoniczne? Poniżej wyniki testu nienadzorowanego TF-IDF.",
-    canonIntroFull: "Do 66 ksiąg kanonu wstrzyknęliśmy oddzielnie: 7 ksiąg deuterokanonicznych ST, 1 Księgę Henocha, 4 ortodoksyjne pisma Ojców Apostolskich (Didache, 1 Klemensa, Barnaby, Ignacego) jako grupę kontrolną oraz 7 odrzuconych ewangelii gnostyckich / apokryfów NT. Wszystko policzyliśmy we wspólnej przestrzeni 41 561 pojęć i zweryfikowaliśmy na współczesnym przekładzie angielskim (WEB) oraz w oknach po 340 tokenów.",
+    canonIntro: "Co się stanie, gdy do 66 ksiąg Biblii dodamy teksty pozakanoniczne? Poniżej wyniki automatycznej analizy słów (TF-IDF).",
+    moreHow: "Jak dokładnie sprawdziliśmy te 85 tekstów? (prostym językiem)",
+    canonIntroFull: "Do 66 ksiąg kanonu dołożyliśmy osobno: 7 ksiąg deuterokanonicznych ST, 1 Księgę Henocha, 4 ortodoksyjne pisma Ojców Apostolskich (Didache, 1 Klemensa, Barnaby, Ignacego) jako grupę kontrolną oraz 7 odrzuconych ewangelii gnostyckich / apokryfów NT. Komputer policzył podobieństwo używanych słów i dwuwyrazowych zwrotów we wspólnej puli 41 561 pojęć — a potem sprawdziliśmy to samo na współczesnym przekładzie angielskim (WEB) oraz na równych próbkach po 340 słów.",
     thScenario: "Scenariusz eksperymentu",
     thBooksCnt: "Księgi",
     thMeanSim: "Średnia spójność",
@@ -219,7 +228,7 @@ const I18N = {
     pillar1Title: "Why?",
     pillar1Text: "To help anyone explore Scripture's unity, compare translations directly against the original languages, and study God's Word clearly.",
     pillar2Title: "How?",
-    pillar2Text: "All 31,102 verses run through graph theory, TF-IDF, and random null models. Every number is reproducible from public scripts.",
+    pillar2Text: "All 31,102 verses run through link graphs, word-weight analysis (TF-IDF), and random baselines. Every number is reproducible from public scripts.",
     pillar3Title: "Honest & transparent",
     pillar3Text: "We disclose limitations, length controls, parallel-text removals, and passages where scholars genuinely disagree.",
     exploreTitle: "Where would you like to start?",
@@ -236,6 +245,11 @@ const I18N = {
     chainSub: "Click any verse below to open it side-by-side in Polish, English, and the original text.",
     moreHow: "How exactly did we test these 85 texts?",
     helpTitle: "About this project — at a glance",
+    helpTabAbout: "About",
+    helpTabGlossary: "Plain-language glossary",
+    glossaryTitle: "Plain-Language Glossary",
+    glossarySub: "No math or coding background needed. Every term on this site explained in plain English:",
+    nullLegendPlain: "Key: C = real Bible clustering · ER = completely random network · CFG = random network with the same links per chapter · L = average hops between chapters.",
     helpGoMethod: "See full methodology",
     helpClose: "Close",
     verdictAll: "All verdicts (18)",
@@ -315,7 +329,10 @@ const I18N = {
     btnBookmarked: "★ Saved",
     btnSaveNote: "Save note",
     compTitle: "World Literature Comparison",
-    compIntro: "All 7 works (120 segments each) ran through the exact same TF-IDF pipeline — with zero hand-curated Bible cross-references.",
+    compIntro: "All 7 works (120 equal parts each) ran through the exact same word-weight analysis (TF-IDF) — with zero hand-curated Bible cross-references.",
+    chipTfidf: "Word weighting (TF-IDF)",
+    chipTrigrams: "3-word phrases (≥25%)",
+    chipDens: "Network density",
     thWork: "Work",
     thAuthors: "Authors / Era",
     thWords: "Words",
@@ -329,8 +346,9 @@ const I18N = {
     heatmapTitle: "Structural “DNA Fingerprints” (40×40 Self-Similarity Heatmaps)",
     heatmapDesc: "Each cell shows thematic similarity between section X and section Y. Bright off-diagonal spots reveal long-range callbacks.",
     canonTitle: "Canon Test (85 Books): Apocrypha & Apostolic Fathers",
-    canonIntro: "What happens when extra-canonical writings are added to the 66-book Bible? Below are unsupervised TF-IDF results.",
-    canonIntroFull: "Alongside the 66 canonical books, we separately injected 7 OT Deuterocanonicals, 1 Enoch, 4 orthodox Apostolic Fathers (Didache, 1 Clement, Barnabas, Ignatius) as a control group, and 7 rejected Gnostic/NT apocryphal gospels — all measured in a shared 41,561-term space, cross-checked on modern English (WEB) and equal 340-token windows.",
+    canonIntro: "What happens when extra-canonical writings are added to the 66-book Bible? Below are automated word-analysis (TF-IDF) results.",
+    moreHow: "How exactly did we test these 85 texts? (plain language)",
+    canonIntroFull: "Alongside the 66 canonical books, we separately added 7 OT Deuterocanonicals, 1 Enoch, 4 orthodox Apostolic Fathers (Didache, 1 Clement, Barnabas, Ignatius) as a control group, and 7 rejected Gnostic/NT apocryphal gospels. The computer compared shared words and 2-word phrases across 41,561 terms — then double-checked on modern English (WEB) and equal 340-word samples.",
     thScenario: "Experiment Scenario",
     thBooksCnt: "Books",
     thMeanSim: "Mean Cohesion",
@@ -647,6 +665,18 @@ function setupNavigation() {
   window.addEventListener("hashchange", () => { handleHashRoute(); });
   $("helpBtn").addEventListener("click", openHelpModal);
   $("closeHelpBtn").addEventListener("click", closeHelpModal);
+  $("helpTabAbout").addEventListener("click", () => {
+    $("helpTabAbout").classList.add("active");
+    $("helpTabGlossary").classList.remove("active");
+    $("helpGrid").classList.remove("hidden");
+    $("helpGlossaryGrid").classList.add("hidden");
+  });
+  $("helpTabGlossary").addEventListener("click", () => {
+    $("helpTabGlossary").classList.add("active");
+    $("helpTabAbout").classList.remove("active");
+    $("helpGlossaryGrid").classList.remove("hidden");
+    $("helpGrid").classList.add("hidden");
+  });
   $("helpModal").addEventListener("click", (e) => { if (e.target.id === "helpModal") closeHelpModal(); });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelpModal(); });
   document.querySelectorAll(".nav-tab").forEach((btn) => {
@@ -2565,6 +2595,32 @@ function renderHelpModal() {
     ["📚 Where do the data come from?", "Cross-references: OpenBible.info (CC-BY 4.0). Bibles: public-domain/open editions. Benchmarks: Project Gutenberg, Gnosis Archive, Early Christian Writings."],
   ];
   $("helpGrid").innerHTML = items.map(([h, p]) => `<div class="help-item"><h4>${h}</h4><p>${p}</p></div>`).join("");
+  const glossary = isPl ? [
+    ["🔤 TF-IDF (analiza ważności słów)", "Wyobraź sobie, że komputer skreśla nudne słowa jak „i”, „oraz”, „jest”, a wzmacnia te rzadkie, które naprawdę wyróżniają dany temat (np. „przymierze”, „baranek”, „odkupienie”). Na tej podstawie porównuje teksty bez ludzkich uprzedzeń."],
+    ["🔁 3-gramy (3-wyrazowe frazy)", "Zestawy trzech kolejnych ważnych słów obok siebie. Jeśli taka sama rzadka trójka pojawia się np. na początku i na końcu książki (≥25% długości tekstu), traktujemy ją jako powracający motyw."],
+    ["📏 Z-score (odchylenie σ)", "Pokazuje, jak bardzo tekst pasuje do średniej 66 ksiąg Biblii. 0σ = idealnie w środku; od −1σ do +1σ = normalny zakres; poniżej −1σ = tekst wyraźnie odstaje jak „ciało obce”."],
+    ["🎲 Modele zerowe (ER i CFG)", "Sztuczne, losowe „kopie” sieci o takiej samej wielkości. ER łączy rozdziały zupełnie na ślepo; CFG losuje połączenia, ale zostawia każdemu rozdziałowi tyle samo linków co w Biblii. Dzięki temu wiemy, co jest przypadkiem, a co prawdziwą strukturą."],
+    ["🧩 Indeks Małego Świata (σ)", "Sprawdza, czy sieć tworzy zwarte grupy tematyczne, a jednocześnie pozwala szybko przejść z każdego rozdziału do każdego innego. Wartość wyraźnie powyżej 1 oznacza strukturę, której nie dałby przypadek."],
+    ["🕸️ Wspólnoty Louvain i Modularność", "Algorytm, który sam grupuje rozdziały w „dzielnice” tematyczne bez zaglądania do spisu treści. Modularność (0–1) mówi, jak wyraźnie te dzielnice się od siebie oddzielają (0,47 to bardzo mocny podział)."],
+    ["🎯 NMI (trafność grupowania)", "Skala od 0 (całkowity przypadek) do 1 (idealne dopasowanie) mówiąca, jak dobrze grupy znalezione przez komputer pokrywają się z prawdziwymi gatunkami ksiąg."],
+    ["🗺️ Mapa 2D (PCA / SVD)", "Spłaszcza tysiące wymiarów słownictwa do zwykłego wykresu z kropkami. Kropki leżące blisko siebie mówią o podobnych tematach; kropki daleko na uboczu używają zupełnie innego języka."],
+    ["🔀 Test przetasowania (obs / shuffle)", "Porównujemy prawdziwą kolejność książki z jej losowo wymieszanymi fragmentami. W posklejanej antologii różnych autorów wskaźnik spada blisko 0,12, bo autorzy nie nawiązują do siebie nawzajem."],
+    ["✂️ Kontrola długości (okna po 340 słów)", "Długa księga zawsze ma większą szansę użyć wspólnych słów niż krótki list. Dlatego z każdego tekstu losujemy 25 równych kawałków po 340 słów — wtedy test mierzy treść, a nie objętość."],
+  ] : [
+    ["🔤 TF-IDF (word-weight analysis)", "Imagine a computer crossing out filler words like 'the', 'and', 'is', and spotlighting distinctive words that define a topic (like 'covenant', 'lamb', 'redemption'). This lets us compare books automatically with zero human bias."],
+    ["🔁 3-grams (3-word phrases)", "Three consecutive meaningful words. When the same rare triple reappears far away (≥25% of the book apart), it counts as a long-distance recurring motif."],
+    ["📏 Z-score (σ units)", "Measures how closely a book fits the 66-book Bible average. 0σ = right in the middle; −1σ to +1σ = normal range; below −1σ = a clear statistical outlier."],
+    ["🎲 Null models (ER & CFG)", "Synthetic random copies of the network built for comparison. ER connects chapters completely blindly; CFG randomizes links while keeping each chapter's exact link count. This separates real design from chance."],
+    ["🧩 Small-World Index (σ)", "Checks whether chapters cluster into tight themes while still remaining only a few hops apart. Values well above 1 mean far more structure than chance produces."],
+    ["🕸️ Louvain communities & Modularity", "An algorithm that groups chapters into thematic neighborhoods without seeing the table of contents. Modularity (0–1) shows how cleanly those groups separate (0.47 is very clear)."],
+    ["🎯 NMI (clustering match)", "A 0-to-1 score (0 = random, 1 = exact match) measuring how closely the computer's unsupervised groups align with real biblical genres."],
+    ["🗺️ 2D Map (PCA / SVD)", "Flattens 41,000+ vocabulary dimensions into a readable scatter plot. Nearby dots share vocabulary and themes; distant outliers speak a different conceptual language."],
+    ["🔀 Shuffle test (obs / shuffle)", "Compares real text order against randomly shuffled chunks. A stitched multi-author anthology drops near ~0.12 because separate authors don't echo one another."],
+    ["✂️ Length control (340-word windows)", "Longer books naturally share more words than short letters. Sampling 25 equal 340-word windows ensures the test measures content, not book length."],
+  ];
+  const gHtml = glossary.map(([h, p]) => `<div class="help-item"><h4>${h}</h4><p>${p}</p></div>`).join("");
+  if ($("helpGlossaryGrid")) $("helpGlossaryGrid").innerHTML = gHtml;
+  if ($("glossaryGrid")) $("glossaryGrid").innerHTML = gHtml;
 }
 
 // ==================== GLOBAL SMART TOOLTIPS (hover / focus / tap) ====================
@@ -2674,8 +2730,8 @@ const TIPS = {
     en: ["All recurring 3-grams", "Rare 3-word phrases appearing in 2+ segments (at any distance) per 100k words."],
   },
   tfidfTip: {
-    pl: ["Algorytm TF-IDF", "Klasyczna metoda statystyczna ważąca słowa charakterystyczne dla danego fragmentu (pomija pospolite spójniki i zaimki). Dzięki niej porównujemy Biblię z innymi książkami w 100% automatycznie."],
-    en: ["TF-IDF algorithm", "Standard statistical weighting highlighting words distinctive to each passage (ignoring common filler words). Lets us compare the Bible with other works 100% automatically."],
+    pl: ["TF-IDF — analiza ważności słów (prostym językiem)", "Wyobraź sobie, że komputer skreśla pospolite słowa („i”, „jest”, „oraz”), a wzmacnia słowa naprawdę niosące treść (np. „przymierze”, „baranek”, „odkupienie”). Dzięki temu porównuje Biblię z innymi książkami w 100% automatycznie i bez ludzkich uprzedzeń."],
+    en: ["TF-IDF — word-weight analysis (plain English)", "Imagine a computer crossing out filler words ('the', 'and', 'is') and spotlighting meaningful words ('covenant', 'lamb', 'redemption'). That lets us compare the Bible with other books automatically with zero human bias."],
   },
   obsShuffle: {
     pl: ["Współczynnik obs / shuffle", "Stosunek motywów długodystansowych w prawdziwej kolejności tekstu do losowego przetasowania 120 segmentów. Wartość ~0,12 (antologia kontrolna) oznacza osobne, niepowiązane bloki różnych autorów."],
