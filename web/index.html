@@ -45,21 +45,24 @@
       </div>
     </div>
 
-    <nav class="nav-tabs" role="tablist" aria-label="Nawigacja główna">
-      <button class="nav-tab active" data-tab="start" data-i18n="tabStart">Start</button>
-      <button class="nav-tab" data-tab="arc" data-i18n="tabArc">Tęcza</button>
-      <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">66 Ksiąg</button>
-      <button class="nav-tab" data-tab="entities" data-i18n="tabEntities">Motywy</button>
-      <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik (15)</button>
-      <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie</button>
-      <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu</button>
-      <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt</button>
-      <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Ścieżki</button>
-      <button class="nav-tab" data-tab="method" data-i18n="tabMethod">Metodologia</button>
+    <nav class="nav-categories" role="navigation" aria-label="Kategorie główne">
+      <button type="button" class="cat-tab active" data-cat="home" data-i18n="catNavHome">🏠 Start</button>
+      <button type="button" class="cat-tab" data-cat="overview" data-i18n="catNavOverview">1. Cały obraz</button>
+      <button type="button" class="cat-tab" data-cat="evidence" data-i18n="catNavEvidence">2. Badania i dowody</button>
+      <button type="button" class="cat-tab" data-cat="study" data-i18n="catNavStudy">3. Tekst i studium</button>
     </nav>
+
+    <div id="subnavBar" class="subnav-bar hidden" role="tablist" aria-label="Widoki w kategorii">
+      <span id="subnavCrumb" class="subnav-crumb"></span>
+      <div id="subnavTabs" class="subnav-tabs"></div>
+    </div>
   </header>
 
   <main class="container">
+    <div id="returnBar" class="return-bar hidden">
+      <button type="button" id="returnBackBtn" class="return-back-btn"></button>
+      <button type="button" id="returnDismissBtn" class="return-dismiss" title="Ukryj">✕</button>
+    </div>
     <div id="loadingBanner" class="loading-banner">
       <div class="spinner"></div>
       <span data-i18n="loadingData">Ładowanie danych grafu biblijnego, analiz i przekładów...</span>
@@ -680,6 +683,7 @@
         </div>
       </div>
     </section>
+    <div id="tabFlowBar" class="tab-flow-bar hidden"></div>
   </main>
 
   <footer class="footer">

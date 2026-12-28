@@ -6,6 +6,10 @@ const I18N = {
     appTitle: "Biblia — Architektura Słowa",
     appSubtitle: "341 528 powiązań · 85 ksiąg w teście kanonu · 15 wydań",
     tabStart: "Start",
+    catNavHome: "🏠 Start",
+    catNavOverview: "1. Cały obraz",
+    catNavEvidence: "2. Badania i dowody",
+    catNavStudy: "3. Tekst i studium",
     tabArc: "Tęcza",
     tabNetwork: "66 Ksiąg",
     tabEntities: "Motywy",
@@ -181,6 +185,10 @@ const I18N = {
     appTitle: "The Bible — Architecture of the Word",
     appSubtitle: "341,528 links · 85-book canon test · 15 editions",
     tabStart: "Home",
+    catNavHome: "🏠 Home",
+    catNavOverview: "1. Big Picture",
+    catNavEvidence: "2. Evidence & Tests",
+    catNavStudy: "3. Text & Study",
     tabArc: "Arcs",
     tabNetwork: "66 Books",
     tabEntities: "Motifs",
@@ -396,6 +404,7 @@ function writeStorage(key, val) {
 const state = {
   uiLang: "pl",
   activeTab: "start",
+  navOriginStack: [],   // [{ tab, label, scrollY }] for "← Back to ..." return pill
   graph: null,
   comparison: null,
   canonTest: null,
@@ -468,6 +477,7 @@ function applyUiLang() {
   $("verseNoteInput").placeholder = state.uiLang === "pl" ? "Twoja notatka do tego wersetu..." : "Your personal note on this verse...";
 
   if (state.graph) {
+    renderNavChrome();
     renderHome();
     renderHelpModal();
     renderKPIs();
@@ -555,6 +565,7 @@ async function init() {
     setupCanonControls();
     setupAuditControls();
 
+    renderNavChrome();
     renderHome();
     renderHelpModal();
     renderKPIs();
@@ -599,6 +610,22 @@ function handleHashRoute() {
 
 function setupNavigation() {
   $("brandHome").addEventListener("click", () => switchTab("start"));
+  document.querySelectorAll(".cat-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.getAttribute("data-cat");
+      if (cat === "home") switchTab("start");
+      else {
+        const last = CATEGORIES[cat].tabs.includes(state.activeTab) ? state.activeTab : CATEGORIES[cat].tabs[0];
+        switchTab(last);
+      }
+    });
+  });
+  $("returnBackBtn").addEventListener("click", returnToPreviousView);
+  $("returnDismissBtn").addEventListener("click", () => {
+    state.navOriginStack = [];
+    renderReturnBar();
+  });
+  window.addEventListener("hashchange", () => { handleHashRoute(); });
   $("helpBtn").addEventListener("click", openHelpModal);
   $("closeHelpBtn").addEventListener("click", closeHelpModal);
   $("helpModal").addEventListener("click", (e) => { if (e.target.id === "helpModal") closeHelpModal(); });
@@ -631,11 +658,115 @@ function setupNavigation() {
   });
 }
 
-function switchTab(tabName, updateHash = true) {
+const CATEGORIES = {
+  home: { pl: "Start", en: "Home", descPl: "Przegląd całości", descEn: "Overview", tabs: ["start"] },
+  overview: { pl: "1. Cały obraz", en: "1. Big Picture", descPl: "Od lotu ptaka — cała sieć Biblii", descEn: "Bird's-eye view of Scripture's network", tabs: ["arc", "network", "entities"] },
+  evidence: { pl: "2. Badania i dowody", en: "2. Evidence & Tests", descPl: "Porównania, kanon i weryfikacja", descEn: "Benchmarks, canon & robustness", tabs: ["compare", "canon", "method"] },
+  study: { pl: "3. Tekst i studium", en: "3. Text & Study", descPl: "Czytaj w 15 wydaniach i badaj szczegóły", descEn: "Read 15 editions and examine verses", tabs: ["reader", "audit", "hubs"] },
+};
+
+const FLOW_ORDER = ["start", "arc", "network", "entities", "compare", "canon", "method", "reader", "audit", "hubs"];
+
+const TAB_TO_CAT = {};
+Object.entries(CATEGORIES).forEach(([catKey, cat]) => cat.tabs.forEach((tKey) => { TAB_TO_CAT[tKey] = catKey; }));
+
+const TAB_LABELS = {
+  start: "tabStart", arc: "tabArc", network: "tabNetwork", entities: "tabEntities",
+  compare: "tabCompare", canon: "tabCanon", method: "tabMethod",
+  reader: "tabReader", audit: "tabAudit", hubs: "tabHubs",
+};
+
+function renderNavChrome() {
+  const isPl = state.uiLang === "pl";
+  const curCat = TAB_TO_CAT[state.activeTab] || "home";
+
+  document.querySelectorAll(".cat-tab").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-cat") === curCat);
+  });
+
+  const subBar = $("subnavBar");
+  if (curCat === "home") {
+    subBar.classList.add("hidden");
+  } else {
+    const catMeta = CATEGORIES[curCat];
+    subBar.classList.remove("hidden");
+    $("subnavCrumb").textContent = `${isPl ? catMeta.pl : catMeta.en}  ›`;
+    $("subnavTabs").innerHTML = catMeta.tabs.map((tk) => `
+      <button type="button" class="subnav-tab ${tk === state.activeTab ? "active" : ""}" onclick="switchTab('${tk}')">
+        ${t(TAB_LABELS[tk])}
+      </button>`).join("");
+  }
+
+  renderReturnBar();
+  renderFlowBar();
+}
+
+function renderReturnBar() {
+  const bar = $("returnBar");
+  if (!bar) return;
+  if (state.navOriginStack.length === 0) {
+    bar.classList.add("hidden");
+    return;
+  }
+  const top = state.navOriginStack[state.navOriginStack.length - 1];
+  const isPl = state.uiLang === "pl";
+  bar.classList.remove("hidden");
+  $("returnBackBtn").textContent = isPl ? `← Wróć do: ${top.label}` : `← Back to: ${top.label}`;
+}
+
+function returnToPreviousView() {
+  const prev = state.navOriginStack.pop();
+  if (!prev) return;
+  switchTab(prev.tab, true, false);
+  setTimeout(() => window.scrollTo({ top: prev.scrollY || 0, behavior: "smooth" }), 40);
+}
+
+function renderFlowBar() {
+  const bar = $("tabFlowBar");
+  if (!bar) return;
+  const idx = FLOW_ORDER.indexOf(state.activeTab);
+  if (state.activeTab === "start" || idx === -1) {
+    bar.classList.add("hidden");
+    return;
+  }
+  const isPl = state.uiLang === "pl";
+  const prevKey = idx > 0 ? FLOW_ORDER[idx - 1] : null;
+  const nextKey = idx < FLOW_ORDER.length - 1 ? FLOW_ORDER[idx + 1] : null;
+  const catLabel = (tk) => {
+    const ck = TAB_TO_CAT[tk];
+    return isPl ? CATEGORIES[ck].pl : CATEGORIES[ck].en;
+  };
+  bar.classList.remove("hidden");
+  bar.innerHTML = `
+    ${prevKey ? `<button type="button" class="flow-btn prev" onclick="switchTab('${prevKey}')">
+      <small>← ${isPl ? "Poprzedni krok" : "Previous"} · ${catLabel(prevKey)}</small>
+      <strong>${t(TAB_LABELS[prevKey])}</strong>
+    </button>` : `<div></div>`}
+    ${nextKey ? `<button type="button" class="flow-btn next" onclick="switchTab('${nextKey}')">
+      <small>${isPl ? "Następny krok" : "Next"} · ${catLabel(nextKey)} →</small>
+      <strong>${t(TAB_LABELS[nextKey])}</strong>
+    </button>` : `<button type="button" class="flow-btn next" onclick="switchTab('start')">
+      <small>${isPl ? "Zakończono trasę" : "End of tour"} →</small>
+      <strong>${isPl ? "🏠 Wróć na Start" : "🏠 Back to Home"}</strong>
+    </button>`}
+  `;
+}
+
+function switchTab(tabName, updateHash = true, clearOrigin = true) {
+  if (clearOrigin && tabName !== state.activeTab) {
+    state.navOriginStack = [];
+  }
   state.activeTab = tabName;
-  document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === tabName));
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
-  if (updateHash) history.replaceState(null, "", tabName === "reader" ? `#reader/${state.readerBook}/${state.readerChap}/${state.readerSelectedVerse}` : `#${tabName}`);
+  renderNavChrome();
+
+  if (updateHash) {
+    const targetHash = tabName === "reader"
+      ? `#reader/${state.readerBook}/${state.readerChap}/${state.readerSelectedVerse}`
+      : `#${tabName}`;
+    if (window.location.hash !== targetHash) history.pushState(null, "", targetHash);
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
 
   if (tabName === "arc") setTimeout(drawArcDiagram, 20);
   if (tabName === "network") setTimeout(() => { drawNetworkView(); renderNetworkSidebar(state.netSelectedBook); }, 20);
@@ -644,7 +775,11 @@ function switchTab(tabName, updateHash = true) {
 }
 
 async function jumpToReader(bIdx, chap = 1, verse = 1, pushTrail = true) {
-  if (pushTrail && state.activeTab === "reader") {
+  if (state.activeTab !== "reader") {
+    const originTab = state.activeTab;
+    const originLabel = `${t(TAB_LABELS[originTab])} (${bookName(bIdx)} ${chap}:${verse})`;
+    state.navOriginStack.push({ tab: originTab, label: originLabel, scrollY: window.scrollY });
+  } else if (pushTrail) {
     const prev = [state.readerBook, state.readerChap, state.readerSelectedVerse];
     if (prev[0] !== bIdx || prev[1] !== chap || prev[2] !== verse) {
       state.readerTrail = [...state.readerTrail.slice(-5), prev];
@@ -655,8 +790,9 @@ async function jumpToReader(bIdx, chap = 1, verse = 1, pushTrail = true) {
   state.readerSelectedVerse = verse;
   $("readerBook").value = String(bIdx);
   populateChapterDropdown(bIdx, chap);
-  switchTab("reader", false);
-  history.replaceState(null, "", `#reader/${bIdx}/${chap}/${verse}`);
+  switchTab("reader", false, false);
+  const newHash = `#reader/${bIdx}/${chap}/${verse}`;
+  if (window.location.hash !== newHash) history.pushState(null, "", newHash);
   await renderReaderChapter();
   await selectVerseInReader(verse, false);
   const el = document.querySelector(`.verse-row[data-verse="${verse}"]`);
@@ -2244,25 +2380,53 @@ function closeHelpModal() { $("helpModal").classList.add("hidden"); }
 
 function renderHome() {
   const isPl = state.uiLang === "pl";
-  const modules = [
-    { tab: "arc", icon: "🌈", badge: "1 189", tPl: "Tęcza i Oś czasu", tEn: "Arcs & Timeline", dPl: "Zobacz wszystkie połączenia między rozdziałami oraz łuki proroctw w czasie.", dEn: "See every chapter link and watch prophecies leap across centuries." },
-    { tab: "network", icon: "🕸️", badge: "66×66", tPl: "Graf 66 Ksiąg", tEn: "66-Book Graph", dPl: "Kołowa sieć i macierz ciepła powiązań między każdą parą ksiąg.", dEn: "Circular network and heatmap matrix across every pair of books." },
-    { tab: "entities", icon: "🧭", badge: "42", tPl: "Postacie i Motywy", tEn: "People & Motifs", dPl: "Dokładne zliczenia kluczowych pojęć (Bóg, Przymierze, Baranek, Łaska…).", dEn: "Exact counts for 42 key people, places, and theological themes." },
-    { tab: "reader", icon: "📖", badge: "15", tPl: "Czytnik Wielojęzyczny", tEn: "Multilingual Reader", dPl: "Czytaj do 3 przekładów naraz (w tym hebrajski i grecki), z odsyłaczami i notatkami.", dEn: "Read up to 3 editions side-by-side (incl. Hebrew & Greek) with cross-refs." },
-    { tab: "compare", icon: "📊", badge: "7", tPl: "Porównanie z książkami", tEn: "Book Comparison", dPl: "Biblia vs. Szekspir, Tołstoj, Homer, Koran, Dante i antologia kontrolna.", dEn: "Bible vs. Shakespeare, Tolstoy, Homer, Quran, Dante & a control anthology." },
-    { tab: "canon", icon: "🧪", badge: "85", tPl: "Test Kanonu", tEn: "Canon Test", dPl: "Co się dzieje, gdy dodamy apokryfy gnostyckie i pisma Ojców Apostolskich.", dEn: "What happens when Gnostic apocrypha and Apostolic Fathers are injected." },
-    { tab: "audit", icon: "🔍", badge: "18", tPl: "Audyt Przekładów", tEn: "Translation Audit", dPl: "Oryginał vs. UBG/YLT/KJV vs. NWT — uczciwie oznaczone różnice i spory.", dEn: "Original vs. UBG/YLT/KJV vs. NWT with transparent scholarly verdicts." },
-    { tab: "hubs", icon: "✨", badge: "29", tPl: "Ścieżki i Węzły", tEn: "Paths & Hubs", dPl: "5 krótkich ścieżek nauki oraz najsilniejsze mosty ST ↔ NT.", dEn: "5 guided study paths plus the strongest OT ↔ NT bridges." },
-    { tab: "method", icon: "📐", badge: "σ", tPl: "Metodologia", tEn: "Methodology", dPl: "Modele losowe, Louvain, test bez paraleli i kontrola długości tekstu.", dEn: "Null models, Louvain communities, parallel-free & length-controlled tests." },
+  const groups = [
+    {
+      titlePl: "1. Cały obraz", titleEn: "1. The Big Picture",
+      subPl: "Zacznij tutaj — zobacz strukturę całej Biblii z lotu ptaka.", subEn: "Start here — see Scripture's whole network at a glance.",
+      items: [
+        { tab: "arc", icon: "🌈", badge: "1 189", tPl: "Tęcza i Oś czasu", tEn: "Arcs & Timeline", dPl: "Połączenia między rozdziałami oraz łuki proroctw w czasie.", dEn: "Chapter links and prophecies leaping across centuries." },
+        { tab: "network", icon: "🕸️", badge: "66×66", tPl: "Graf 66 Ksiąg", tEn: "66-Book Graph", dPl: "Kołowa sieć i macierz ciepła między każdą parą ksiąg.", dEn: "Circular network and heatmap matrix for every pair of books." },
+        { tab: "entities", icon: "🧭", badge: "42", tPl: "Postacie i Motywy", tEn: "People & Motifs", dPl: "Dokładne zliczenia kluczowych pojęć (Bóg, Przymierze, Baranek, Łaska…).", dEn: "Exact counts for 42 key people, places, and themes." },
+      ],
+    },
+    {
+      titlePl: "2. Badania i dowody", titleEn: "2. Evidence & Tests",
+      subPl: "Sprawdź porównanie z innymi książkami, test kanonu i modele losowe.", subEn: "Check literary benchmarks, canon testing, and null models.",
+      items: [
+        { tab: "compare", icon: "📊", badge: "7", tPl: "Porównanie z książkami", tEn: "Book Comparison", dPl: "Biblia vs. Szekspir, Tołstoj, Homer, Koran, Dante i kontrola.", dEn: "Bible vs. Shakespeare, Tolstoy, Homer, Quran, Dante & control." },
+        { tab: "canon", icon: "🧪", badge: "85", tPl: "Test Kanonu", tEn: "Canon Test", dPl: "Co się dzieje po dodaniu apokryfów gnostyckich i Ojców Apostolskich.", dEn: "What happens when Gnostic apocrypha & Apostolic Fathers are added." },
+        { tab: "method", icon: "📐", badge: "σ", tPl: "Metodologia", tEn: "Methodology", dPl: "Modele losowe, Louvain, test bez paraleli i kontrola długości.", dEn: "Null models, Louvain, parallel-free & length-controlled tests." },
+      ],
+    },
+    {
+      titlePl: "3. Tekst i studium", titleEn: "3. Text & Study",
+      subPl: "Wejdź w sam tekst — czytaj w 15 wydaniach, porównuj i notuj.", subEn: "Dive into the text — read 15 editions, audit translations & take notes.",
+      items: [
+        { tab: "reader", icon: "📖", badge: "15", tPl: "Czytnik Wielojęzyczny", tEn: "Multilingual Reader", dPl: "Do 3 przekładów naraz (w tym hebrajski i grecki), odsyłacze i notatki.", dEn: "Up to 3 editions side-by-side (incl. Hebrew & Greek) with cross-refs." },
+        { tab: "audit", icon: "🔍", badge: "18", tPl: "Audyt Przekładów", tEn: "Translation Audit", dPl: "Oryginał vs. UBG/YLT/KJV vs. NWT — z uczciwymi ocenami sporów.", dEn: "Original vs. UBG/YLT/KJV vs. NWT with transparent verdicts." },
+        { tab: "hubs", icon: "✨", badge: "29", tPl: "Ścieżki i Węzły", tEn: "Paths & Hubs", dPl: "5 krótkich ścieżek nauki oraz najsilniejsze mosty ST ↔ NT.", dEn: "5 guided study paths plus strongest OT ↔ NT bridges." },
+      ],
+    },
   ];
 
-  $("homeModulesGrid").innerHTML = modules.map((m) => `
-    <div class="module-card" onclick="switchTab('${m.tab}')">
-      <div class="module-card-top">
-        <span class="module-card-title">${m.icon} ${isPl ? m.tPl : m.tEn}</span>
-        <span class="badge">${m.badge}</span>
+  $("homeModulesGrid").className = "";
+  $("homeModulesGrid").innerHTML = groups.map((g) => `
+    <div class="mod-group-block">
+      <div class="mod-group-header">
+        <h4>${isPl ? g.titlePl : g.titleEn}</h4>
+        <span>${isPl ? g.subPl : g.subEn}</span>
       </div>
-      <p>${isPl ? m.dPl : m.dEn}</p>
+      <div class="modules-grid" style="margin-bottom:0">
+        ${g.items.map((m) => `
+          <div class="module-card" onclick="switchTab('${m.tab}')">
+            <div class="module-card-top">
+              <span class="module-card-title">${m.icon} ${isPl ? m.tPl : m.tEn}</span>
+              <span class="badge">${m.badge}</span>
+            </div>
+            <p>${isPl ? m.dPl : m.dEn}</p>
+          </div>`).join("")}
+      </div>
     </div>`).join("");
 
   const chain = [
