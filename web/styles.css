@@ -11,11 +11,16 @@
   --blue: #5b9cf6;
   --purple: #a855f7;
   --emerald: #34d399;
-  --text: #eef2f8;
-  --text-muted: #94a3b8;
+  --text: #f1f5f9;
+  --text-muted: #a3b2c6;
+  --font-brand: 'Cinzel', Georgia, serif;
+  --font-heading: 'Lora', Georgia, serif;
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-scripture: 'Literata', 'Noto Serif', Georgia, serif;
+  --font-hebrew: 'Frank Ruhl Libre', 'SBL Hebrew', 'Times New Roman', serif;
   --radius: 14px;
   --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-  --reader-font-size: 0.98rem;
+  --reader-font-size: 1.04rem;
 }
 
 * {
@@ -25,11 +30,15 @@
 }
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-ui);
+  font-size: 15px;
   background: radial-gradient(circle at top center, #141e36 0%, var(--bg) 55%);
   color: var(--text);
   min-height: 100vh;
-  line-height: 1.55;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* Custom Dark Scrollbars (Chromium + Firefox) */
@@ -85,11 +94,11 @@ body {
 }
 
 .brand h1 {
-  font-family: 'Cinzel', serif;
-  font-size: 1.08rem;
-  letter-spacing: 0.025em;
+  font-family: var(--font-brand);
+  font-size: 1.06rem;
+  letter-spacing: 0.03em;
   color: var(--gold);
-  line-height: 1.2;
+  line-height: 1.22;
 }
 
 .subtitle {
@@ -149,19 +158,22 @@ body {
   margin-bottom: 14px;
 }
 .hero-title {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.015em;
   color: #f8fafc;
   line-height: 1.18;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
   max-width: 720px;
 }
 .hero-lead {
-  font-size: 1.04rem;
-  color: #cbd5e1;
-  max-width: 660px;
-  line-height: 1.6;
-  margin-bottom: 22px;
+  font-family: var(--font-scripture);
+  font-size: 1.08rem;
+  color: #d6e0ee;
+  max-width: 65ch;
+  line-height: 1.68;
+  margin-bottom: 24px;
 }
 .hero-cta-row {
   display: flex;
@@ -183,8 +195,9 @@ body {
 }
 .hero-stat strong {
   display: block;
-  font-family: 'Cinzel', serif;
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.28rem, 2.1vw, 1.65rem);
   color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
@@ -280,11 +293,11 @@ body {
 .takeaway-card.is-pos { border-color: rgba(52, 211, 153, 0.42); background: rgba(16, 185, 129, 0.06); }
 .takeaway-card.is-info { border-color: rgba(56, 189, 248, 0.42); background: rgba(56, 189, 248, 0.06); }
 .takeaway-metric {
-  font-family: 'Cinzel', serif;
-  font-size: 1.32rem;
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
   font-weight: 700;
   color: var(--gold);
-  line-height: 1.2;
+  line-height: 1.22;
   font-variant-numeric: tabular-nums;
 }
 .takeaway-card.is-neg .takeaway-metric { color: #fca5a5; }
@@ -540,8 +553,9 @@ body {
   margin-bottom: 10px;
 }
 .mod-group-header h4 {
-  font-family: 'Cinzel', serif;
-  font-size: 0.96rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.04rem;
   color: var(--gold);
 }
 .mod-group-header span {
@@ -637,9 +651,24 @@ body {
   margin-bottom: 14px;
 }
 
-h2 { font-family: 'Cinzel', serif; font-size: 1.2rem; color: var(--gold); margin-bottom: 4px; }
-h3 { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold); margin-bottom: 8px; }
-.muted { color: var(--text-muted); font-size: 0.86rem; }
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.38rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.35;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.muted { color: var(--text-muted); font-size: 0.89rem; line-height: 1.55; }
 
 .mini-section-title {
   font-size: 0.72rem;
@@ -669,8 +698,8 @@ h3 { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold); margin-b
   min-width: 0;
 }
 .kpi-value {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(1.18rem, 1.8vw, 1.55rem);
+  font-family: var(--font-heading);
+  font-size: clamp(1.24rem, 1.9vw, 1.62rem);
   font-weight: 700;
   color: var(--gold);
   line-height: 1.2;
@@ -912,9 +941,21 @@ canvas { display: block; width: 100%; height: 100%; }
 .verse-row.selected { background: rgba(232, 184, 109, 0.1); border-color: var(--gold); }
 
 .verse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-.verse-col { font-family: 'Noto Serif', Georgia, serif; font-size: var(--reader-font-size); line-height: 1.65; }
-.verse-col.rtl { direction: rtl; text-align: right; font-size: calc(var(--reader-font-size) + 0.16rem); }
-.verse-num { display: inline-block; font-family: 'Inter', sans-serif; font-size: 0.72rem; font-weight: 700; color: var(--gold); margin-right: 6px; vertical-align: top; }
+.verse-col {
+  font-family: var(--font-scripture);
+  font-size: var(--reader-font-size);
+  line-height: 1.76;
+  letter-spacing: 0.004em;
+  color: #eef2f7;
+}
+.verse-col.rtl {
+  font-family: var(--font-hebrew);
+  direction: rtl;
+  text-align: right;
+  font-size: calc(var(--reader-font-size) + 0.28rem);
+  line-height: 1.9;
+}
+.verse-num { display: inline-block; font-family: var(--font-ui); font-size: 0.72rem; font-weight: 700; color: var(--gold); margin-right: 7px; vertical-align: 0.25em; }
 .verse-lang-tag { display: block; font-family: 'Inter', sans-serif; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 2px; }
 .verse-xref-pill { float: right; font-family: 'Inter', sans-serif; font-size: 0.69rem; color: var(--blue); background: rgba(91, 156, 246, 0.12); padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
 .verse-bm-star { float: right; color: var(--gold); font-size: 0.85rem; margin-left: 4px; }
@@ -961,7 +1002,7 @@ mark { background: rgba(232, 184, 109, 0.35); color: #fff; border-radius: 3px; p
 .xref-item:hover { border-color: var(--gold); background: var(--bg-card-hover); }
 .xref-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-size: 0.8rem; }
 .xref-item-top strong { color: var(--gold); }
-.xref-item-text { font-family: 'Noto Serif', serif; font-size: 0.83rem; color: #dbe4f0; line-height: 1.5; }
+.xref-item-text { font-family: var(--font-scripture); font-size: 0.88rem; color: #e2e8f0; line-height: 1.62; }
 .tag-ot { color: #f59e0b; font-size: 0.71rem; font-weight: 600; }
 .tag-nt { color: #38bdf8; font-size: 0.71rem; font-weight: 600; }
 
@@ -1022,7 +1063,7 @@ mark { background: rgba(232, 184, 109, 0.35); color: #fff; border-radius: 3px; p
 .audit-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 15px 17px; }
 .audit-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 11px; }
 .audit-compare-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 11px; margin-bottom: 11px; }
-.audit-box { background: rgba(9, 13, 22, 0.65); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: 'Noto Serif', serif; font-size: 0.87rem; line-height: 1.55; }
+.audit-box { background: rgba(9, 13, 22, 0.65); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; font-family: var(--font-scripture); font-size: 0.92rem; line-height: 1.66; }
 .audit-box.is-orig { border-color: rgba(232, 184, 109, 0.45); }
 .audit-box.is-nwt { border-color: rgba(239, 68, 68, 0.42); background: rgba(239, 68, 68, 0.05); }
 .audit-box.is-context { border-color: rgba(56, 189, 248, 0.42); background: rgba(56, 189, 248, 0.05); }
@@ -1051,7 +1092,7 @@ mark { background: rgba(232, 184, 109, 0.35); color: #fff; border-radius: 3px; p
 .hub-card:hover { border-color: var(--gold); background: var(--bg-card-hover); }
 .hub-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
 .hub-ref { font-weight: 600; color: var(--gold); font-size: 0.9rem; }
-.hub-verse-preview { font-family: 'Noto Serif', serif; font-size: 0.83rem; color: #cbd5e1; line-height: 1.45; }
+.hub-verse-preview { font-family: var(--font-scripture); font-size: 0.88rem; color: #d6e0ee; line-height: 1.58; }
 
 /* Footer & Toast */
 .footer { text-align: center; padding: 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.79rem; }
