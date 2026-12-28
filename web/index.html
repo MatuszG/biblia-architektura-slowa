@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Biblia — Graf Powiązań, Analiza i Czytnik Wielojęzyczny</title>
+  <title>Biblia — Architektura Słowa | Graf Powiązań, Analiza i 15 Wydań</title>
+  <meta name="description" content="Interaktywna analiza grafowa całej Biblii (341 528 powiązań), porównanie z literaturą światową, test kanonu na 85 księgach, audyt przekładów i czytnik w 15 wydaniach językowych." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
@@ -11,54 +12,60 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">✦</div>
-      <div>
-        <h1 data-i18n="appTitle">Biblia — Architektura Słowa</h1>
-        <p class="subtitle" data-i18n="appSubtitle">Graf 341 528 powiązań · Analiza porównawcza · 15 wydań językowych</p>
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" title="Strona główna">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h1 data-i18n="appTitle">Biblia — Architektura Słowa</h1>
+          <p class="subtitle" data-i18n="appSubtitle">341 528 powiązań · 85 ksiąg w teście kanonu · 15 wydań</p>
+        </div>
       </div>
-    </div>
 
-    <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="arc" data-i18n="tabArc">Tęcza Powiązań</button>
-      <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">Graf 66 Ksiąg</button>
-      <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik Wielojęzyczny</button>
-      <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie z Książkami</button>
-      <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu (Apokryfy)</button>
-      <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt Przekładów</button>
-      <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Proroctwa i Węzły</button>
-    </nav>
+      <nav class="nav-tabs" role="tablist" aria-label="Nawigacja główna">
+        <button class="nav-tab active" data-tab="arc" data-i18n="tabArc">Tęcza Powiązań</button>
+        <button class="nav-tab" data-tab="network" data-i18n="tabNetwork">Graf 66 Ksiąg</button>
+        <button class="nav-tab" data-tab="entities" data-i18n="tabEntities">Postacie i Motywy</button>
+        <button class="nav-tab" data-tab="reader" data-i18n="tabReader">Czytnik (15)</button>
+        <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Porównanie</button>
+        <button class="nav-tab" data-tab="canon" data-i18n="tabCanon">Test Kanonu</button>
+        <button class="nav-tab" data-tab="audit" data-i18n="tabAudit">Audyt Przekładów</button>
+        <button class="nav-tab" data-tab="hubs" data-i18n="tabHubs">Ścieżki i Węzły</button>
+      </nav>
 
-    <div class="header-actions">
-      <button id="uiLangToggle" class="lang-pill" title="Zmień język interfejsu / Switch UI language">PL / EN</button>
+      <div class="header-actions">
+        <button id="uiLangToggle" class="lang-pill" title="Zmień język interfejsu / Switch UI language">PL → EN</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Loading Banner -->
     <div id="loadingBanner" class="loading-banner">
       <div class="spinner"></div>
-      <span data-i18n="loadingData">Ładowanie danych grafu biblijnego i analiz...</span>
+      <span data-i18n="loadingData">Ładowanie danych grafu biblijnego, analiz i przekładów...</span>
     </div>
 
-    <!-- ==================== TAB 1: ARC DIAGRAM ==================== -->
+    <!-- ==================== TAB 1: ARC DIAGRAM & TIMELINE ==================== -->
     <section id="tab-arc" class="tab-panel active">
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 data-i18n="arcTitle">Tęcza Powiązań Biblijnych (1 189 rozdziałów)</h2>
-            <p class="muted" data-i18n="arcDesc">
-              Każdy łuk łączy dwa rozdziały posiadające wzajemne odsyłacze (cytaty, aluzje, proroctwa). Kolor łuku odpowiada odległości między księgami. Kliknij dowolną księgę na dole, aby odizolować jej sieć powiązań lub przejść do tekstu.
+            <h2 id="arcHeading" data-i18n="arcTitle">Tęcza Powiązań Biblijnych (1 189 rozdziałów)</h2>
+            <p class="muted" id="arcDescText" data-i18n="arcDesc">
+              Każdy łuk łączy dwa rozdziały posiadające wzajemne odsyłacze (cytaty, aluzje, proroctwa). Przełącz na „Oś czasu”, aby zobaczyć skoki proroctw przez 1 500 lat historii.
             </p>
           </div>
           <div class="controls-row">
+            <div class="segmented" role="group">
+              <button class="seg-btn active" id="arcModeCanon" data-i18n="modeCanon">Układ kanoniczny</button>
+              <button class="seg-btn" id="arcModeTimeline" data-i18n="modeTimeline">Oś czasu (~1800 p.n.e.–95 n.e.)</button>
+            </div>
             <label class="control">
               <span data-i18n="filterTestament">Zakres:</span>
               <select id="arcFilter">
                 <option value="all" data-i18n="optAll">Wszystkie powiązania</option>
-                <option value="ot_nt" data-i18n="optOtNt">Tylko Stary ↔ Nowy Testament</option>
+                <option value="ot_nt" data-i18n="optOtNt">Tylko ST ↔ NT</option>
                 <option value="ot" data-i18n="optOt">Tylko Stary Testament</option>
                 <option value="nt" data-i18n="optNt">Tylko Nowy Testament</option>
               </select>
@@ -94,7 +101,7 @@
         <div class="card">
           <h3 data-i18n="topoTitle">Topologia sieci („Efekt Małego Świata”)</h3>
           <p class="muted" data-i18n="topoDesc">
-            Analiza teorii grafów dla 1 189 rozdziałów pokazuje, że Biblia tworzy niezwykle zwartą sieć — średnia odległość między dowolnymi dwoma rozdziałami wynosi zaledwie <strong>1,80 kroku</strong> (maksymalna średnica grafu to 3).
+            Analiza teorii grafów dla 1 189 rozdziałów pokazuje, że Biblia tworzy niezwykle zwartą sieć — średnia odległość między dowolnymi dwoma rozdziałami wynosi zaledwie 1,80 kroku (maksymalna średnica grafu to 3).
           </p>
           <div id="topoStats" class="mini-stats"></div>
         </div>
@@ -107,7 +114,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: 66-BOOK NETWORK ==================== -->
+    <!-- ==================== TAB 2: 66-BOOK NETWORK & MATRIX ==================== -->
     <section id="tab-network" class="tab-panel">
       <div class="network-layout">
         <div class="card network-canvas-card">
@@ -115,13 +122,19 @@
             <div>
               <h2 data-i18n="netTitle">Graf Powiązań 66 Ksiąg Biblii</h2>
               <p class="muted" data-i18n="netDesc">
-                Węzły ułożone chronologicznie/kanonicznie w okręgu według kategorii. Grubość linii oznacza liczbę odsyłaczy między księgami. Kliknij księgę, aby zbadać jej połączenia przez stulecia.
+                Przełączaj między grafem kołowym a macierzą ciepła 66×66. Kliknij dowolną księgę, aby zbadać jej połączenia przez stulecia.
               </p>
             </div>
-            <label class="control">
-              <span data-i18n="edgeThresh">Próg krawędzi: <strong id="netThreshVal">150</strong></span>
-              <input type="range" id="netThreshSlider" min="20" max="600" step="10" value="150" />
-            </label>
+            <div class="controls-row">
+              <div class="segmented" role="group">
+                <button class="seg-btn active" id="netModeCircle" data-i18n="modeCircle">Graf kołowy</button>
+                <button class="seg-btn" id="netModeMatrix" data-i18n="modeMatrix">Macierz 66×66</button>
+              </div>
+              <label class="control" id="netThreshControl">
+                <span data-i18n="edgeThresh">Próg: <strong id="netThreshVal">150</strong></span>
+                <input type="range" id="netThreshSlider" min="20" max="600" step="10" value="150" />
+              </label>
+            </div>
           </div>
           <div class="canvas-wrap network-wrap">
             <canvas id="networkCanvas"></canvas>
@@ -137,35 +150,109 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: MULTILINGUAL READER ==================== -->
+    <!-- ==================== TAB 3: ENTITIES & MOTIFS KNOWLEDGE GRAPH ==================== -->
+    <section id="tab-entities" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="entTitle">Graf Wiedzy: Postacie, Miejsca i Motywy Teologiczne</h2>
+            <p class="muted" data-i18n="entDesc">
+              Dokładne zliczenia z całego tekstu KJV (31 102 wersetów): 42 kluczowe pojęcia połączone według współwystępowania w tych samych wersetach. Kliknij dowolny węzeł, aby zobaczyć jego rozkład w 66 księgach i przejść wprost do tekstu.
+            </p>
+          </div>
+          <div class="chip-row" id="entityCategoryChips">
+            <button class="chip active" data-cat="all" data-i18n="catAll">Wszystkie (42)</button>
+            <button class="chip" data-cat="person" data-i18n="catPerson">Postacie</button>
+            <button class="chip" data-cat="place" data-i18n="catPlace">Miejsca</button>
+            <button class="chip" data-cat="theme" data-i18n="catTheme">Motywy teologiczne</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="network-layout">
+        <div class="card">
+          <div class="canvas-wrap network-wrap">
+            <canvas id="entityCanvas"></canvas>
+            <div id="entityTooltip" class="tooltip hidden"></div>
+          </div>
+          <div class="arc-legend">
+            <span><i class="dot" style="background:#f59e0b"></i> <span data-i18n="catPerson">Postacie</span></span>
+            <span><i class="dot" style="background:#10b981"></i> <span data-i18n="catPlace">Miejsca</span></span>
+            <span><i class="dot" style="background:#38bdf8"></i> <span data-i18n="catTheme">Motywy teologiczne</span></span>
+          </div>
+        </div>
+
+        <aside class="card network-sidebar">
+          <h3 id="entSelectedTitle">—</h3>
+          <div id="entSelectedMeta" class="muted"></div>
+          <div class="mini-section-title" data-i18n="entBookDist">Rozkład występowania (66 ksiąg)</div>
+          <canvas id="entSparkCanvas" width="300" height="72" class="spark-canvas"></canvas>
+          <div class="mini-section-title" data-i18n="entTopBooks">Najczęstsze księgi</div>
+          <div id="entTopBooks" class="chip-row"></div>
+          <div class="mini-section-title" data-i18n="entCooccur">Współwystępuje z</div>
+          <div id="entCoList" class="conn-list" style="max-height:220px"></div>
+          <div class="mini-section-title" data-i18n="entSamples">Przykładowe wersety</div>
+          <div id="entSamples" class="chip-row"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MULTILINGUAL READER ==================== -->
     <section id="tab-reader" class="tab-panel">
       <div class="card reader-toolbar">
         <div class="reader-nav-group">
           <select id="readerBook"></select>
           <select id="readerChapter"></select>
-          <button id="prevChapBtn" class="btn-icon" title="Poprzedni rozdział">◀</button>
-          <button id="nextChapBtn" class="btn-icon" title="Następny rozdział">▶</button>
+          <button id="prevChapBtn" class="btn-icon" title="Poprzedni rozdział (←)">◀</button>
+          <button id="nextChapBtn" class="btn-icon" title="Następny rozdział (→)">▶</button>
+          <button id="fontDecBtn" class="btn-icon" title="Zmniejsz czcionkę">A−</button>
+          <button id="fontIncBtn" class="btn-icon" title="Powiększ czcionkę">A+</button>
         </div>
 
         <div class="reader-lang-group">
           <label class="control">
-            <span data-i18n="langPrimary">Język 1:</span>
+            <span data-i18n="langPrimary">1:</span>
             <select id="langPrimary"></select>
           </label>
           <label class="control">
-            <span data-i18n="langSecondary">Język 2 (równolegle):</span>
+            <span data-i18n="langSecondary">2:</span>
             <select id="langSecondary"></select>
           </label>
           <label class="control">
-            <span data-i18n="langTertiary">Język 3 (opcjonalnie):</span>
+            <span data-i18n="langTertiary">3:</span>
             <select id="langTertiary"></select>
+          </label>
+          <label class="control diff-toggle" title="Podświetl różnice słowne między Językiem 1 i 2 (np. KJV vs YLT)">
+            <input type="checkbox" id="diffModeToggle" />
+            <span data-i18n="diffToggle">Podświetl różnice</span>
           </label>
         </div>
 
         <div class="reader-search-group">
-          <input type="search" id="bibleSearchInput" placeholder="Szukaj w Biblii (np. miłość, pasterz)..." />
+          <select id="searchScopeSelect" aria-label="Zakres wyszukiwania">
+            <option value="all" data-i18n="scopeAll">Cała Biblia</option>
+            <option value="ot" data-i18n="scopeOt">ST</option>
+            <option value="nt" data-i18n="scopeNt">NT</option>
+          </select>
+          <input type="search" id="bibleSearchInput" placeholder="Szukaj (np. miłość, pasterz)..." />
           <button id="bibleSearchBtn" class="btn-primary" data-i18n="btnSearch">Szukaj</button>
+          <button id="toggleNotesDrawerBtn" class="btn-ghost" title="Moje zakładki i notatki">★ <span id="bmCountBadge">0</span></button>
         </div>
+      </div>
+
+      <!-- Bookmarks & Notes Drawer -->
+      <div id="notesDrawer" class="card hidden">
+        <div class="card-header">
+          <div>
+            <h3 data-i18n="notesDrawerTitle">Twoje zakładki i notatki ze studium</h3>
+            <p class="muted" data-i18n="notesDrawerDesc">Zapisywane lokalnie w Twojej przeglądarce — możesz je w każdej chwili wyeksportować do pliku Markdown.</p>
+          </div>
+          <div class="controls-row">
+            <button id="exportNotesBtn" class="btn-primary" data-i18n="btnExportNotes">Eksportuj (.md)</button>
+            <button id="closeNotesBtn" class="btn-ghost">✕</button>
+          </div>
+        </div>
+        <div id="bookmarksList" class="search-results-list"></div>
       </div>
 
       <div id="searchResultsBox" class="card hidden">
@@ -183,7 +270,7 @@
             <span id="readerMetaBadge" class="badge"></span>
           </div>
           <p class="muted reader-hint" data-i18n="readerHint">
-            Kliknij dowolny werset, aby po prawej stronie zobaczyć wszystkie jego biblijne powiązania z ponad 341 tys. odsyłaczy.
+            Kliknij werset, aby zbadać jego odsyłacze po prawej, zapisać zakładkę, notatkę lub skopiować link. Skróty klawiszowe: ← / → przełączają rozdziały.
           </p>
           <div id="versesContainer" class="verses-container"></div>
         </article>
@@ -193,20 +280,35 @@
             <h3 id="xrefTitle" data-i18n="xrefTitle">Odsyłacze wersetu</h3>
             <span id="xrefCountBadge" class="badge">0</span>
           </div>
+
+          <div id="trailBar" class="trail-bar hidden"></div>
+
           <div id="xrefSelectedVerse" class="xref-selected-box muted" data-i18n="xrefPrompt">
             Kliknij werset po lewej stronie, aby zbadać jego powiązania w całej Biblii.
           </div>
+
+          <div class="verse-actions-row">
+            <button id="copyVerseBtn" class="btn-ghost btn-sm" data-i18n="btnCopyVerse">Kopiuj werset</button>
+            <button id="shareVerseBtn" class="btn-ghost btn-sm" data-i18n="btnShareLink">Kopiuj link</button>
+            <button id="bookmarkVerseBtn" class="btn-ghost btn-sm" data-i18n="btnBookmark">☆ Zakładka</button>
+          </div>
+
+          <div class="note-editor">
+            <textarea id="verseNoteInput" rows="2" placeholder="Twoja notatka do tego wersetu..."></textarea>
+            <button id="saveNoteBtn" class="btn-primary btn-sm" data-i18n="btnSaveNote">Zapisz notatkę</button>
+          </div>
+
           <div id="xrefList" class="xref-list"></div>
         </aside>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: LITERATURE COMPARISON ==================== -->
+    <!-- ==================== TAB 5: LITERATURE COMPARISON ==================== -->
     <section id="tab-compare" class="tab-panel">
       <div class="card">
         <h2 data-i18n="compTitle">Obiektywne porównanie algorytmiczne: Biblia a literatura światowa</h2>
         <p class="muted" data-i18n="compIntro">
-          Aby porównanie było w 100% uczciwe (bez używania ręcznych odsyłaczy biblistów), <strong>każde dzieło zostało podzielone na dokładnie 120 równych segmentów</strong> i przepuszczone przez ten sam algorytm TF-IDF (unigramy + bigramy, analiza grafu semantycznego oraz rzadkich powracających motywów na dystansie ≥ 25% długości tekstu).
+          Aby porównanie było w 100% uczciwe (bez używania ręcznych odsyłaczy biblistów), każde dzieło zostało podzielone na dokładnie 120 równych segmentów i przepuszczone przez ten sam algorytm TF-IDF (unigramy + bigramy, analiza grafu semantycznego oraz rzadkich powracających motywów na dystansie ≥ 25% długości tekstu).
         </p>
 
         <div class="comp-highlight-box" id="compHighlight"></div>
@@ -253,12 +355,12 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: CANON TEST (APOCRYPHA) ==================== -->
+    <!-- ==================== TAB 6: CANON TEST (85 BOOKS) ==================== -->
     <section id="tab-canon" class="tab-panel">
       <div class="card">
-        <h2 data-i18n="canonTitle">Eksperyment Kanonu: Co się stanie, gdy dodamy apokryfy?</h2>
+        <h2 data-i18n="canonTitle">Eksperyment Kanonu (85 ksiąg): Apokryfy i Ojcowie Apostolscy</h2>
         <p class="muted" data-i18n="canonIntro">
-          Przeprowadziliśmy test nienadzorowany (TF-IDF po normalizacji archaizmów, 81 ksiąg we wspólnej przestrzeni 40 664 pojęć): do 66 ksiąg kanonu wstrzyknęliśmy oddzielnie <strong>księgi deuterokanoniczne (ST / Septuaginta)</strong>, <strong>1 Księgę Henocha</strong> oraz <strong>7 odrzuconych ewangelii gnostyckich i apokryficznych NT</strong> (Ewangelia Tomasza, Filipa, Prawdy, Marii, Apokryf Jana, Dzieciństwa Tomasza, Piotra).
+          Weryfikowany test nienadzorowany TF-IDF (41 561 wspólnych pojęć) z grupą kontrolną: oprócz 66 ksiąg kanonu, 7 ksiąg deuterokanonicznych ST i 1 Księgi Henocha dodaliśmy <strong>4 wczesne ortodoksyjne pisma Ojców Apostolskich</strong> (Didache, 1 Klemensa, Barnaby, Ignacego) oraz <strong>7 odrzuconych ewangelii gnostyckich / apokryfów NT</strong>. Wynik sprawdziliśmy też niezależnie na współczesnym przekładzie angielskim (WEB).
         </p>
 
         <div class="comp-highlight-box" id="canonHighlight"></div>
@@ -281,33 +383,41 @@
 
       <div class="info-grid-2">
         <div class="card">
-          <h3 data-i18n="canonMapTitle">Mapa semantyczna 81 ksiąg (PCA / SVD 2D)</h3>
-          <p class="muted" data-i18n="canonMapDesc">
-            Najedź na dowolny punkt, aby zobaczyć jego dopasowanie do kanonu (Z-score) i najbliższe księgi biblijne. Zwróć uwagę, jak gnostyckie apokryfy NT (czerwone) odstają od głównego rdzenia Biblii.
-          </p>
-          <div class="canvas-wrap canon-map-wrap" style="margin-top:12px">
+          <div class="card-header" style="margin-bottom:8px">
+            <div>
+              <h3 data-i18n="canonMapTitle">Mapa semantyczna 85 ksiąg (PCA / SVD 2D)</h3>
+              <p class="muted" data-i18n="canonMapDesc">
+                Włączaj lub ukrywaj grupy poniżej. Najedź na punkt, aby zobaczyć Z-score dla obu modeli (KJV-norm i współczesny WEB) oraz najbliższych sąsiadów w kanonie.
+              </p>
+            </div>
+          </div>
+          <div class="chip-row" id="canonGroupChips" style="margin-bottom:10px">
+            <label class="chip-toggle"><input type="checkbox" value="canon_ot" checked /> <i class="dot" style="background:#f59e0b"></i> <span data-i18n="legCanonOt">Kanon ST (39)</span></label>
+            <label class="chip-toggle"><input type="checkbox" value="canon_nt" checked /> <i class="dot" style="background:#38bdf8"></i> <span data-i18n="legCanonNt">Kanon NT (27)</span></label>
+            <label class="chip-toggle"><input type="checkbox" value="deutero" checked /> <i class="dot" style="background:#10b981"></i> <span data-i18n="legDeutero">Deuterok. + Henoch (8)</span></label>
+            <label class="chip-toggle"><input type="checkbox" value="fathers" checked /> <i class="dot" style="background:#a855f7"></i> <span data-i18n="legFathers">Ojcowie Apostolscy (4)</span></label>
+            <label class="chip-toggle"><input type="checkbox" value="nt_apocrypha" checked /> <i class="dot" style="background:#ef4444"></i> <span data-i18n="legGnostic">Apokryfy NT / Gnost. (7)</span></label>
+          </div>
+          <div class="canvas-wrap canon-map-wrap">
             <canvas id="canonMapCanvas"></canvas>
             <div id="canonTooltip" class="tooltip hidden"></div>
-          </div>
-          <div class="arc-legend">
-            <span><i class="dot" style="background:#f59e0b"></i> <span data-i18n="legCanonOt">Kanon ST (39)</span></span>
-            <span><i class="dot" style="background:#38bdf8"></i> <span data-i18n="legCanonNt">Kanon NT (27)</span></span>
-            <span><i class="dot" style="background:#10b981"></i> <span data-i18n="legDeutero">Deuterokanoniczne + Henoch (8)</span></span>
-            <span><i class="dot" style="background:#ef4444"></i> <span data-i18n="legGnostic">Apokryfy NT / Gnostyckie (7)</span></span>
           </div>
         </div>
 
         <div class="card">
           <h3 data-i18n="gospelShowdownTitle">4 Ewangelie Kanoniczne vs. 7 Odrzuconych Ewangelii</h3>
           <p class="muted" data-i18n="gospelShowdownDesc">
-            Porównanie zakorzenienia w całym kanonie (oraz więzi ze Starym Testamentem). Kanoniczne Ewangelie są głęboko wplecione w ST; gnostyckie apokryfy tracą tę więź i wykazują ujemny Z-score.
+            Wszystkie 7 odrzuconych ewangelii osiąga ujemny Z-score zarówno w modelu KJV-norm, jak i we współczesnym przekładzie WEB.
           </p>
           <div id="gospelShowdownChart" class="bar-chart"></div>
         </div>
       </div>
 
       <div class="card">
-        <h3 data-i18n="apoDetailTitle">Szczegółowy raport wszystkich 15 ksiąg pozakanonicznych</h3>
+        <h3 data-i18n="apoDetailTitle">Szczegółowy raport wszystkich 19 tekstów pozakanonicznych</h3>
+        <p class="muted" style="margin-bottom:12px" data-i18n="apoHonestNote">
+          Uwaga metodologiczna: krótkie pisma (np. <em>Ewangelia Marii</em> — 346 tokenów, <em>Ignacy</em> — 688 tokenów) naturalnie mają niższą surową zbieżność leksykalną w TF-IDF, natomiast długie apokryfy gnostyckie (<em>Ewangelia Filipa</em> — 3 163 tok., <em>Apokryf Jana</em> — 3 014 tok.) są porównywalne długością do <em>1 Klemensa</em> (4 916 tok.) i <em>Listu Barnaby</em> (3 541 tok.), a mimo to konsekwentnie odstają od kanonu.
+        </p>
         <div class="table-wrap">
           <table class="comp-table" id="apoDetailTable">
             <thead>
@@ -315,10 +425,11 @@
                 <th data-i18n="thBook">Księga</th>
                 <th data-i18n="thGroup">Grupa</th>
                 <th data-i18n="thEra">Epoka</th>
-                <th data-i18n="thCanonFit">Spójność z kanonem</th>
-                <th data-i18n="thZscore">Z-score (σ)</th>
+                <th data-i18n="thTokens">Tokeny</th>
+                <th data-i18n="thCanonFit">Spójność</th>
+                <th data-i18n="thZscore">Z (KJV / WEB)</th>
                 <th data-i18n="thOtFit">Więź ze ST</th>
-                <th data-i18n="thNeighbors">Najbliższe księgi w kanonie</th>
+                <th data-i18n="thNeighbors">Najbliższe księgi</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -327,26 +438,53 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6: TRANSLATION AUDIT ==================== -->
+    <!-- ==================== TAB 7: TRANSLATION AUDIT (18 CASES) ==================== -->
     <section id="tab-audit" class="tab-panel">
       <div class="card">
-        <h2 data-i18n="auditTitle">Audyt Przekładów: Oryginał Grecko-Hebrajski vs. Klasyczne Przekłady vs. Przekład Nowego Świata (NWT)</h2>
-        <p class="muted" data-i18n="auditIntro">
-          Porównanie kluczowych wersetów bezpośrednio z tekstem oryginalnym (hebrajski WLC / grecki Textus Receptus), dosłownym przekładem Younga (YLT), polską UBG oraz angielskim KJV/WEB — zestawione ze znanymi zmianami doktrynalnymi w Przekładzie Nowego Świata (Świadkowie Jehowy). Kliknij dowolny werset, aby zbadać jego kontekst w 15 przekładach i zobaczyć wszystkie odsyłacze.
-        </p>
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="auditTitle">Audyt Przekładów (18 przypadków): Oryginał vs. Klasyczne vs. NWT</h2>
+            <p class="muted" data-i18n="auditIntro">
+              Porównanie 18 kluczowych wersetów bezpośrednio z tekstem oryginalnym (hebrajski WLC / grecki Textus Receptus), dosłownym przekładem Younga (YLT), polską UBG oraz angielskim KJV — zestawione ze zmianami doktrynalnymi i historyczną ewolucją wydań Przekładu Nowego Świata (Świadkowie Jehowy).
+            </p>
+          </div>
+          <div class="controls-row">
+            <input type="search" id="auditSearchInput" placeholder="Filtruj (np. Jana, Kolosan, Bóg)..." />
+          </div>
+        </div>
+        <div class="chip-row" id="auditFilterChips" style="margin-bottom:14px">
+          <button class="chip active" data-group="all" data-i18n="auditAll">Wszystkie (18)</button>
+          <button class="chip" data-group="deity" data-i18n="auditDeity">Bóstwo Chrystusa</button>
+          <button class="chip" data-group="name" data-i18n="auditName">Imię Boże i Duch</button>
+          <button class="chip" data-group="prophecy" data-i18n="auditProphecy">Proroctwa ST ↔ NT</button>
+          <button class="chip" data-group="other" data-i18n="auditOther">Krzyż i wieczność</button>
+        </div>
         <div id="auditCardsGrid" class="audit-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 7: PROPHECIES & HUBS ==================== -->
+    <!-- ==================== TAB 8: STUDY PATHS, PROPHECIES & HUBS ==================== -->
     <section id="tab-hubs" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 data-i18n="pathsTitle">Ścieżki Nauki — poznaj spójność Słowa Bożego krok po kroku</h2>
+            <p class="muted" data-i18n="pathsDesc">
+              Wyselekcjonowane wędrówki tematyczne przez Stary i Nowy Testament. Odhaczaj przeczytane wersety — Twój postęp zapisuje się lokalnie w przeglądarce.
+            </p>
+          </div>
+          <span class="badge" id="studyProgressBadge">0 / 0</span>
+        </div>
+        <div id="studyPathsGrid" class="study-paths-grid"></div>
+      </div>
+
       <div class="info-grid-2">
         <div class="card">
           <div class="card-header">
             <div>
               <h2 data-i18n="ctTitle">Najsilniejsze mosty: Stary ↔ Nowy Testament</h2>
               <p class="muted" data-i18n="ctDesc">
-                Najwyżej oceniane powiązania łączące proroctwa, psalmy i zapowiedzi Starego Testamentu z ich wypełnieniem w Nowym Testamencie — pisane w odstępie od 500 do 1500 lat.
+                Najwyżej oceniane powiązania łączące proroctwa, psalmy i zapowiedzi Starego Testamentu z ich wypełnieniem w Nowym Testamencie.
               </p>
             </div>
           </div>
@@ -358,7 +496,7 @@
             <div>
               <h2 data-i18n="hubsTitle">Najważniejsze „węzły” (Hubs) całej Biblii</h2>
               <p class="muted" data-i18n="hubsDesc">
-                Wersety o największej liczbie połączeń w całym grafie biblijnym — teologiczne zworniki całej Księgi. Kliknij dowolny, aby otworzyć go w czytniku wielojęzycznym.
+                Wersety o największej liczbie połączeń w całym grafie biblijnym — teologiczne zworniki całej Księgi. Kliknij dowolny, aby otworzyć go w czytniku.
               </p>
             </div>
           </div>
@@ -370,10 +508,12 @@
 
   <footer class="footer">
     <p>
-      <span data-i18n="footerText">Dane odsyłaczy: OpenBible.info (CC-BY 4.0) · Teksty Biblii: wydania otwarte i domena publiczna (UBG, KJV, BBE, Schlachter, RVR, APEE, Vulgata, WLC, TR) · Książki porównawcze: Project Gutenberg.</span>
+      <span data-i18n="footerText">Dane odsyłaczy: OpenBible.info (CC-BY 4.0) · 15 wydań Biblii (UBG, KJV, YLT, WEB, ASV, BBE, Schlachter, RVR, APEE, Riveduta, NVI, Kralická, Vulgata, Modern Greek, WLC+TR) · Porównania: Project Gutenberg, Gnosis Archive, Early Christian Writings.</span>
+      · <a href="https://github.com/MatuszG/biblia-architektura-slowa" target="_blank" rel="noopener">GitHub</a>
     </p>
   </footer>
 
+  <div id="toast" class="toast hidden"></div>
   <script src="app.js"></script>
 </body>
 </html>

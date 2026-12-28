@@ -1,14 +1,24 @@
 # Biblia — Architektura Słowa / The Bible — Architecture of the Word
 
-Interaktywna analiza grafowa całej Biblii (**31 102 wersetów**, **1 189 rozdziałów**, **341 528 powiązań**), obiektywne porównanie algorytmiczne z literaturą światową oraz czytnik wielojęzyczny (**11 wydań**, w tym oryginał hebrajsko-grecki).
+🌐 **Wersja online (GitHub Pages):** https://matuszg.github.io/biblia-architektura-slowa/
 
-## Funkcje aplikacji (`web/`)
+Interaktywna analiza grafowa całej Biblii (**31 102 wersetów**, **1 189 rozdziałów**, **341 528 powiązań**), obiektywne porównanie algorytmiczne z literaturą światową, zweryfikowany test kanonu na **85 tekstach**, audyt przekładów (**18 przypadków**) oraz czytnik wielojęzyczny (**15 pełnych wydań**, w tym oryginał hebrajsko-grecki).
 
-- **Tęcza Powiązań (Arc Diagram):** interaktywny wykres łukowy 1 189 rozdziałów z filtrowaniem (Wszystkie / Stary ↔ Nowy Testament / ST / NT), wyborem ksiąg i progiem siły.
-- **Graf 66 Ksiąg:** kołowy graf sieciowy pokazujący gęstość połączeń między księgami na przestrzeni ~1 500 lat.
-- **Czytnik Wielojęzyczny + Odsyłacze:** równoległe czytanie do **3 przekładów naraz** z 11 wydań (Polski UBG, English KJV & BBE, Deutsch Schlachter 1951, Español RVR 1960, Français APEE, Italiano, Português NVI, Latina Vulgata, Modern Greek oraz **Oryginał: Hebrajski WLC + Grecki Textus Receptus**), pełnotekstowa wyszukiwarka i klikalne odsyłacze przy każdym wersecie.
-- **Porównanie z Literaturą Światową:** identyczny, nienadzorowany algorytm TF-IDF (120 segmentów, graf semantyczny, powracające rzadkie 3-gramy na dystansie ≥ 25% tekstu, mapy samopodobieństwa 40×40) zastosowany wobec Biblii, Szekspira, *Wojny i pokoju* Tołstoja, *Iliady i Odysei* Homera, Koranu, *Boskiej Komedii* Dantego oraz wieloautorskiej antologii kontrolnej (Platon, Marek Aureliusz, Jane Austen, Karol Darwin).
-- **Proroctwa i Węzły (Hubs):** 60 najsilniejszych mostów Stary ↔ Nowy Testament oraz 40 najważniejszych wersetów-zworników całej Biblii.
+## 8 modułów aplikacji (`web/`)
+
+1. **Tęcza Powiązań + Oś czasu:** interaktywny wykres łukowy 1 189 rozdziałów oraz przełączany widok **Osi czasu (~1800 p.n.e. – 95 n.e.)**, pokazujący skoki proroctw i cytowań między epokami.
+2. **Graf 66 Ksiąg + Macierz 66×66:** kołowy graf sieciowy oraz interaktywna macierz ciepła powiązań między wszystkimi 66 księgami.
+3. **Postacie i Motywy (Knowledge Graph):** dokładne zliczenia z całego tekstu KJV dla **42 postaci, miejsc i motywów teologicznych**, graf współwystępowania w wersetach, wykres rozkładu na 66 ksiąg i przykładowe wersety.
+4. **Czytnik Wielojęzyczny (15 wydań):** równoległe czytanie do **3 przekładów naraz** (Polski UBG, English KJV / YLT / WEB / ASV / BBE, Deutsch Schlachter 1951, Español RVR 1960, Français APEE, Italiano Riveduta 2020, Português NVI, Čeština Bible kralická, Latina Vulgata, Modern Greek oraz **Oryginał: Hebrajski WLC + Grecki Textus Receptus**), z:
+   - podświetlaniem różnic słownych między dwoma przekładami,
+   - pełnotekstową wyszukiwarką z zakresem ST/NT i podświetlaniem trafień,
+   - historią nawigacji po grafie odsyłaczy (breadcrumbs),
+   - zakładkami, osobistymi notatkami (`localStorage`) i eksportem do Markdown (`.md`),
+   - regulacją rozmiaru czcionki, skrótami klawiszowymi (`← / →`) oraz bezpośrednimi linkami `#reader/księga/rozdział/werset`.
+5. **Porównanie z Literaturą Światową:** identyczny, nienadzorowany algorytm TF-IDF (120 segmentów, graf semantyczny, powracające rzadkie 3-gramy na dystansie ≥ 25% tekstu, mapy samopodobieństwa 40×40) wobec Biblii, Szekspira, *Wojny i pokoju* Tołstoja, *Iliady i Odysei* Homera, Koranu, *Boskiej Komedii* Dantego oraz wieloautorskiej antologii kontrolnej.
+6. **Test Kanonu (85 ksiąg):** weryfikowany eksperyment nienadzorowany TF-IDF (41 561 wspólnych pojęć) porównujący 66 ksiąg kanonu z: 7 księgami deuterokanonicznymi ST, 1 Księgą Henocha, **4 wczesnymi ortodoksyjnymi pismami Ojców Apostolskich** (*Didache*, *1 Klemensa*, *List Barnaby*, *Ignacy*) jako grupą kontrolną oraz 7 odrzuconymi ewangeliami gnostyckimi/apokryficznymi NT — sprawdzony zarówno na KJV-norm, jak i współczesnym WEB.
+7. **Audyt Przekładów (18 przypadków):** zestawienie oryginału hebrajskiego/greckiego, klasycznych przekładów (UBG, dosłowny YLT, KJV) oraz *Przekładu Nowego Świata* (Świadkowie Jehowy) z filtrowaniem kategorii, wyszukiwarką i analizą gramatyczną.
+8. **Ścieżki Nauki, Proroctwa i Węzły:** 5 tematycznych ścieżek studium z zapisywanym postępem, 60 najsilniejszych mostów ST ↔ NT oraz 40 najważniejszych wersetów-zworników całej Biblii.
 
 ## Uruchomienie lokalne
 
@@ -16,7 +26,7 @@ Interaktywna analiza grafowa całej Biblii (**31 102 wersetów**, **1 189 rozdzi
 python -m http.server 8765 --directory web
 ```
 
-Następnie otwórz w przeglądarce: `http://localhost:8765`
+Następnie otwórz: `http://localhost:8765`
 
 ## Odtworzenie pełnej analizy z danych źródłowych
 
@@ -24,11 +34,15 @@ Wymagania: Python 3.10+, `networkx`, `numpy`, `scipy`, `requests`.
 
 ```bash
 python scripts/download_data.py
+python scripts/download_apocrypha.py
 python scripts/analyze_all.py
+python scripts/analyze_canon_test.py
+python scripts/build_extra_analytics.py
+python scripts/build_translation_audit.py
 ```
 
 ## Źródła danych i licencje
 
 - **Odsyłacze biblijne:** [OpenBible.info Cross-References](https://www.openbible.info/labs/cross-references/) (CC-BY 4.0)
-- **Teksty Biblii:** wydania otwarte i domena publiczna (`thiagobodruk/bible`: UBG, KJV, BBE, Schlachter, RVR, APEE, Vulgata, WLC, Textus Receptus)
-- **Książki porównawcze:** domena publiczna z [Project Gutenberg](https://www.gutenberg.org/)
+- **Teksty Biblii:** wydania otwarte i domena publiczna (`thiagobodruk/bible`)
+- **Książki porównawcze i teksty pozakanoniczne:** [Project Gutenberg](https://www.gutenberg.org/), Gnosis Archive, Early Christian Writings

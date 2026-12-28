@@ -5,7 +5,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB_DATA = os.path.join(ROOT, "web", "data")
 WEB_BIBLES = os.path.join(WEB_DATA, "bibles")
 
-# Update editions.json with all 15 complete 66-book editions
 EDITIONS = [
     {"code": "pl_ubg", "label": "Polski — Uwspółcześniona Biblia Gdańska (UBG)", "lang": "PL", "rtl": False},
     {"code": "en_kjv", "label": "English — King James Version (KJV)", "lang": "EN", "rtl": False},
@@ -24,15 +23,9 @@ EDITIONS = [
     {"code": "orig_he_grc", "label": "Oryginał — Hebrajski (WLC) + Grecki (TR)", "lang": "HE/GRC", "rtl_ot": True},
 ]
 
-# Remove incomplete 64-book ru_synod.json from web/data/bibles if present
-ru_path = os.path.join(WEB_BIBLES, "ru_synod.json")
-if os.path.exists(ru_path):
-    os.remove(ru_path)
-
 with open(os.path.join(WEB_DATA, "editions.json"), "w", encoding="utf-8") as f:
     json.dump(EDITIONS, f, ensure_ascii=False, indent=2)
 
-# Load editions to extract verbatim texts
 def load_ed(code):
     return json.load(open(os.path.join(WEB_BIBLES, f"{code}.json"), encoding="utf-8"))
 
@@ -45,27 +38,29 @@ orig = load_ed("orig_he_grc")
 def vtxt(bible, b, c, v):
     return bible[b][c - 1][v - 1]
 
-# 12 landmark textual/doctrinal comparison cases (academic fair-use short quotes + manuscript analysis)
-# Book indices: Gen=0, Zech=37, Matt=39, Luke=41, John=42, Acts=43, Rom=44, Phil=49, Col=50, Titus=55, Heb=57, 2Pet=60, Rev=65
+# 18 landmark textual/doctrinal comparisons:
+# kind = "change" (documented textual alteration/addition/shift in NWT)
+# kind = "context" (exact wording matches or illuminates OT<->NT link)
+# group = "deity" | "name" | "prophecy" | "other"
 CASES = [
     {
-        "b": 42, "c": 1, "v": 1,
+        "b": 42, "c": 1, "v": 1, "kind": "change", "group": "deity",
         "ref_pl": "Jana 1:1", "ref_en": "John 1:1",
         "category_pl": "Bóstwo Chrystusa", "category_en": "Deity of Christ",
-        "change_type_pl": "Zmiana znaczenia (dodanie nieokreślonego „bogiem”)",
-        "change_type_en": "Semantic shift (inserting indefinite 'a god')",
+        "change_type_pl": "Dodanie nieokreślonego „bogiem”",
+        "change_type_en": "Inserting indefinite 'a god'",
         "nwt_pl": "„Na początku było Słowo, a Słowo było u Boga i Słowo było bogiem.”",
         "nwt_en": "“In the beginning was the Word, and the Word was with God, and the Word was a god.”",
         "orig_focus": "καὶ θεὸς ἦν ὁ λόγος",
         "analysis_pl": "W grece koine rzeczownik orzecznikowy „theos” stoi przed czasownikiem „en” (reguła Colwella) — brak rodzajnika określa naturę/istotę Słowa (boskość), a nie „jednego z wielu bogów”. W innych wersetach tego samego rozdziału (J 1:6, 1:12, 1:13, 1:18) słowo „theos” też występuje bez rodzajnika, a mimo to NWT tłumaczy je tam jako „Bóg” wielką literą.",
-        "analysis_en": "In Koine Greek, the predicate noun 'theos' precedes the verb 'en' (Colwell's Rule), emphasizing qualitative nature (deity), not 'one of many gods'. In the same chapter (John 1:6, 12, 13, 18), 'theos' also appears without an article, yet NWT translates it as 'God' there."
+        "analysis_en": "In Koine Greek, the predicate noun 'theos' precedes the verb 'en' (Colwell's Rule), emphasizing qualitative nature (deity), not 'one of many gods'. In the same chapter (John 1:6, 12, 13, 18), 'theos' also lacks an article, yet NWT translates it as 'God' there."
     },
     {
-        "b": 50, "c": 1, "v": 16,
+        "b": 50, "c": 1, "v": 16, "kind": "change", "group": "deity",
         "ref_pl": "Kolosan 1:16", "ref_en": "Colossians 1:16",
         "category_pl": "Chrystus jako Stwórca", "category_en": "Christ as Creator",
         "change_type_pl": "Wstawienie słowa „inne” (brak w rękopisach)",
-        "change_type_en": "Insertion of word 'other' (absent in manuscripts)",
+        "change_type_en": "Insertion of 'other' (absent in manuscripts)",
         "nwt_pl": "„ponieważ za jego pośrednictwem zostało stworzone wszystko inne w niebiosach i na ziemi (...) Wszystko inne zostało stworzone poprzez niego i dla niego.”",
         "nwt_en": "“because by means of him all other things were created in the heavens and on the earth... All other things have been created through him and for him.”",
         "orig_focus": "ἐν αὐτῷ ἐκτίσθη τὰ πάντα",
@@ -73,67 +68,103 @@ CASES = [
         "analysis_en": "No Greek manuscript contains the word 'other' (allos/heteros) in Col 1:16–17; the Greek states 'ta panta' ('all things'). Earlier NWT editions put '[other]' in brackets to indicate an addition, but the 2013 revision removed the brackets entirely."
     },
     {
-        "b": 42, "c": 8, "v": 58,
+        "b": 42, "c": 8, "v": 58, "kind": "change", "group": "name",
         "ref_pl": "Jana 8:58", "ref_en": "John 8:58",
         "category_pl": "Odwieczność / Imię Boże", "category_en": "Eternality / Divine Name",
-        "change_type_pl": "Zmiana czasu teraźniejszego „JA JESTEM” na przeszły",
-        "change_type_en": "Changing present tense 'I AM' to past tense",
+        "change_type_pl": "Zmiana „JA JESTEM” na czas przeszły",
+        "change_type_en": "Changing present 'I AM' to past tense",
         "nwt_pl": "„Jezus im rzekł: Zaprawdę, zaprawdę wam mówię: Zanim Abraham zaczął istnieć, ja już byłem.”",
         "nwt_en": "“Jesus said to them: Most truly I say to you, before Abraham came into existence, I have been.”",
         "orig_focus": "πρὶν Ἀβραὰμ γενέσθαι ἐγώ εἰμί",
         "analysis_pl": "Greckie „egō eimi” to czas teraźniejszy („JA JESTEM”), celowo zestawiony z aorystem „genesthai” (Abraham „stał się”). To bezpośrednie nawiązanie do objawienia Bożego imienia w Wj 3:14 (LXX: „egō eimi”), dlatego w kolejnym wersecie (J 8:59) słuchacze chwycili za kamienie, uznając to za roszczenie do boskości.",
-        "analysis_en": "Greek 'egō eimi' is present tense ('I AM'), deliberately contrasted with 'genesthai' (Abraham 'came into being'). It directly echoes God's self-revelation in Exodus 3:14 (LXX: 'egō eimi'), explaining why listeners immediately picked up stones in v. 59."
+        "analysis_en": "Greek 'egō eimi' is present tense ('I AM'), deliberately contrasted with 'genesthai' (Abraham 'came into being'). It directly echoes God's self-revelation in Exodus 3:14 (LXX: 'egō eimi'), explaining why listeners picked up stones in v. 59."
     },
     {
-        "b": 37, "c": 12, "v": 10,
+        "b": 37, "c": 12, "v": 10, "kind": "change", "group": "prophecy",
         "ref_pl": "Zachariasza 12:10", "ref_en": "Zechariah 12:10",
         "category_pl": "Proroctwo mesjańskie (ST → NT)", "category_en": "Messianic Prophecy (OT → NT)",
         "change_type_pl": "Zmiana zaimka z „na Mnie” na „na tego”",
-        "change_type_en": "Changing pronoun from 'on Me' to 'on the one'",
+        "change_type_en": "Changing pronoun 'on Me' to 'on the one'",
         "nwt_pl": "„I będą patrzeć na tego, którego przebili, i będą nad nim zawodzić...”",
         "nwt_en": "“They will look to the one whom they pierced, and they will wail over him...”",
         "orig_focus": "וְהִבִּיטוּ אֵלַי אֵת אֲשֶׁר־דָּקָרוּ",
         "analysis_pl": "W tekście masoreckim hebrajskim (WLC) stoi wyraźnie „elaj” (אֵלַי) — „na Mnie” (mówi sam JHWH!). Nowy Testament (J 19:37, Obj 1:7) odnosi ten werset bezpośrednio do przebitego na krzyżu Jezusa. Zmiana „na Mnie” na „na tego” usuwa bezpośrednie utożsamienie przebitego Mesjasza z JHWH.",
-        "analysis_en": "The Hebrew Masoretic text (WLC) clearly reads 'elay' (אֵלַי) — 'upon Me', spoken by YHWH Himself! The New Testament (John 19:37, Rev 1:7) applies this directly to the pierced Jesus. Changing 'Me' to 'the one' obscures this OT-to-NT identification."
+        "analysis_en": "The Hebrew Masoretic text (WLC) clearly reads 'elay' (אֵלַי) — 'upon Me', spoken by YHWH Himself! The New Testament (John 19:37, Rev 1:7) applies this directly to the pierced Jesus. Changing 'Me' to 'the one' obscures this OT-to-NT link."
     },
     {
-        "b": 55, "c": 2, "v": 13,
+        "b": 57, "c": 1, "v": 6, "kind": "change", "group": "deity",
+        "ref_pl": "Hebrajczyków 1:6", "ref_en": "Hebrews 1:6",
+        "category_pl": "Cześć należna Bogu (proskuneō)", "category_en": "Worship of Christ (proskuneō)",
+        "change_type_pl": "Zmiana „oddają cześć/pokłon” w kolejnych wydaniach NWT",
+        "change_type_en": "Changed from 'worship' to 'do obeisance' after 1961",
+        "nwt_pl": "„I niech mu złożą hołd wszyscy aniołowie Boży.” (wcześniejsze ang. NWT 1950/1961 miało jeszcze: „worship him”)",
+        "nwt_en": "“And let all of God's angels do obeisance to him.” (1950/1961 NWT originally read: “worship him”)",
+        "orig_focus": "καὶ προσκυνησάτωσαν αὐτῷ πάντες ἄγγελοι θεοῦ",
+        "analysis_pl": "Wyjątkowo wymowny przykład ewolucji doktrynalnej: w wydaniach NWT z 1950 i 1961 r. czasownik „proskuneō” w Hbr 1:6 tłumaczono jako „oddawać cześć boską” (worship). Kiedy nauczanie Towarzystwa Strażnica zakazało oddawania czci Jezusowi (1954), w późniejszych wydaniach (1970/1984/2013) zmieniono to słowo na „złożyć hołd” (do obeisance) — choć to samo słowo w odniesieniu do Ojca w Mt 4:10 nadal tłumaczą jako „wielbić/oddawać cześć”!",
+        "analysis_en": "A revealing editorial shift: the 1950 and 1961 NWT editions translated 'proskuneō' in Heb 1:6 as 'worship.' After Watchtower doctrine ended worship of Jesus, later NWT editions (1970/1984/2013) replaced it with 'do obeisance' — while keeping 'worship' for the very same Greek verb when directed to the Father (e.g. Matt 4:10)."
+    },
+    {
+        "b": 55, "c": 2, "v": 13, "kind": "change", "group": "deity",
         "ref_pl": "Tytusa 2:13", "ref_en": "Titus 2:13",
         "category_pl": "Bóstwo Chrystusa", "category_en": "Deity of Christ",
         "change_type_pl": "Rozdzielenie jednego podmiotu na dwie osoby",
-        "change_type_en": "Splitting a single grammatical subject into two",
+        "change_type_en": "Splitting a single subject into two persons",
         "nwt_pl": "„szczęśliwej nadziei i chwalebnego ujawnienia się wielkiego Boga oraz naszego Wybawcy, Chrystusa Jezusa.”",
         "nwt_en": "“the happy hope and glorious manifestation of the great God and of our Savior, Jesus Christ.”",
         "orig_focus": "τοῦ μεγάλου θεοῦ καὶ σωτῆρος ἡμῶν Ἰησοῦ Χριστοῦ",
         "analysis_pl": "Klasyczny przykład reguły Granville'a Sharpa w grece: jeden rodzajnik („tou”) obejmuje dwa rzeczowniki w liczbie pojedynczej połączone spójnikiem „kai” („Boga i Zbawiciela”), co w grece koine jednoznacznie wskazuje na tę samą jedną osobę — Jezusa Chrystusa.",
-        "analysis_en": "A textbook case of Granville Sharp's Rule in Koine Greek: a single article ('tou') governs two singular personal nouns joined by 'kai' ('God and Savior'), grammatically identifying both titles as referring to the same one person: Jesus Christ."
+        "analysis_en": "A textbook case of Granville Sharp's Rule in Koine Greek: a single article ('tou') governs two singular personal nouns joined by 'kai' ('God and Savior'), identifying both titles as referring to the same one person: Jesus Christ."
     },
     {
-        "b": 57, "c": 1, "v": 8,
+        "b": 57, "c": 1, "v": 8, "kind": "change", "group": "deity",
         "ref_pl": "Hebrajczyków 1:8", "ref_en": "Hebrews 1:8",
         "category_pl": "Bóstwo Chrystusa (cytat z Ps 45)", "category_en": "Deity of Christ (Ps 45 quote)",
-        "change_type_pl": "Przekształcenie wołacza „o Boże” w „Bóg jest twoim tronem”",
-        "change_type_en": "Turning vocative 'O God' into 'God is your throne'",
+        "change_type_pl": "Zmiana wołacza „o Boże” na „Bóg jest twoim tronem”",
+        "change_type_en": "Changing 'O God' to 'God is your throne'",
         "nwt_pl": "„Ale w odniesieniu do Syna: Bóg jest twoim tronem na wieki wieków...”",
         "nwt_en": "“But about the Son, he says: God is your throne forever and ever...”",
         "orig_focus": "ὁ θρόνος σου ὁ θεὸς εἰς τὸν αἰῶνα τοῦ αἰῶνος",
         "analysis_pl": "List do Hebrajczyków cytuje tu Psalm 45:7 (LXX), gdzie Ojciec zwraca się bezpośrednio do Syna w wołaczu: „Twój tron, o Boże, na wieki”. Co ciekawe, w samej Biblii to niebo jest tronem Boga (Iz 66:1), a nigdzie w Piśmie Bóg nie jest nazywany „tronem” stworzenia.",
-        "analysis_en": "Hebrews quotes Psalm 45:6 (LXX), where the Father addresses the Son directly: 'Your throne, O God, is forever.' Scripture elsewhere calls heaven God's throne (Isa 66:1), never calling God Himself a 'throne' for someone else."
+        "analysis_en": "Hebrews quotes Psalm 45:6 (LXX), where the Father addresses the Son directly: 'Your throne, O God, is forever.' Elsewhere Scripture calls heaven God's throne (Isa 66:1), never calling God Himself a 'throne' for someone else."
     },
     {
-        "b": 41, "c": 23, "v": 43,
-        "ref_pl": "Łukasza 23:43", "ref_en": "Luke 23:43",
-        "category_pl": "Życie po śmierci", "category_en": "Afterlife / Soul",
-        "change_type_pl": "Przesunięcie dwukropka/przecinka po słowie „dzisiaj”",
-        "change_type_en": "Moving the comma after the word 'today'",
-        "nwt_pl": "„Zaprawdę ci dzisiaj mówię: Będziesz ze mną w raju.”",
-        "nwt_en": "“Truly I tell you today, you will be with me in Paradise.”",
-        "orig_focus": "ἀμήν σοι λέγω σήμερον μετ᾽ ἐμοῦ ἔσῃ ἐν τῷ παραδείσῳ",
-        "analysis_pl": "W ponad 70 miejscach Ewangelii Jezus używa formuły „Zaprawdę powiadam ci/wam” (amēn soi legō) i NIGDY nie dodaje „dzisiaj mówię” (bo oczywiste jest, że mówi dzisiaj). Słowo „sēmeron” („dziś”) należy do obietnicy: „dziś będziesz ze Mną w raju”.",
-        "analysis_en": "Across 70+ occurrences in the Gospels, Jesus uses the formula 'Truly I say to you' and NEVER says 'I say to you today.' The adverb 'sēmeron' ('today') naturally modifies the promise: 'today you will be with me in Paradise.'"
+        "b": 42, "c": 1, "v": 18, "kind": "change", "group": "deity",
+        "ref_pl": "Jana 1:18", "ref_en": "John 1:18",
+        "category_pl": "Natura Syna Bożego", "category_en": "Nature of the Son",
+        "change_type_pl": "Dodanie słowa „[bóg]” małą literą w NWT",
+        "change_type_en": "Rendering 'only-begotten god' (lowercase)",
+        "nwt_pl": "„Żaden człowiek nigdy nie widział Boga; jednorodzony bóg, który zajmuje miejsce przy piersi Ojca, ten go wyjaśnił.”",
+        "nwt_en": "“No man has seen God at any time; the only-begotten god who is at the Father's side is the one who has explained Him.”",
+        "orig_focus": "ὁ μονογενὴς υἱός / μονογενὴς θεὸς",
+        "analysis_pl": "W najstarszych manuskryptach aleksandryjskich (P66, P75, Kodeks Synajski, Watykański) występuje fraza „monogenēs theos” — „jednorodzony Bóg” (w Textus Receptus: „monogenēs huios” — jednorodzony Syn). W obu tradycjach rękopiśmiennych tekst wskazuje na unikalną boską naturę Syna; pisownia „bóg” małą literą w NWT ma osłabić tę wymowę.",
+        "analysis_en": "Oldest Alexandrian manuscripts (P66, P75, Sinaiticus, Vaticanus) read 'monogenēs theos' ('only-begotten God'); Textus Receptus reads 'monogenēs huios' ('only-begotten Son'). Lowercasing 'god' in NWT obscures the deity inherent in the Alexandrian reading."
     },
     {
-        "b": 44, "c": 10, "v": 13,
+        "b": 44, "c": 9, "v": 5, "kind": "change", "group": "deity",
+        "ref_pl": "Rzymian 9:5", "ref_en": "Romans 9:5",
+        "category_pl": "Bóstwo Chrystusa", "category_en": "Deity of Christ",
+        "change_type_pl": "Przecięcie zdania kropką, by rozdzielić doksologię",
+        "change_type_en": "Breaking the sentence with a period",
+        "nwt_pl": "„z nich wywodzi się Chrystus co do ciała. Bóg, który jest ponad wszystkim, niech będzie błogosławiony na wieki.”",
+        "nwt_en": "“from whom the Christ sprang according to the flesh. God, who is over all, be praised forever.”",
+        "orig_focus": "ὁ Χριστὸς τὸ κατὰ σάρκα ὁ ὢν ἐπὶ πάντων θεὸς εὐλογητὸς",
+        "analysis_pl": "Grecka składnia „ho ōn epi pantōn theos eulogētos” naturalnie opisuje bezpośrednio Chrystusa („który jest ponad wszystkim, Bóg błogosławiony na wieki”). Przeciwny szyk słów byłby typowy dla oddzielnej doksologii w języku Pawła (gdzie „błogosławiony” stoi zwykle na początku zdania, np. 2 Kor 1:3, Ef 1:3).",
+        "analysis_en": "The Greek clause 'ho ōn epi pantōn theos eulogētos' naturally modifies the immediately preceding noun, 'Christ.' Independent Pauline doxologies normally place 'blessed' (eulogētos) first in the clause (e.g., 2 Cor 1:3, Eph 1:3)."
+    },
+    {
+        "b": 43, "c": 20, "v": 28, "kind": "change", "group": "deity",
+        "ref_pl": "Dzieje 20:28", "ref_en": "Acts 20:28",
+        "category_pl": "Krew Boga / Chrystusa", "category_en": "Blood of God / Christ",
+        "change_type_pl": "Dopisek „swego własnego [Syna]” bez oparcia w grece",
+        "change_type_en": "Inserting '[Son]' where Greek says 'his own blood'",
+        "nwt_pl": "„abyście paśli zbór Boga, który On nabył krwią własnego Syna.”",
+        "nwt_en": "“to shepherd the congregation of God, which he purchased with the blood of his own Son.”",
+        "orig_focus": "τὴν ἐκκλησίαν τοῦ θεοῦ ἣν περιεποιήσατο διὰ τοῦ αἵματος τοῦ ἰδίου",
+        "analysis_pl": "W greckim tekście stoi „dia tou haimatos tou idiou” — dosłownie „przez krew własną” (lub „swego własnego”). W tekście nie ma słowa „Syna” (huios). W kontekście zboru „Boga” werset ten wyraża prawdę o nieskończonej wartości ofiary Chrystusa — Boga wcielonego.",
+        "analysis_en": "The Greek reads 'dia tou haimatos tou idiou' — literally 'through His own blood' (the word 'Son' / huios does not appear in the Greek text). Adding 'Son' alters the striking Christological statement of the verse."
+    },
+    {
+        "b": 44, "c": 10, "v": 13, "kind": "change", "group": "name",
         "ref_pl": "Rzymian 10:13", "ref_en": "Romans 10:13",
         "category_pl": "Wstawianie „Jehowa” w NT (237×)", "category_en": "Inserting 'Jehovah' in NT (237×)",
         "change_type_pl": "Zastąpienie greckiego „Kyrios” (Pan) imieniem „Jehowa”",
@@ -141,15 +172,51 @@ CASES = [
         "nwt_pl": "„Bo każdy, kto wzywa imienia Jehowy, będzie wybawiony.”",
         "nwt_en": "“For everyone who calls on the name of Jehovah will be saved.”",
         "orig_focus": "πᾶς γὰρ ὃς ἂν ἐπικαλέσηται τὸ ὄνομα κυρίου σωθήσεται",
-        "analysis_pl": "Wszystkie ponad 5 800 zachowanych greckich rękopisów Nowego Testamentu zawierają w tym miejscu słowo „Kyriou” (Pana), a nie tetragram. Co więcej, kontekst wersetów Rz 10:9–13 jednoznacznie wskazuje, że tym „Panem”, którego imię się wzywa, jest Jezus (cytujący proroctwo Joela 3:5 o JHWH!). NWT wstawia „Jehowa” 237 razy w NT bez oparcia w greckich manuskryptach NT.",
-        "analysis_en": "All 5,800+ surviving Greek New Testament manuscripts read 'Kyriou' (Lord), never the Tetragrammaton. Furthermore, Romans 10:9–13 identifies that 'Lord' as Jesus (applying Joel 2:32 about YHWH to Christ). NWT inserts 'Jehovah' 237 times in the NT without Greek NT manuscript support."
+        "analysis_pl": "Wszystkie ponad 5 800 zachowanych greckich rękopisów Nowego Testamentu zawierają w tym miejscu słowo „Kyriou” (Pana), a nie tetragram. Kontekst wersetów Rz 10:9–13 jednoznacznie wskazuje, że tym „Panem”, którego imię się wzywa, jest Jezus (cytujący proroctwo Joela 3:5 o JHWH!). NWT wstawia „Jehowa” 237 razy w NT bez oparcia w greckich manuskryptach NT.",
+        "analysis_en": "All 5,800+ surviving Greek NT manuscripts read 'Kyriou' (Lord), never the Tetragrammaton. Romans 10:9–13 identifies that 'Lord' as Jesus (applying Joel 2:32 about YHWH to Christ). NWT inserts 'Jehovah' 237 times in the NT without Greek NT manuscript support."
     },
     {
-        "b": 49, "c": 2, "v": 6,
+        "b": 0, "c": 1, "v": 2, "kind": "change", "group": "name",
+        "ref_pl": "Rodzaju 1:2", "ref_en": "Genesis 1:2",
+        "category_pl": "Osobowość Ducha Świętego", "category_en": "Personhood of the Holy Spirit",
+        "change_type_pl": "Zamiana „Ducha Bożego” na „czynną siłę”",
+        "change_type_en": "Replacing 'Spirit of God' with 'active force'",
+        "nwt_pl": "„a czynna siła Boża unosiła się nad powierzchnią wód.”",
+        "nwt_en": "“and God's active force was moving to and fro over the surface of the waters.”",
+        "orig_focus": "וְרוּחַ אֱלֹהִים מְרַחֶפֶת עַל־פְּנֵי הַמָּיִם",
+        "analysis_pl": "Hebrajskie „ruach Elohim” oznacza dosłownie „Duch Boga” (lub wiatr/tchnienie). Żadne uznane współczesne tłumaczenie akademickie nie wprowadza technicznej formuły „czynna siła” — została ona wprowadzona przez NWT, aby pozbawić Ducha Świętego cech osobowych (m.in. w Dz 5:3–4 można skłamać Duchowi Świętemu, czyli Bogu; w Ef 4:30 można Go zasmucić).",
+        "analysis_en": "Hebrew 'ruach Elohim' literally means 'Spirit of God' (or breath/wind). No mainstream academic translation renders it 'active force'; NWT introduces this phrase to portray the Holy Spirit as an impersonal energy rather than a Divine Person (cf. Acts 5:3–4, Eph 4:30)."
+    },
+    {
+        "b": 41, "c": 23, "v": 43, "kind": "change", "group": "other",
+        "ref_pl": "Łukasza 23:43", "ref_en": "Luke 23:43",
+        "category_pl": "Życie po śmierci", "category_en": "Afterlife / Soul",
+        "change_type_pl": "Przesunięcie dwukropka po słowie „dzisiaj”",
+        "change_type_en": "Moving the comma after 'today'",
+        "nwt_pl": "„Zaprawdę ci dzisiaj mówię: Będziesz ze mną w raju.”",
+        "nwt_en": "“Truly I tell you today, you will be with me in Paradise.”",
+        "orig_focus": "ἀμήν σοι λέγω σήμερον μετ᾽ ἐμοῦ ἔσῃ ἐν τῷ παραδείσῳ",
+        "analysis_pl": "W ponad 70 miejscach Ewangelii Jezus używa formuły „Zaprawdę powiadam ci/wam” (amēn soi legō) i NIGDY nie dodaje „dzisiaj mówię” (bo oczywiste jest, że mówi dzisiaj). Słowo „sēmeron” („dziś”) należy do obietnicy: „dziś będziesz ze Mną w raju”.",
+        "analysis_en": "Across 70+ occurrences in the Gospels, Jesus uses the formula 'Truly I say to you' and NEVER says 'I say to you today.' The adverb 'sēmeron' ('today') naturally modifies the promise: 'today you will be with me in Paradise.'"
+    },
+    {
+        "b": 39, "c": 25, "v": 46, "kind": "change", "group": "other",
+        "ref_pl": "Mateusza 25:46", "ref_en": "Matthew 25:46",
+        "category_pl": "Wieczność / Sąd ostateczny", "category_en": "Eternity / Final Judgment",
+        "change_type_pl": "Zamiana „kary wiecznej” na „wieczne odcięcie”",
+        "change_type_en": "Changing 'everlasting punishment' to 'cutting-off'",
+        "nwt_pl": "„I ci odejdą na wieczne odcięcie, ale prawi — do życia wiecznego.”",
+        "nwt_en": "“These will depart into everlasting cutting-off, but the righteous ones into everlasting life.”",
+        "orig_focus": "εἰς κόλασιν αἰώνιον ... εἰς ζωὴν αἰώνιον",
+        "analysis_pl": "Grecki rzeczownik „kolasis” w Nowym Testamencie i literaturze greckiej oznacza „karę/karcenie” (występuje też w 1 J 4:18, gdzie oznacza karę związaną z lękiem). Ponadto ten sam przymiotnik „aiōnios” opisuje w jednym zdaniu równolegle zarówno życie, jak i karę — nie można ich traktować asymetrycznie.",
+        "analysis_en": "Greek 'kolasis' means 'punishment/correction' (cf. 1 John 4:18). Moreover, the exact same adjective 'aiōnios' ('eternal/everlasting') modifies both 'punishment' and 'life' in parallel in this single verse."
+    },
+    {
+        "b": 49, "c": 2, "v": 6, "kind": "change", "group": "deity",
         "ref_pl": "Filipian 2:6", "ref_en": "Philippians 2:6",
         "category_pl": "Równość Chrystusa z Bogiem", "category_en": "Equality with God",
         "change_type_pl": "Zmiana sensu „być równym Bogu” na „zagarnięcie”",
-        "change_type_en": "Reframing 'equal with God' as something not possessed",
+        "change_type_en": "Reframing 'equal with God' as unpossessed",
         "nwt_pl": "„który chociaż istniał w postaci Bożej, nie brał pod uwagę zagarnięcia, mianowicie tego, żeby być równym Bogu.”",
         "nwt_en": "“who, although he was existing in God's form, gave no consideration to a seizure, namely, that he should be equal to God.”",
         "orig_focus": "ἐν μορφῇ θεοῦ ὑπάρχων οὐχ ἁρπαγμὸν ἡγήσατο τὸ εἶναι ἴσα θεῷ",
@@ -157,19 +224,19 @@ CASES = [
         "analysis_en": "Greek 'en morphē theou hyparchōn' denotes existing in the essential form/nature of God; He did not regard His equality with God as something to exploit/cling to, but emptied Himself (v. 7)."
     },
     {
-        "b": 60, "c": 1, "v": 1,
+        "b": 60, "c": 1, "v": 1, "kind": "change", "group": "deity",
         "ref_pl": "2 Piotra 1:1", "ref_en": "2 Peter 1:1",
         "category_pl": "Bóstwo Chrystusa", "category_en": "Deity of Christ",
         "change_type_pl": "Rozdzielenie tytułów Boga i Zbawiciela",
         "change_type_en": "Separating God and Savior into two figures",
-        "nwt_pl": "„dzięki prawości naszego Boga i Wybawcy, Jezusa Chrystusa” (w wyd. ang. 1984: „of our God and [the] Savior Jesus Christ”)",
+        "nwt_pl": "„dzięki prawości naszego Boga i Wybawcy, Jezusa Chrystusa” (ang. 1984: „of our God and [the] Savior Jesus Christ”)",
         "nwt_en": "“by the righteousness of our God and the Savior Jesus Christ”",
         "orig_focus": "τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰησοῦ Χριστοῦ",
         "analysis_pl": "Identyczna konstrukcja gramatyczna jak w Tytusa 2:13 (reguła Sharpa): jeden rodzajnik „tou” łączy „Boga naszego i Zbawiciela Jezusa Chrystusa” w jedną osobę. Co znamienne, kilka wersetów dalej (2 P 1:11) dokładnie tę samą grecką składnię („tou kyriou hēmōn kai sōtēros”) NWT tłumaczy już poprawnie jako jedną osobę („naszego Pana i Wybawcy Jezusa Chrystusa”).",
-        "analysis_en": "Exact same Granville Sharp construction as Titus 2:13: one article 'tou' unites 'our God and Savior Jesus Christ'. Remarkably, just ten verses later (2 Pet 1:11), the exact same Greek syntax ('tou kyriou hēmōn kai sōtēros') IS translated by NWT as one person."
+        "analysis_en": "Exact same Granville Sharp construction as Titus 2:13: one article 'tou' unites 'our God and Savior Jesus Christ'. Remarkably, just ten verses later (2 Pet 1:11), the exact same Greek syntax IS translated by NWT as one person."
     },
     {
-        "b": 39, "c": 27, "v": 32,
+        "b": 39, "c": 27, "v": 32, "kind": "change", "group": "other",
         "ref_pl": "Mateusza 27:32", "ref_en": "Matthew 27:32",
         "category_pl": "Krzyż Chrystusa", "category_en": "Cross of Christ",
         "change_type_pl": "Zamiana „krzyża” (stauros) na „pal męki”",
@@ -178,19 +245,19 @@ CASES = [
         "nwt_en": "“This man they pressed into service to carry his torture stake.”",
         "orig_focus": "ἵνα ἄρῃ τὸν σταυρὸν αὐτοῦ",
         "analysis_pl": "Choć w klasycznej grece (kilkaset lat wcześniej) „stauros” oznaczał pal, w I wieku n.e. w Imperium Rzymskim oznaczał rzymski krzyż z belką poprzeczną (patibulum). Potwierdzają to m.in. J 20:25 („ślady gwoździ” w liczbie mnogiej w rękach, nie jednego gwoździa) oraz Mt 27:37 (tabliczka z winą „nad Jego głową”, a nie nad rękami).",
-        "analysis_en": "While classical Greek centuries earlier used 'stauros' for a stake, in 1st-century Roman usage it referred to a cross with a crossbar. John 20:25 confirms plural 'nails' in His hands (not one nail), and Matt 27:37 places the inscription 'above His head' (not above His hands)."
+        "analysis_en": "While classical Greek centuries earlier used 'stauros' for a stake, in 1st-century Roman usage it meant a cross with a crossbar. John 20:25 confirms plural 'nails' in His hands, and Matt 27:37 places the inscription 'above His head' (not above His hands)."
     },
     {
-        "b": 65, "c": 1, "v": 17,
+        "b": 65, "c": 1, "v": 17, "kind": "context", "group": "prophecy",
         "ref_pl": "Objawienie 1:17–18", "ref_en": "Revelation 1:17–18",
         "category_pl": "Tytuły JHWH przypisane Jezusowi", "category_en": "YHWH Titles Applied to Jesus",
-        "change_type_pl": "Porównanie z Iz 44:6 („Pierwszy i Ostatni”)",
-        "change_type_en": "Cross-reference with Isa 44:6 ('First and Last')",
+        "change_type_pl": "Tekst zgodny — kluczowe porównanie z Iz 44:6",
+        "change_type_en": "Text matches — key cross-ref with Isa 44:6",
         "nwt_pl": "„Nie bój się. Ja jestem Pierwszy i Ostatni, i żyjący; i stałem się martwy, lecz oto żyję na wieki wieków.”",
         "nwt_en": "“Do not be fearful. I am the First and the Last, and the living one; and I became dead, but look! I am living forever and ever.”",
         "orig_focus": "ἐγώ εἰμι ὁ πρῶτος καὶ ὁ ἔσχατος",
-        "analysis_pl": "W Izajasza 44:6 sam JHWH mówi: „Ja jestem pierwszy i Ja jestem ostatni, a oprócz Mnie nie ma Boga”. Tutaj w Objawieniu 1:17–18 dokładnie tego samego absolutnego tytułu („Pierwszy i Ostatni”) używa ten, który „był umarły, a oto żyje” — zmartwychwstały Jezus Chrystus. To potężny dowód wewnętrznej spójności grafu ST ↔ NT.",
-        "analysis_en": "In Isaiah 44:6, YHWH declares: 'I am the First and I am the Last; besides Me there is no God.' Here in Rev 1:17–18, the exact same absolute title ('the First and the Last') is spoken by the One who 'was dead, and behold, I am alive forevermore' — Jesus Christ."
+        "analysis_pl": "W tym wersecie samo tłumaczenie NWT zachowuje oryginalne słowa — co czyni go niezwykle mocnym dowodem wewnętrznej spójności Biblii! W Izajasza 44:6 sam JHWH mówi: „Ja jestem pierwszy i Ja jestem ostatni, a oprócz Mnie nie ma Boga”. W Objawieniu 1:17–18 dokładnie tego samego absolutnego tytułu używa ten, który „był umarły, a oto żyje” — zmartwychwstały Jezus Chrystus.",
+        "analysis_en": "Here NWT preserves the wording — making it an even stronger demonstration of Scripture's internal unity! In Isaiah 44:6, YHWH declares: 'I am the First and I am the Last; besides Me there is no God.' In Rev 1:17–18, the exact same title is spoken by the One who 'was dead, and behold, I am alive forevermore' — Jesus Christ."
     },
 ]
 
