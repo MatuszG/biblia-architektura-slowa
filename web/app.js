@@ -25,12 +25,17 @@ const I18N = {
     loadingEdition: "Ładowanie wybranego wydania Biblii...",
     missingVerseNotice: "Brak odpowiednika (inna numeracja w tym wydaniu)",
     appTitle: "Biblia — Architektura Słowa",
+    appTitleShort: "Biblia",
+    appTitleRest: "Architektura Słowa",
     appSubtitle: "341 528 powiązań · 85 ksiąg w teście kanonu · 15 wydań",
     tabStart: "Start",
     catNavHome: "Start",
     catNavOverview: "1. Cały obraz",
+    catNavOverviewShort: "Obraz",
     catNavEvidence: "2. Badania i dowody",
+    catNavEvidenceShort: "Dowody",
     catNavStudy: "3. Tekst i studium",
+    catNavStudyShort: "Studium",
     tabArc: "Tęcza",
     tabNetwork: "66 Ksiąg",
     tabEntities: "Motywy",
@@ -45,8 +50,8 @@ const I18N = {
     heroLead: "Sprawdzamy na twardych danych, jak ściśle powiązana jest cała Biblia — i dajemy proste narzędzie do czytania jej w 15 wydaniach językowych.",
     heroCtaArc: "Zobacz Tęczę Powiązań",
     heroCtaReader: "Otwórz Czytnik (15 wydań)",
-    heroCtaSearch: "Szukaj w całej Biblii (Ctrl+K)",
-    heroCtaHow: "Jak czytać te dane? (?)",
+    heroCtaSearch: "Szukaj w całej Biblii",
+    heroCtaHow: "O projekcie i metodzie",
     hs1: "powiązań między wersetami",
     hs2: "rozpiętość powstawania (~40 autorów)",
     hs3: "w tym hebrajski i grecki oryginał",
@@ -151,10 +156,13 @@ const I18N = {
     langSecondary: "2:",
     langTertiary: "3:",
     diffToggle: "Podświetl różnice",
-    scopeAll: "Cała Biblia",
+    scopeAll: "Cała",
     scopeOt: "ST",
     scopeNt: "NT",
     btnSearch: "Szukaj",
+    btnBookmarksShort: "Zakładki",
+    markReadIdle: "Oznacz przeczytany",
+    markReadDone: "Przeczytano",
     btnAllBooksFilter: "Wszystkie księgi",
     notesDrawerTitle: "Twoje zakładki i notatki ze studium",
     notesDrawerDesc: "Zapisywane lokalnie w Twojej przeglądarce — możesz je wyeksportować lub wczytać kopię JSON.",
@@ -162,10 +170,12 @@ const I18N = {
     btnBackupJson: "Kopia (.json)",
     btnImportJson: "Importuj (.json)",
     readerHint: "Kliknij werset, aby zbadać jego odsyłacze po prawej, zapisać zakładkę, notatkę lub skopiować link. Skróty: ← / → rozdziały, / szukaj.",
+    readerHintTouch: "Wybierz dowolny werset, aby zbadać jego powiązania, zapisać zakładkę, notatkę lub skopiować link.",
+    readerHintKeys: "Skróty: ← / → zmieniają rozdział, / otwiera wyszukiwanie.",
     xrefTitle: "Odsyłacze wersetu",
     xtabLinks: "Odsyłacze",
-    xtabRadar: "Radar rozdz.",
-    xtabTrail: "Ślady i not.",
+    xtabRadar: "Rozdział",
+    xtabTrail: "Kontekst",
     mobileShowXrefs: "Pokaż ▲",
     xrefPrompt: "Kliknij werset po lewej stronie, aby zbadać jego powiązania w całej Biblii.",
     btnCopyVerse: "Kopiuj",
@@ -232,7 +242,7 @@ const I18N = {
     pfDesc: "Wybierz dwie dowolne księgi Biblii (np. Rodzaju i Objawienie) — algorytm BFS w grafie 1 189 rozdziałów wskaże najsilniejszą nić powiązań między nimi.",
     pfFrom: "Od:",
     pfTo: "Do:",
-    pfBtn: "Znajdź drogę",
+    pfBtn: "Znajdź najkrótszą ścieżkę",
     quizTitle: "Quiz: Skąd pochodzi to powiązanie?",
     quizDesc: "Sprawdź się na prawdziwych mostach ST ↔ NT z naszego grafu.",
     trackerTitle: "Twój postęp czytania Biblii",
@@ -273,12 +283,17 @@ const I18N = {
     loadingEdition: "Loading selected Bible edition...",
     missingVerseNotice: "No parallel verse (different versification in this edition)",
     appTitle: "The Bible — Architecture of the Word",
+    appTitleShort: "The Bible",
+    appTitleRest: "Architecture of the Word",
     appSubtitle: "341,528 links · 85-book canon test · 15 editions",
     tabStart: "Home",
     catNavHome: "Home",
     catNavOverview: "1. Big Picture",
+    catNavOverviewShort: "Overview",
     catNavEvidence: "2. Evidence & Tests",
+    catNavEvidenceShort: "Evidence",
     catNavStudy: "3. Text & Study",
+    catNavStudyShort: "Study",
     tabArc: "Arcs",
     tabNetwork: "66 Books",
     tabEntities: "Motifs",
@@ -293,8 +308,8 @@ const I18N = {
     heroLead: "Hard data showing how tightly Scripture connects across 1,500 years — paired with a clean 15-edition multilingual reader.",
     heroCtaArc: "View the Arc Rainbow",
     heroCtaReader: "Open Reader (15 editions)",
-    heroCtaSearch: "Search whole Bible (Ctrl+K)",
-    heroCtaHow: "How to read this? (?)",
+    heroCtaSearch: "Search whole Bible",
+    heroCtaHow: "About & Methodology",
     hs1: "verse cross-references",
     hs2: "composition span (~40 authors)",
     hs3: "incl. Hebrew & Greek originals",
@@ -399,10 +414,13 @@ const I18N = {
     langSecondary: "2:",
     langTertiary: "3:",
     diffToggle: "Highlight diffs",
-    scopeAll: "Whole Bible",
+    scopeAll: "All",
     scopeOt: "OT",
     scopeNt: "NT",
     btnSearch: "Search",
+    btnBookmarksShort: "Bookmarks",
+    markReadIdle: "Mark as read",
+    markReadDone: "Read",
     btnAllBooksFilter: "All books",
     notesDrawerTitle: "Your Bookmarks & Study Notes",
     notesDrawerDesc: "Stored locally in your browser — export to Markdown or JSON backup anytime.",
@@ -410,10 +428,12 @@ const I18N = {
     btnBackupJson: "Backup (.json)",
     btnImportJson: "Import (.json)",
     readerHint: "Click any verse to inspect cross-references on the right, bookmark it, add a note, or copy a link. Keys: ← / → chapters, / search.",
+    readerHintTouch: "Select any verse to inspect its cross-references, save a bookmark, add a note, or copy a link.",
+    readerHintKeys: "Keys: ← / → switch chapters, / focuses search.",
     xrefTitle: "Verse Cross-References",
     xtabLinks: "Cross-refs",
-    xtabRadar: "Ch. radar",
-    xtabTrail: "Trail & note",
+    xtabRadar: "Chapter",
+    xtabTrail: "Context",
     mobileShowXrefs: "Show ▲",
     xrefPrompt: "Click a verse on the left to explore its connections across the entire Bible.",
     btnCopyVerse: "Copy",
@@ -480,7 +500,7 @@ const I18N = {
     pfDesc: "Pick any two books/chapters (e.g. Genesis & Revelation) — BFS over the 1,189-chapter graph finds the strongest link chain connecting them.",
     pfFrom: "From:",
     pfTo: "To:",
-    pfBtn: "Find path",
+    pfBtn: "Find shortest path",
     quizTitle: "Quiz: Where does this bridge connect?",
     quizDesc: "Test yourself on real OT ↔ NT cross-references from the graph.",
     trackerTitle: "Your Bible Reading Progress",
@@ -623,10 +643,21 @@ const state = {
   studyIndex: new Map(),
 };
 
+const PL_BOOK_SHORT = [
+  "Rdz", "Wj", "Kpł", "Lb", "Pwt", "Joz", "Sdz", "Rt", "1Sm", "2Sm",
+  "1Krl", "2Krl", "1Krn", "2Krn", "Ezd", "Ne", "Est", "Hi", "Ps", "Prz",
+  "Koh", "Pnp", "Iz", "Jr", "Lm", "Ez", "Dn", "Oz", "Jl", "Am",
+  "Ab", "Jon", "Mi", "Na", "Ha", "So", "Ag", "Za", "Ml",
+  "Mt", "Mk", "Łk", "J", "Dz", "Rz", "1Kor", "2Kor", "Ga", "Ef",
+  "Flp", "Kol", "1Tes", "2Tes", "1Tm", "2Tm", "Tt", "Flm", "Hbr", "Jk",
+  "1P", "2P", "1J", "2J", "3J", "Jud", "Ap"
+];
+
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number(n).toLocaleString(state.uiLang === "pl" ? "pl-PL" : "en-US");
 const t = (key) => I18N[state.uiLang][key] || key;
 const bookName = (bIdx) => (state.uiLang === "pl" ? state.graph.books[bIdx].pl : state.graph.books[bIdx].en);
+const bookShort = (bIdx) => (state.uiLang === "pl" ? (PL_BOOK_SHORT[bIdx] || state.graph.books[bIdx].osis) : state.graph.books[bIdx].osis);
 const bookAuthor = (bIdx) => {
   const b = state.graph.books[bIdx];
   return state.uiLang === "pl" ? (b.author_pl || b.author) : (b.author_en || b.author);
@@ -656,7 +687,6 @@ function escapeHtml(s) {
 
 function highlightFoldedMatch(rawText, foldedQuery) {
   if (!foldedQuery) return escapeHtml(rawText);
-  // Build mapping from folded char index -> raw char start/end
   const normChars = [];
   const rawMap = [];
   const src = String(rawText ?? "");
@@ -669,14 +699,32 @@ function highlightFoldedMatch(rawText, foldedQuery) {
     }
   }
   const folded = normChars.join("");
-  const pos = folded.indexOf(foldedQuery);
-  if (pos === -1) return escapeHtml(src);
-  const startRaw = rawMap[pos];
-  const lastFoldIdx = pos + foldedQuery.length - 1;
-  let endRaw = rawMap[lastFoldIdx] + 1;
-  // Extend over any trailing combining marks belonging to the matched base character
-  while (endRaw < src.length && /[\u0300-\u036f\u0591-\u05C7]/.test(src[endRaw])) endRaw++;
-  return `${escapeHtml(src.slice(0, startRaw))}<mark>${escapeHtml(src.slice(startRaw, endRaw))}</mark>${escapeHtml(src.slice(endRaw))}`;
+  let searchFrom = 0;
+  const ranges = [];
+  while (searchFrom < folded.length) {
+    const pos = folded.indexOf(foldedQuery, searchFrom);
+    if (pos === -1) break;
+    let startRaw = rawMap[pos];
+    const lastFoldIdx = pos + foldedQuery.length - 1;
+    let endRaw = rawMap[lastFoldIdx] + 1;
+    // Extend highlight to full word boundaries so Polish inflected forms (e.g. "miłością") don't split visually
+    while (startRaw > 0 && /[\p{L}\p{N}\u0300-\u036f\u0591-\u05C7]/u.test(src[startRaw - 1])) startRaw--;
+    while (endRaw < src.length && /[\p{L}\p{N}\u0300-\u036f\u0591-\u05C7]/u.test(src[endRaw])) endRaw++;
+    if (ranges.length && startRaw <= ranges[ranges.length - 1][1]) {
+      ranges[ranges.length - 1][1] = Math.max(ranges[ranges.length - 1][1], endRaw);
+    } else {
+      ranges.push([startRaw, endRaw]);
+    }
+    searchFrom = pos + Math.max(1, foldedQuery.length);
+  }
+  if (ranges.length === 0) return escapeHtml(src);
+  let out = "", cursor = 0;
+  for (const [s, e] of ranges) {
+    out += escapeHtml(src.slice(cursor, s)) + `<mark>${escapeHtml(src.slice(s, e))}</mark>`;
+    cursor = e;
+  }
+  out += escapeHtml(src.slice(cursor));
+  return out;
 }
 
 function showToast(msg) {
@@ -1025,13 +1073,17 @@ function setupDelegatedActions() {
       drawEntityGraph();
       renderEntitySidebar(idx);
     } else if (action === "open-audit-case") {
+      e.stopPropagation();
       const q = el.getAttribute("data-q") || "";
       state.auditGroup = "all";
       state.auditVerdict = "all";
-      state.auditQuery = q.toLowerCase();
+      state.auditQuery = foldText(q);
       if ($("auditSearchInput")) $("auditSearchInput").value = q;
       switchTab("audit");
       renderTranslationAudit();
+    } else if (action === "open-hubs-tab") {
+      e.stopPropagation();
+      switchTab("hubs");
     } else if (action === "reset-audit") {
       state.auditGroup = "all";
       state.auditVerdict = "all";
@@ -1125,8 +1177,8 @@ function applyUiLang() {
     enBtn.setAttribute("aria-pressed", String(state.uiLang === "en"));
   }
   $("bibleSearchInput").placeholder = state.uiLang === "pl"
-    ? "Szukaj lub skocz (np. Jana 3:16, milosc)..."
-    : "Search or jump (e.g. John 3:16, love)...";
+    ? "Werset lub słowo (np. J 3:16)..."
+    : "Verse or word (e.g. Jn 3:16)...";
   $("auditSearchInput").placeholder = state.uiLang === "pl" ? "Filtruj (np. Jana, Izajasz, Bóg)..." : "Filter (e.g. John, Isaiah, God)...";
   $("verseNoteInput").placeholder = state.uiLang === "pl" ? "Twoja notatka do tego wersetu..." : "Your personal note on this verse...";
   if ($("xrefInnerFilter")) $("xrefInnerFilter").placeholder = state.uiLang === "pl" ? "Filtruj odsyłacze..." : "Filter cross-refs...";
@@ -1485,16 +1537,31 @@ function populateBookDropdowns() {
   populateChapterDropdown(state.readerBook, state.readerChap);
   if ($("pfBookA")) {
     const pa = $("pfBookA").value || "0", pb = $("pfBookB").value || "65";
-    $("pfBookA").innerHTML = opts;
-    $("pfBookB").innerHTML = opts;
+    const pfOpts = state.graph.books.map((b) => `<option value="${b.id}">${b.id + 1}. ${escapeHtml(bookName(b.id))}</option>`).join("");
+    $("pfBookA").innerHTML = pfOpts;
+    $("pfBookB").innerHTML = pfOpts;
     $("pfBookA").value = pa;
     $("pfBookB").value = pb;
+    populatePfChapSelect("pfChapA", parseInt(pa, 10), parseInt($("pfChapA")?.value || "1", 10));
+    populatePfChapSelect("pfChapB", parseInt(pb, 10), parseInt($("pfChapB")?.value || "1", 10));
   }
+}
+
+function populatePfChapSelect(selectId, bIdx, selectedChap = 1) {
+  const sel = $(selectId);
+  if (!sel || !state.graph.books[bIdx]) return;
+  const n = state.graph.books[bIdx].chapters;
+  const prefix = state.uiLang === "pl" ? "Rozdz." : "Ch.";
+  const clamped = Math.max(1, Math.min(n, selectedChap || 1));
+  let html = "";
+  for (let i = 1; i <= n; i++) html += `<option value="${i}">${prefix} ${i}</option>`;
+  sel.innerHTML = html;
+  sel.value = String(clamped);
 }
 
 function populateChapterDropdown(bIdx, selectedChap = 1) {
   const n = state.graph.books[bIdx].chapters;
-  const label = state.uiLang === "pl" ? "Rozdział" : "Chapter";
+  const label = state.uiLang === "pl" ? "Rozdz." : "Ch.";
   let html = "";
   for (let i = 1; i <= n; i++) html += `<option value="${i}">${label} ${i}</option>`;
   $("readerChapter").innerHTML = html;
@@ -1699,7 +1766,7 @@ function drawArcDiagram() {
         const x1 = yearToX(books[i].year), x2 = yearToX(books[j].year);
         const midX = (x1 + x2) / 2;
         const rx = Math.max(Math.abs(x2 - x1) / 2, 3);
-        const ry = Math.min(rx * (isNarrow ? 1.15 : 0.72), baseY - 16);
+        const ry = Math.min(rx * (isNarrow ? 1.45 : 0.78), baseY - 18);
         const span = Math.abs(books[i].year - books[j].year);
         let color;
         if (isCross) color = `rgba(168,85,247,${Math.min(0.15 + cnt / 800, 0.65)})`;
@@ -1715,7 +1782,8 @@ function drawArcDiagram() {
       }
     }
 
-    const keyLabels = isNarrow ? { 0: [0, 23], 18: [0, 23], 39: [-8, 23], 65: [2, 23] }
+    const keyLabels = isNarrow
+      ? { 0: [0, 21], 18: [0, 21], 22: [0, 21], 39: [-9, 20], 65: [3, 30] }
       : { 0: [0, 23], 17: [0, 23], 18: [0, 23], 22: [-14, 23], 26: [16, 23], 38: [0, 23], 39: [-14, 23], 65: [14, 23] };
     books.forEach((b, idx) => {
       const bx = yearToX(b.year);
@@ -1729,10 +1797,10 @@ function drawArcDiagram() {
       ctx.fill();
       ctx.globalAlpha = 1;
       if (isSel || keyLabels[idx]) {
-        const [ox, oy] = keyLabels[idx] || [0, 23];
+        const [ox, oy] = keyLabels[idx] || [0, 22];
         ctx.fillStyle = isSel ? pal.labelSel : pal.label;
         ctx.font = isSel ? "bold 10px Inter, sans-serif" : "9px Inter, sans-serif";
-        ctx.fillText(b.osis, bx + ox, baseY + oy);
+        ctx.fillText(bookShort(idx), bx + ox, baseY + oy);
       }
     });
     $("arcCountLabel").textContent = state.uiLang === "pl" ? `Oś czasu: ${fmt(drawn)} połączeń między księgami` : `Timeline: ${fmt(drawn)} book-to-book arcs`;
@@ -1798,7 +1866,7 @@ function drawArcDiagram() {
     ctx.globalAlpha = 1;
 
     const center = x1 + w / 2;
-    const lbl = w > 48 ? bookName(b.id) : b.osis;
+    const lbl = w > 48 ? bookName(b.id) : bookShort(b.id);
     ctx.font = isSel ? "bold 10.5px Inter, sans-serif" : "9.5px Inter, sans-serif";
     const textW = ctx.measureText(lbl).width;
     if (isSel || (w >= 14 && center - textW / 2 > lastLabelRight + 11)) {
@@ -1857,7 +1925,7 @@ function setupNetworkControls() {
     $("netModeMatrix").classList.remove("active");
     $("netThreshControl").classList.remove("hidden");
     $("matrixZoomRow").classList.add("hidden");
-    $("networkCanvasWrap").style.aspectRatio = "";
+    $("networkCanvasWrap").classList.remove("is-matrix");
     drawNetworkView();
   });
   $("netModeMatrix").addEventListener("click", () => {
@@ -1866,7 +1934,7 @@ function setupNetworkControls() {
     $("netModeCircle").classList.remove("active");
     $("netThreshControl").classList.add("hidden");
     $("matrixZoomRow").classList.remove("hidden");
-    if (window.innerWidth < 640) $("networkCanvasWrap").style.aspectRatio = "1 / 1";
+    $("networkCanvasWrap").classList.add("is-matrix");
     drawNetworkView();
   });
   document.querySelectorAll("#matrixZoomRow .chip").forEach((btn) => {
@@ -1892,12 +1960,12 @@ function setupNetworkControls() {
     return -1;
   };
   const matrixGeom = (rect) => {
-    const padL = 38, padT = 30, padR = 12, padB = 12;
+    const padL = 40, padT = 28, padR = 12, padB = 14;
     const { r0, r1, c0, c1 } = matrixRange();
     const nr = r1 - r0, nc = c1 - c0;
-    const size = Math.min(rect.width - padL - padR, rect.height - padT - padB);
-    const ox = (rect.width - size) / 2 + 12;
-    const oy = padT;
+    const size = Math.max(40, Math.min(rect.width - padL - padR, rect.height - padT - padB));
+    const ox = Math.round((rect.width - size + padL - padR) / 2);
+    const oy = Math.round(Math.max(padT, (rect.height - size + padT - padB) / 2));
     return { ox, oy, size, cellW: size / nc, cellH: size / nr, r0, r1, c0, c1 };
   };
 
@@ -1963,12 +2031,12 @@ function drawNetworkView() {
   const mat = state.graph.book_matrix;
 
   if (state.netMode === "matrix") {
-    const padL = 38, padT = 30, padR = 12, padB = 12;
+    const padL = 40, padT = 28, padR = 12, padB = 14;
     const { r0, r1, c0, c1 } = matrixRange();
     const nr = r1 - r0, nc = c1 - c0;
-    const size = Math.min(W - padL - padR, H - padT - padB);
-    const ox = (W - size) / 2 + 12;
-    const oy = padT;
+    const size = Math.max(40, Math.min(W - padL - padR, H - padT - padB));
+    const ox = Math.round((W - size + padL - padR) / 2);
+    const oy = Math.round(Math.max(padT, (H - size + padT - padB) / 2));
     const cellW = size / nc, cellH = size / nr;
 
     for (let r = r0; r < r1; r++) {
@@ -2003,11 +2071,11 @@ function drawNetworkView() {
     const step = nr > 40 ? 8 : 5;
     for (let r = r0; r < r1; r += step) {
       ctx.textAlign = "right";
-      ctx.fillText(books[r].osis, ox - 4, oy + (r - r0) * cellH + cellH / 2 + 3);
+      ctx.fillText(bookShort(r), ox - 5, oy + (r - r0) * cellH + cellH / 2 + 3);
     }
     for (let c = c0; c < c1; c += step) {
       ctx.textAlign = "center";
-      ctx.fillText(books[c].osis, ox + (c - c0) * cellW + cellW / 2, oy - 6);
+      ctx.fillText(bookShort(c), ox + (c - c0) * cellW + cellW / 2, oy - 6);
     }
     return;
   }
@@ -2068,8 +2136,8 @@ function drawNetworkView() {
     ctx.textBaseline = "middle";
     ctx.font = isF ? "bold 10px Inter, sans-serif" : (isNarrow ? "8.5px Inter, sans-serif" : "9.2px Inter, sans-serif");
     ctx.fillStyle = isF ? pal.headerGold : pal.label;
-    const nm = isNarrow ? books[i].osis : bookName(i);
-    ctx.fillText(nm.length > 12 ? books[i].osis : nm, 0, 0);
+    const nm = isNarrow ? bookShort(i) : bookName(i);
+    ctx.fillText(nm.length > 12 ? bookShort(i) : nm, 0, 0);
     ctx.restore();
   });
 }
@@ -2230,7 +2298,12 @@ function drawEntityGraph() {
     ctx.font = isF ? "bold 10px Inter, sans-serif" : (isNarrow ? "8.5px Inter, sans-serif" : "9.2px Inter, sans-serif");
     ctx.fillStyle = isF ? pal.headerGold : pal.label;
     let lbl = state.uiLang === "pl" ? p.e.pl : p.e.en;
-    if (isNarrow && lbl.length > 12) lbl = lbl.slice(0, 11) + "…";
+    if (isNarrow) {
+      lbl = lbl.split(" / ")[0].split(" (")[0];
+      const shortMap = { "Jezus Chrystus": "Jezus", "Jesus Christ": "Jesus", "Duch Święty": "Duch Św.", "Holy Spirit": "Spirit", "Zmartwychwstanie": "Zmartwychw.", "Resurrection": "Resurr.", "Miłosierdzie": "Miłosierdz." };
+      if (shortMap[lbl]) lbl = shortMap[lbl];
+      else if (lbl.length > 12) lbl = lbl.slice(0, 11) + "…";
+    }
     ctx.fillText(lbl, 0, 0);
     ctx.restore();
   });
@@ -2635,19 +2708,25 @@ function renderSearchResultsView() {
   $("searchResultsStats").textContent = ss.hits.length === 0
     ? ""
     : (isPl
-      ? `ST: ${fmt(otHits)} · NT: ${fmt(ntHits)} · w ${booksWithHits.length} księgach (bez limitu 80 — kliknij księgę, aby przefiltrować)`
-      : `OT: ${fmt(otHits)} · NT: ${fmt(ntHits)} · across ${booksWithHits.length} books (click any book pill to filter)`);
+      ? `ST: ${fmt(otHits)} · NT: ${fmt(ntHits)} · w ${booksWithHits.length} księgach — wybierz księgę poniżej, aby zawęzić`
+      : `OT: ${fmt(otHits)} · NT: ${fmt(ntHits)} · across ${booksWithHits.length} books — tap any book pill below to filter`);
 
   $("searchClearBookBtn")?.classList.toggle("hidden", ss.bookFilter < 0);
-  $("searchHistBooks").innerHTML = booksWithHits.slice(0, 12).map(({ b, cnt }) =>
-    `<button type="button" class="chip ${ss.bookFilter === b ? "active" : ""}" data-action="search-filter-book" data-b="${b}">${escapeHtml(bookName(b))} (${cnt})</button>`
-  ).join("");
-  drawSearchHistogram();
+  const histWrap = $("searchHistWrap");
+  if (histWrap) histWrap.classList.toggle("hidden", ss.hits.length === 0);
+  if (ss.hits.length > 0) {
+    $("searchHistBooks").innerHTML = booksWithHits.slice(0, 12).map(({ b, cnt }) =>
+      `<button type="button" class="chip ${ss.bookFilter === b ? "active" : ""}" data-action="search-filter-book" data-b="${b}">${escapeHtml(bookName(b))} (${cnt})</button>`
+    ).join("");
+    drawSearchHistogram();
+  } else {
+    $("searchHistBooks").innerHTML = "";
+  }
 
   const filtered = ss.bookFilter >= 0 ? ss.hits.filter((h) => h.b === ss.bookFilter) : ss.hits;
   const slice = filtered.slice(0, ss.shown);
   $("searchResultsList").innerHTML = filtered.length === 0
-    ? `<p class="muted">${isPl ? "Brak wyników w wybranym zakresie i przekładzie." : "No matches found in selected scope and translation."}</p>`
+    ? `<div class="search-empty-state"><strong>${isPl ? "Brak dopasowań w wybranym zakresie i wydaniu." : "No matches in the selected scope and edition."}</strong><br/><span class="muted">${isPl ? "Spróbuj wpisać krótszy rdzeń słowa (np. „przymierz” zamiast pełnej odmiany) albo przełącz zakres na „Cała”." : "Try a shorter word stem or switch the scope to 'All'."}</span></div>`
     : slice.map((h) => `
         <div class="search-hit" role="button" tabindex="0" data-action="jump-reader" data-b="${h.b}" data-c="${h.c}" data-v="${h.v}">
           <strong style="color:var(--gold)">${escapeHtml(bookName(h.b))} ${h.c}:${h.v}</strong>
@@ -2665,11 +2744,11 @@ function syncMarkReadBtn() {
   const btn = $("markReadBtn");
   if (!btn) return;
   const isDone = !!state.readChaps[chapKey(state.readerBook, state.readerChap)];
-  btn.textContent = isDone ? "✓" : "○";
-  btn.style.color = isDone ? "var(--pos)" : "";
-  btn.style.borderColor = isDone ? "var(--pos)" : "";
+  btn.classList.toggle("is-read", isDone);
+  if ($("markReadIcon")) $("markReadIcon").textContent = isDone ? "✓" : "○";
+  if ($("markReadLabel")) $("markReadLabel").textContent = isDone ? t("markReadDone") : t("markReadIdle");
   btn.title = state.uiLang === "pl"
-    ? (isDone ? "Przeczytane (kliknij, aby cofnąć)" : "Oznacz rozdział jako przeczytany")
+    ? (isDone ? "Przeczytano (kliknij, aby cofnąć)" : "Oznacz rozdział jako przeczytany")
     : (isDone ? "Read (click to undo)" : "Mark chapter as read");
 }
 
@@ -2836,15 +2915,19 @@ async function renderReaderChapter() {
       return `<div class="verse-col ${isRtl ? "rtl" : ""}">${langs.length > 1 ? `<span class="verse-lang-tag">${escapeHtml(ed?.lang || code)}</span>` : ""}<span class="verse-num">${vNum}</span>${rendered}</div>`;
     }).join("");
 
+    const auditCaseForVerse = hasAudit ? state.auditIndex.get(vk) : null;
     const ctxBadges = (hasAudit || hasHub)
-      ? `<span class="verse-context-badges">${hasAudit ? `<span class="v-ctx-pill is-audit" title="Audyt przekładów">${state.uiLang === "pl" ? "Audyt" : "Audit"}</span>` : ""}${hasHub ? `<span class="v-ctx-pill is-hub" title="Top 40 Hubs">#${state.hubIndex.get(vk).rank} Hub</span>` : ""}</span>`
+      ? `<span class="verse-context-badges">${hasAudit ? `<button type="button" class="v-ctx-pill is-audit" data-action="open-audit-case" data-q="${escapeHtml(auditCaseForVerse.ref_en)}" title="Otwórz w Audycie Przekładów">${state.uiLang === "pl" ? "Audyt" : "Audit"}</button>` : ""}${hasHub ? `<button type="button" class="v-ctx-pill is-hub" data-action="open-hubs-tab" title="Werset-zwornik (Top 40 Hubs)">#${state.hubIndex.get(vk).rank} Hub</button>` : ""}</span>`
+      : "";
+    const headLeft = `${isBm ? `<span class="verse-bm-star" title="${state.uiLang === "pl" ? "Zapisano w zakładkach" : "Bookmarked"}">★</span>` : ""}${ctxBadges}`;
+    const headRight = xCount > 0 ? `<span class="verse-xref-pill">⇄ ${xCount}</span>` : "";
+    const rowHead = (headLeft || headRight)
+      ? `<div class="verse-row-head"><div class="verse-head-left">${headLeft}</div><div class="verse-head-right">${headRight}</div></div>`
       : "";
 
     rows.push(`
       <div class="verse-row ${vNum === state.readerSelectedVerse ? "selected" : ""}" role="button" tabindex="0" data-action="select-verse" data-verse="${vNum}">
-        ${xCount > 0 ? `<span class="verse-xref-pill">⇄ ${xCount}</span>` : ""}
-        ${isBm ? `<span class="verse-bm-star">★</span>` : ""}
-        ${ctxBadges}
+        ${rowHead}
         <div class="verse-grid" data-cols="${langs.length}">${colsHtml}</div>
       </div>`);
   }
@@ -2943,7 +3026,11 @@ async function selectVerseInReader(vNum, updateHash = true) {
       <div class="xref-item" role="button" tabindex="0" data-action="jump-reader" data-b="${tb}" data-c="${tc}" data-v="${tv}">
         <div class="xref-item-top">
           <strong>${escapeHtml(lbl)}</strong>
-          <span><span class="${isOT ? "tag-ot" : "tag-nt"}">${isOT ? t("ot") : t("nt")}</span> · <span class="muted">~${Math.abs(curBook.year - targetBook.year)} ${escapeHtml(t("yearsApart"))} · ★ ${votes}</span></span>
+          <span class="xref-item-meta">
+            <span class="${isOT ? "tag-ot" : "tag-nt"}">${isOT ? t("ot") : t("nt")}</span>
+            <span class="muted xref-nowrap">~${Math.abs(curBook.year - targetBook.year)} ${escapeHtml(t("yearsApart"))}</span>
+            <span class="muted xref-nowrap">★ ${votes}</span>
+          </span>
         </div>
         <div class="xref-item-text">${escapeHtml(getVerseText(state.langPrimary, tb, tc, tv))}</div>
       </div>`;
@@ -3001,12 +3088,12 @@ function renderComparison() {
   $("compTable").querySelector("tbody").innerHTML = works.map((w, idx) => `
     <tr class="${idx === 0 ? "bible-row" : (idx === works.length - 1 ? "ctrl-row" : "")}">
       <td>${escapeHtml(isPl ? w.name_pl : w.name_en)}</td>
-      <td><span class="muted">${escapeHtml(isPl ? (w.authors_pl || w.authors) : (w.authors_en || w.authors))}</span><br/><small class="muted">${escapeHtml(isPl ? (w.era_pl || w.era) : (w.era_en || w.era))}</small></td>
-      <td>${fmt(w.total_words)}</td>
-      <td><strong style="color:${idx === 0 ? "var(--gold)" : "var(--text)"}">${w.long_dist_motifs_per_100k}</strong></td>
-      <td>${(w.mean_lr_sim * 100).toFixed(2)}%</td>
-      <td>${(w.mean_cross_half_sim * 100).toFixed(2)}%</td>
-      <td>${(w.lr_graph_density * 100).toFixed(1)}%</td>
+      <td class="td-wide" data-label="${escapeHtml(t("thAuthors"))}"><span class="muted">${escapeHtml(isPl ? (w.authors_pl || w.authors) : (w.authors_en || w.authors))}</span> · <small class="muted">${escapeHtml(isPl ? (w.era_pl || w.era) : (w.era_en || w.era))}</small></td>
+      <td data-label="${escapeHtml(t("thWords"))}">${fmt(w.total_words)}</td>
+      <td data-label="${escapeHtml(t("thMotifs"))}"><strong style="color:${idx === 0 ? "var(--gold)" : "var(--text)"}">${w.long_dist_motifs_per_100k}</strong></td>
+      <td data-label="${escapeHtml(t("thLrSim"))}">${(w.mean_lr_sim * 100).toFixed(2)}%</td>
+      <td data-label="${escapeHtml(t("thCrossHalf"))}">${(w.mean_cross_half_sim * 100).toFixed(2)}%</td>
+      <td data-label="${escapeHtml(t("thDensity"))}">${(w.lr_graph_density * 100).toFixed(1)}%</td>
     </tr>`).join("");
 
   const maxMotif = Math.max(...works.map((w) => w.long_dist_motifs_per_100k));
@@ -3128,13 +3215,13 @@ function renderCanonTable() {
     return `
       <tr class="${cls}">
         <td>${b.idx < 66 ? `<button type="button" class="btn-ghost btn-sm" data-action="jump-reader" data-b="${b.idx}" data-c="1" data-v="1">${escapeHtml(isPl ? b.name_pl : b.name_en)}</button>` : `<strong>${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong>`}</td>
-        <td><span class="muted">${escapeHtml(isPl ? b.group_label_pl : b.group_label_en)}</span></td>
-        <td><span class="muted">${escapeHtml(isPl ? (b.era_pl || b.era) : (b.era_en || b.era))}</span></td>
-        <td>${fmt(b.words)}</td>
-        <td>${(b.sim_canon * 100).toFixed(2)}%</td>
-        <td><span class="${b.z_score < 0 ? "delta-neg" : "delta-pos"}">${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</span> / <span class="${b.z_score_web < 0 ? "delta-neg" : "delta-pos"}">${b.z_score_web >= 0 ? "+" : ""}${b.z_score_web}σ</span></td>
-        <td>${(b.sim_ot * 100).toFixed(2)}%</td>
-        <td><small class="muted">${escapeHtml(nbs)}</small></td>
+        <td data-label="${escapeHtml(t("thGroup"))}"><span class="muted">${escapeHtml(isPl ? b.group_label_pl : b.group_label_en)}</span></td>
+        <td data-label="${escapeHtml(t("thEra"))}"><span class="muted">${escapeHtml(isPl ? (b.era_pl || b.era) : (b.era_en || b.era))}</span></td>
+        <td data-label="${escapeHtml(t("thTokens"))}">${fmt(b.words)}</td>
+        <td data-label="${escapeHtml(t("thCanonFit"))}">${(b.sim_canon * 100).toFixed(2)}%</td>
+        <td data-label="${escapeHtml(t("thZscore"))}"><span class="${b.z_score < 0 ? "delta-neg" : "delta-pos"}">${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</span> / <span class="${b.z_score_web < 0 ? "delta-neg" : "delta-pos"}">${b.z_score_web >= 0 ? "+" : ""}${b.z_score_web}σ</span></td>
+        <td data-label="${escapeHtml(t("thOtFit"))}">${(b.sim_ot * 100).toFixed(2)}%</td>
+        <td class="td-wide" data-label="${escapeHtml(t("thNeighbors"))}"><small class="muted">${escapeHtml(nbs)}</small></td>
       </tr>`;
   }).join("");
 }
@@ -3159,10 +3246,10 @@ function renderCanonTest() {
   $("canonScenarioTable").querySelector("tbody").innerHTML = scs.map((sc, i) => `
     <tr class="${i === 0 ? "bible-row" : (i === 3 ? "fathers-row" : (i === 4 ? "ctrl-row" : ""))}">
       <td>${escapeHtml(isPl ? sc.name_pl : sc.name_en)}</td>
-      <td>${sc.book_count}</td>
-      <td>${(sc.mean_sim * 100).toFixed(2)}% ${i > 0 ? `(${fmtD(sc.delta_sim_pct)})` : ""}</td>
-      <td>${(sc.graph_density * 100).toFixed(1)}% ${i > 0 ? `(${fmtD(sc.delta_dens_pct)})` : ""}</td>
-      <td>${(sc.ot_nt_bridge * 100).toFixed(2)}% ${i > 0 ? `(${fmtD(sc.delta_ot_nt_pct)})` : ""}</td>
+      <td data-label="${escapeHtml(t("thBooksCnt"))}">${sc.book_count}</td>
+      <td data-label="${escapeHtml(t("thMeanSim"))}">${(sc.mean_sim * 100).toFixed(2)}% ${i > 0 ? `(${fmtD(sc.delta_sim_pct)})` : ""}</td>
+      <td data-label="${escapeHtml(t("thGraphDens"))}">${(sc.graph_density * 100).toFixed(1)}% ${i > 0 ? `(${fmtD(sc.delta_dens_pct)})` : ""}</td>
+      <td data-label="${escapeHtml(t("thOtNtBridge"))}">${(sc.ot_nt_bridge * 100).toFixed(2)}% ${i > 0 ? `(${fmtD(sc.delta_ot_nt_pct)})` : ""}</td>
     </tr>`).join("");
 
   const gospels = state.canonTest.gospel_compare;
@@ -3232,22 +3319,35 @@ function drawCanonMap() {
     return map[b.id] || (isPl ? b.name_pl : b.name_en);
   };
   ctx.font = "bold 9px Inter, sans-serif";
+  const haloColor = pal.isLight ? "rgba(250,246,238,0.92)" : "rgba(7,10,18,0.9)";
   labelCandidates.forEach(({ b, px, py }) => {
     const lbl = shortLabel(b);
-    const w = ctx.measureText(lbl).width + 8, h = 14;
-    const offsets = [[7, 3], [-w - 5, 3], [7, -9], [-w - 5, -9], [7, 14], [-w - 5, 14], [-w / 2, -11], [-w / 2, 16]];
+    const w = ctx.measureText(lbl).width + 12, h = 16;
+    const offsets = [[8, 3], [-w - 4, 3], [8, -10], [-w - 4, -10], [8, 15], [-w - 4, 15], [-w / 2, -12], [-w / 2, 17]];
     for (const [dx, dy] of offsets) {
-      const bx = px + dx, by = py + dy - h + 2;
-      if (bx < 4 || bx + w > W - 4 || by < 4 || by + h > H - 4) continue;
+      const bx = px + dx, by = py + dy - h + 3;
+      if (bx < 6 || bx + w > W - 6 || by < 14 || by + h > H - 14) continue;
       if (!placedBoxes.some((r) => !(bx + w < r.x || bx > r.x + r.w || by + h < r.y || by > r.y + r.h))) {
         placedBoxes.push({ x: bx, y: by, w, h });
-        ctx.fillStyle = b.group === "nt_apocrypha" ? pal.gnosticLbl : (b.group === "fathers" ? pal.fathersLbl : pal.canonLbl);
+        ctx.save();
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = haloColor;
         ctx.textAlign = "left";
-        ctx.fillText(lbl, bx + 2, py + dy);
+        ctx.strokeText(lbl, bx + 3, py + dy);
+        ctx.fillStyle = b.group === "nt_apocrypha" ? pal.gnosticLbl : (b.group === "fathers" ? pal.fathersLbl : pal.canonLbl);
+        ctx.fillText(lbl, bx + 3, py + dy);
+        ctx.restore();
         break;
       }
     }
   });
+  ctx.fillStyle = pal.axisLabel;
+  ctx.font = "600 9px Inter, sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText(isPl ? "← Klaster ST (Hebrajski)" : "← OT Cluster", 10, H - 8);
+  ctx.textAlign = "right";
+  ctx.fillText(isPl ? "Klaster NT (Grecki) →" : "NT Cluster →", W - 10, H - 8);
 }
 
 // ==================== TAB 7: TRANSLATION AUDIT (22 CASES) ====================
@@ -3311,11 +3411,13 @@ function renderTranslationAudit() {
     return `
       <div class="audit-card">
         <div class="audit-card-head">
-          <div>
-            <strong style="font-size:1.05rem;color:var(--gold)">${escapeHtml(isPl ? c.ref_pl : c.ref_en)}</strong>
-            <span class="badge" style="margin-left:8px">${escapeHtml(isPl ? c.category_pl : c.category_en)}</span>
-            <span class="badge" style="margin-left:6px;${badgeStyle}">${verdictLabel}</span>
-            <span class="muted" style="margin-left:8px;font-size:0.78rem">${escapeHtml(isPl ? c.change_type_pl : c.change_type_en)}</span>
+          <div class="audit-head-main">
+            <div class="audit-head-badges">
+              <strong style="font-size:1.08rem;color:var(--gold)">${escapeHtml(isPl ? c.ref_pl : c.ref_en)}</strong>
+              <span class="badge">${escapeHtml(isPl ? c.category_pl : c.category_en)}</span>
+              <span class="badge" style="${badgeStyle}">${verdictLabel}</span>
+            </div>
+            <div class="audit-change-note">${escapeHtml(isPl ? c.change_type_pl : c.change_type_en)}</div>
           </div>
           <button type="button" class="btn-primary btn-sm" data-action="jump-reader" data-b="${c.b}" data-c="${c.c}" data-v="${c.v}">${isPl ? "Otwórz w czytniku" : "Open in Reader"}</button>
         </div>
@@ -3344,6 +3446,8 @@ function renderTranslationAudit() {
 
 // ==================== TAB 8: PATHFINDER, QUIZ, TRACKER, STUDY PATHS & HUBS ====================
 function setupPathfinder() {
+  $("pfBookA")?.addEventListener("change", (e) => populatePfChapSelect("pfChapA", parseInt(e.target.value, 10), 1));
+  $("pfBookB")?.addEventListener("change", (e) => populatePfChapSelect("pfChapB", parseInt(e.target.value, 10), 1));
   $("pfFindBtn")?.addEventListener("click", runPathfinder);
 }
 
@@ -3468,7 +3572,7 @@ function renderReadingTracker() {
     let done = 0;
     for (let c = 1; c <= b.chapters; c++) if (state.readChaps[chapKey(b.id, c)]) done++;
     const cls = done === b.chapters ? "is-done" : (done > 0 ? "is-part" : "");
-    return `<button type="button" class="tracker-pill ${cls}" data-action="jump-reader" data-b="${b.id}" data-c="1" data-v="1" title="${escapeHtml(bookName(b.id))}: ${done}/${b.chapters}">${escapeHtml(b.osis)}<br/>${done}/${b.chapters}</button>`;
+    return `<button type="button" class="tracker-pill ${cls}" data-action="jump-reader" data-b="${b.id}" data-c="1" data-v="1" title="${escapeHtml(bookName(b.id))}: ${done}/${b.chapters}">${escapeHtml(bookShort(b.id))}<br/>${done}/${b.chapters}</button>`;
   }).join("");
 }
 
@@ -3583,7 +3687,7 @@ function renderOmniboxResults(raw) {
   if (ref) {
     items.push(`<button type="button" class="omni-item" data-action="jump-reader" data-b="${ref.b}" data-c="${ref.c}" data-v="${ref.v}"><span><strong>${escapeHtml(bookName(ref.b))} ${ref.c}:${ref.v}</strong></span><small>${isPl ? "Skocz do wersetu" : "Jump to verse"}</small></button>`);
   }
-  items.push(`<button type="button" class="omni-item" data-action="omni-term" data-q="${escapeHtml(q)}"><span><strong>${isPl ? "Szukaj w całej Biblii:" : "Full concordance search:"}</strong> „${escapeHtml(q)}”</span><small>${isPl ? "Bez limitu 80" : "Uncapped"}</small></button>`);
+  items.push(`<button type="button" class="omni-item" data-action="omni-term" data-q="${escapeHtml(q)}"><span><strong>${isPl ? "Szukaj w całej Biblii:" : "Full concordance search:"}</strong> „${escapeHtml(q)}”</span><small>${isPl ? "Pełna konkordancja" : "All 66 books"}</small></button>`);
 
   if (state.extra) {
     state.extra.entities
@@ -3626,11 +3730,11 @@ function renderMethodology() {
 
   $("nullModelsTable").querySelector("tbody").innerHTML = r.graph.thresholds.map((tRow) => `
     <tr>
-      <td><strong>≥ ${tRow.threshold}</strong></td>
-      <td>${fmt(tRow.edges)}</td>
-      <td><strong>${tRow.C}</strong> / ${tRow.C_er} / ${tRow.C_config}</td>
-      <td>${tRow.L} / ${tRow.L_er} / ${tRow.L_config}</td>
-      <td><strong class="delta-pos">${tRow.sigma_er}</strong> / <strong style="color:var(--info)">${tRow.sigma_config}</strong></td>
+      <td><strong>${escapeHtml(t("thThreshold"))} ≥ ${tRow.threshold}</strong></td>
+      <td data-label="${escapeHtml(t("thEdges"))}">${fmt(tRow.edges)}</td>
+      <td data-label="C / ER / CFG"><strong>${tRow.C}</strong> / ${tRow.C_er} / ${tRow.C_config}</td>
+      <td data-label="L / ER / CFG">${tRow.L} / ${tRow.L_er} / ${tRow.L_config}</td>
+      <td data-label="σ (ER / CFG)"><strong class="delta-pos">${tRow.sigma_er}</strong> / <strong style="color:var(--info)">${tRow.sigma_config}</strong></td>
     </tr>`).join("");
 
   const ct = r.graph.cross_testament;
@@ -3653,7 +3757,7 @@ function renderMethodology() {
 
   $("litRobTable").querySelector("tbody").innerHTML = r.literature.map((row) => {
     const cls = row.key === "bible_full" ? "bible-row" : (row.key === "control" ? "ctrl-row" : (row.is_bible ? "fathers-row" : ""));
-    return `<tr class="${cls}"><td>${escapeHtml(isPl ? row.name_pl : row.name_en)}</td><td>${fmt(row.total_words)}</td><td><strong>${row.lr_motifs_per_100k}</strong></td><td>${row.recurring_per_100k}</td><td><strong>${row.lr_ratio_vs_shuffle.toFixed(3)}</strong></td></tr>`;
+    return `<tr class="${cls}"><td>${escapeHtml(isPl ? row.name_pl : row.name_en)}</td><td data-label="${escapeHtml(t("thWords"))}">${fmt(row.total_words)}</td><td data-label="${escapeHtml(t("thLr25"))}"><strong>${row.lr_motifs_per_100k}</strong></td><td data-label="${escapeHtml(t("thAllRec"))}">${row.recurring_per_100k}</td><td data-label="obs / shuffle"><strong>${row.lr_ratio_vs_shuffle.toFixed(3)}</strong></td></tr>`;
   }).join("");
 
   const rawById = Object.fromEntries(state.canonTest.books.map((b) => [b.id, b]));
@@ -3667,7 +3771,7 @@ function renderMethodology() {
     const rawZ = raw ? raw.z_score : 0;
     const diff = +(b.z_len_ctrl - rawZ).toFixed(2);
     const cls = b.group === "nt_apocrypha" ? "ctrl-row" : (b.group === "fathers" ? "fathers-row" : "");
-    return `<tr class="${cls}"><td><strong>${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong></td><td><span class="muted">${escapeHtml(grpLabels[b.group] || b.group)}</span></td><td>${fmt(b.tokens)}</td><td><span class="${rawZ < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(rawZ)}</span></td><td><strong class="${b.z_len_ctrl < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(b.z_len_ctrl)}</strong></td><td><span class="${diff < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(diff)}</span></td></tr>`;
+    return `<tr class="${cls}"><td><strong>${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong></td><td data-label="${escapeHtml(t("thGroup"))}"><span class="muted">${escapeHtml(grpLabels[b.group] || b.group)}</span></td><td data-label="${escapeHtml(t("thTokens"))}">${fmt(b.tokens)}</td><td data-label="${escapeHtml(t("thZFull"))}"><span class="${rawZ < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(rawZ)}</span></td><td data-label="${escapeHtml(t("thZLen"))}"><strong class="${b.z_len_ctrl < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(b.z_len_ctrl)}</strong></td><td data-label="${escapeHtml(t("thDelta"))}"><span class="${diff < 0 ? "delta-neg" : "delta-pos"}">${fmtZ(diff)}</span></td></tr>`;
   }).join("");
 }
 
@@ -3694,8 +3798,12 @@ function renderHome() {
   if (rBar && state.lastRead && state.graph.books[state.lastRead.b]) {
     const lr = state.lastRead;
     const bmCnt = Object.keys(state.bookmarks).length;
+    const bmWordPl = bmCnt === 1 ? "zakładka" : ((bmCnt % 10 >= 2 && bmCnt % 10 <= 4 && (bmCnt % 100 < 12 || bmCnt % 100 > 14)) ? "zakładki" : "zakładek");
+    const bmPart = bmCnt > 0
+      ? ` <span class="xref-nowrap muted">· ${bmCnt} ${isPl ? bmWordPl : (bmCnt === 1 ? "bookmark" : "bookmarks")}</span>`
+      : "";
     rBar.classList.remove("hidden");
-    rBar.innerHTML = `<span>${isPl ? "Kontynuuj czytanie:" : "Resume reading:"} <strong>${escapeHtml(bookName(lr.b))} ${lr.c}:${lr.v}</strong>${bmCnt > 0 ? ` · ${bmCnt} ${isPl ? "zakł." : "bookmarks"}` : ""}</span>
+    rBar.innerHTML = `<span>${isPl ? "Kontynuuj czytanie:" : "Resume reading:"} <strong class="xref-nowrap">${escapeHtml(bookName(lr.b))} ${lr.c}:${lr.v}</strong>${bmPart}</span>
       <button type="button" class="btn-primary btn-sm" data-action="jump-reader" data-b="${lr.b}" data-c="${lr.c}" data-v="${lr.v}">${isPl ? "Otwórz rozdział →" : "Open chapter →"}</button>`;
   } else if (rBar) {
     rBar.classList.add("hidden");

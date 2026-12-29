@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap&subset=latin-ext,greek,hebrew" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link" data-i18n="skipToMain">Przejdź do treści</a>
@@ -24,8 +24,8 @@
     <div class="topbar-top">
       <div class="brand" id="brandHome" role="button" tabindex="0" title="Strona główna">
         <div class="brand-icon" aria-hidden="true">✦</div>
-        <div>
-          <h1 data-i18n="appTitle">Biblia — Architektura Słowa</h1>
+        <div class="brand-text">
+          <h1><span data-i18n="appTitleShort">Biblia</span><span class="brand-title-sep"> — </span><span class="brand-title-rest" data-i18n="appTitleRest">Architektura Słowa</span></h1>
           <p class="subtitle" data-i18n="appSubtitle">341 528 powiązań · 85 ksiąg w teście kanonu · 15 wydań</p>
         </div>
       </div>
@@ -70,9 +70,21 @@
         <svg class="cat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
         <span data-i18n="catNavHome">Start</span>
       </button>
-      <button type="button" class="cat-tab" data-cat="overview" data-i18n="catNavOverview">1. Cały obraz</button>
-      <button type="button" class="cat-tab" data-cat="evidence" data-i18n="catNavEvidence">2. Badania i dowody</button>
-      <button type="button" class="cat-tab" data-cat="study" data-i18n="catNavStudy">3. Tekst i studium</button>
+      <button type="button" class="cat-tab" data-cat="overview">
+        <svg class="cat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>
+        <span class="cat-lbl-full" data-i18n="catNavOverview">1. Cały obraz</span>
+        <span class="cat-lbl-short" data-i18n="catNavOverviewShort">Obraz</span>
+      </button>
+      <button type="button" class="cat-tab" data-cat="evidence">
+        <svg class="cat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span class="cat-lbl-full" data-i18n="catNavEvidence">2. Badania i dowody</span>
+        <span class="cat-lbl-short" data-i18n="catNavEvidenceShort">Dowody</span>
+      </button>
+      <button type="button" class="cat-tab" data-cat="study">
+        <svg class="cat-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5Z"/></svg>
+        <span class="cat-lbl-full" data-i18n="catNavStudy">3. Tekst i studium</span>
+        <span class="cat-lbl-short" data-i18n="catNavStudyShort">Studium</span>
+      </button>
     </nav>
 
     <div id="subnavBar" class="subnav-bar hidden" role="tablist" aria-label="Widoki w kategorii">
@@ -103,9 +115,9 @@
         </p>
         <div class="hero-cta-row">
           <button type="button" class="btn-primary btn-lg" data-action="switch-tab" data-tab="arc" data-i18n="heroCtaArc">Zobacz Tęczę Powiązań</button>
-          <button type="button" class="btn-ghost btn-lg" data-action="jump-reader" data-b="0" data-c="1" data-v="1" data-i18n="heroCtaReader">Otwórz Czytnik (15 wydań)</button>
-          <button type="button" class="btn-ghost btn-lg" data-action="open-omnibox" data-i18n="heroCtaSearch">Szukaj w całej Biblii (Ctrl+K)</button>
-          <button type="button" class="btn-ghost btn-lg" data-action="open-help" data-i18n="heroCtaHow">Jak czytać te dane? (?)</button>
+          <button type="button" class="btn-ghost btn-lg hero-cta-strong" data-action="jump-reader" data-b="0" data-c="1" data-v="1" data-i18n="heroCtaReader">Otwórz Czytnik (15 wydań)</button>
+          <button type="button" class="btn-ghost btn-lg" data-action="open-omnibox"><span data-i18n="heroCtaSearch">Szukaj w całej Biblii</span> <kbd class="desktop-kbd">Ctrl+K</kbd></button>
+          <button type="button" class="btn-ghost btn-lg" data-action="open-help" data-i18n="heroCtaHow">O projekcie i metodzie</button>
         </div>
 
         <div class="hero-stats-strip">
@@ -358,32 +370,40 @@
             <select id="readerChapter" aria-label="Rozdział"></select>
             <button type="button" id="prevChapBtn" class="btn-icon" title="Poprzedni rozdział (←)" aria-label="Poprzedni rozdział">◀</button>
             <button type="button" id="nextChapBtn" class="btn-icon" title="Następny rozdział (→)" aria-label="Następny rozdział">▶</button>
-            <button type="button" id="fontDecBtn" class="btn-icon" title="Zmniejsz czcionkę" aria-label="Zmniejsz czcionkę">A−</button>
-            <button type="button" id="fontIncBtn" class="btn-icon" title="Powiększ czcionkę" aria-label="Powiększ czcionkę">A+</button>
-            <button type="button" id="markReadBtn" class="btn-ghost btn-sm" title="Oznacz rozdział jako przeczytany">○</button>
           </div>
 
           <div class="reader-search-group">
             <select id="searchScopeSelect" aria-label="Zakres wyszukiwania">
-              <option value="all" data-i18n="scopeAll">Cała Biblia</option>
+              <option value="all" data-i18n="scopeAll">Cała</option>
               <option value="ot" data-i18n="scopeOt">ST</option>
               <option value="nt" data-i18n="scopeNt">NT</option>
             </select>
-            <input type="search" id="bibleSearchInput" placeholder="Szukaj lub skocz (np. Jana 3:16, miłość)..." />
+            <input type="search" id="bibleSearchInput" placeholder="Werset lub słowo (np. J 3:16, miłość)..." />
             <button type="button" id="bibleSearchBtn" class="btn-primary" data-i18n="btnSearch">Szukaj</button>
-            <button type="button" id="toggleNotesDrawerBtn" class="btn-ghost" title="Moje zakładki i notatki" aria-label="Moje zakładki i notatki">★ <span id="bmCountBadge">0</span></button>
           </div>
         </div>
 
         <div class="reader-langs-summary">
-          <button type="button" id="toggleLangsBtn" class="btn-ghost btn-sm" aria-expanded="false" aria-controls="readerLangDrawer">
-            <span id="langsSummaryText">Wydania: PL + EN</span> ▾
-          </button>
-          <div class="reader-presets-row" id="readerPresets">
-            <button type="button" class="chip" data-preset="pl_en" aria-pressed="false">PL + EN (KJV)</button>
-            <button type="button" class="chip" data-preset="pl_orig" aria-pressed="false" data-i18n="presetPlOrig">PL + Hebr./Gr.</button>
-            <button type="button" class="chip" data-preset="pl_en_orig" aria-pressed="false" data-i18n="presetPlEnOrig">3× PL + EN + Oryg.</button>
-            <button type="button" class="chip" data-preset="kjv_ylt" aria-pressed="false">KJV vs. YLT (diff)</button>
+          <div class="reader-langs-left">
+            <button type="button" id="toggleLangsBtn" class="btn-ghost btn-sm reader-editions-btn" aria-expanded="false" aria-controls="readerLangDrawer">
+              <span id="langsSummaryText">Wydania: PL + EN</span> ▾
+            </button>
+            <div class="reader-presets-row" id="readerPresets">
+              <button type="button" class="chip" data-preset="pl_en" aria-pressed="false">PL + EN</button>
+              <button type="button" class="chip" data-preset="pl_orig" aria-pressed="false" data-i18n="presetPlOrig">PL + Hebr./Gr.</button>
+              <button type="button" class="chip" data-preset="pl_en_orig" aria-pressed="false" data-i18n="presetPlEnOrig">3× PL + EN + Oryg.</button>
+              <button type="button" class="chip" data-preset="kjv_ylt" aria-pressed="false">KJV vs. YLT</button>
+            </div>
+          </div>
+
+          <div class="reader-utility-group">
+            <div class="font-size-pair" role="group" aria-label="Rozmiar tekstu">
+              <button type="button" id="fontDecBtn" class="btn-icon" title="Zmniejsz czcionkę" aria-label="Zmniejsz czcionkę">A−</button>
+              <button type="button" id="fontIncBtn" class="btn-icon" title="Powiększ czcionkę" aria-label="Powiększ czcionkę">A+</button>
+            </div>
+            <button type="button" id="toggleNotesDrawerBtn" class="btn-ghost btn-sm reader-bm-btn" title="Moje zakładki i notatki" aria-label="Moje zakładki i notatki">
+              <span>★</span> <span data-i18n="btnBookmarksShort">Zakładki</span> <span id="bmCountBadge" class="bm-count-pill">0</span>
+            </button>
           </div>
         </div>
 
@@ -427,17 +447,17 @@
 
       <!-- Full Concordance Results Box -->
       <div id="searchResultsBox" class="card hidden">
-        <div class="card-header">
-          <div>
-            <h3 id="searchResultsTitle">Wyniki wyszukiwania</h3>
+        <div class="card-header search-box-header">
+          <div style="min-width:0">
+            <h3 id="searchResultsTitle" style="margin-bottom:2px">Wyniki wyszukiwania</h3>
             <p id="searchResultsStats" class="muted" style="font-size:0.82rem"></p>
           </div>
-          <div class="controls-row">
+          <div class="controls-row" style="flex-shrink:0">
             <button type="button" id="searchClearBookBtn" class="btn-ghost btn-sm hidden" data-i18n="btnAllBooksFilter">Wszystkie księgi</button>
             <button type="button" id="closeSearchBtn" class="btn-ghost icon-close-btn" aria-label="Zamknij wyniki wyszukiwania">✕</button>
           </div>
         </div>
-        <div class="search-hist-wrap">
+        <div id="searchHistWrap" class="search-hist-wrap">
           <canvas id="searchHistCanvas" width="760" height="58" class="spark-canvas" role="img" aria-label="Rozkład wyników wyszukiwania w 66 księgach Biblii"></canvas>
           <div id="searchHistBooks" class="chip-row" style="margin-top:6px"></div>
         </div>
@@ -450,12 +470,19 @@
       <div class="reader-layout">
         <article class="card reader-text-card">
           <div class="reader-chapter-header">
-            <h2 id="readerHeading">Rodzaju 1</h2>
-            <span id="readerMetaBadge" class="badge"></span>
+            <div class="reader-chapter-title-wrap">
+              <h2 id="readerHeading">Rodzaju 1</h2>
+              <span id="readerMetaBadge" class="badge"></span>
+            </div>
+            <button type="button" id="markReadBtn" class="btn-ghost btn-sm mark-read-btn" title="Oznacz rozdział jako przeczytany">
+              <span id="markReadIcon" aria-hidden="true">○</span>
+              <span id="markReadLabel" data-i18n="markReadIdle">Oznacz przeczytany</span>
+            </button>
           </div>
           <div id="versificationBanner" class="versification-banner hidden" role="note"></div>
-          <p class="muted reader-hint" data-i18n="readerHint">
-            Kliknij werset, aby zbadać jego odsyłacze po prawej, zapisać zakładkę, notatkę lub skopiować link. Skróty klawiszowe: ← / → przełączają rozdziały, / szuka.
+          <p class="muted reader-hint">
+            <span data-i18n="readerHintTouch">Dotknij dowolnego wersetu, aby zbadać jego powiązania, dodać zakładkę, notatkę lub skopiować link.</span>
+            <span class="desktop-shortcuts" data-i18n="readerHintKeys">Skróty: ← / → zmieniają rozdział, / otwiera wyszukiwanie.</span>
           </p>
           <div id="versesContainer" class="verses-container"></div>
         </article>
@@ -464,6 +491,7 @@
         <div id="xrefSheetBackdrop" class="xref-sheet-backdrop hidden"></div>
 
         <aside class="card xref-panel" id="xrefPanel">
+          <div class="sheet-handle" aria-hidden="true"></div>
           <div class="xref-header">
             <h3 id="xrefTitle" data-i18n="xrefTitle">Odsyłacze wersetu</h3>
             <div class="controls-row" style="gap:6px">
@@ -474,8 +502,8 @@
 
           <div class="segmented xref-mode-tabs" role="tablist">
             <button type="button" class="seg-btn active" data-xtab="links" role="tab" aria-selected="true" data-i18n="xtabLinks">Odsyłacze</button>
-            <button type="button" class="seg-btn" data-xtab="radar" role="tab" aria-selected="false" data-i18n="xtabRadar">Radar rozdz.</button>
-            <button type="button" class="seg-btn" data-xtab="trail" role="tab" aria-selected="false" data-i18n="xtabTrail">Ślady i not.</button>
+            <button type="button" class="seg-btn" data-xtab="radar" role="tab" aria-selected="false" data-i18n="xtabRadar">Rozdział</button>
+            <button type="button" class="seg-btn" data-xtab="trail" role="tab" aria-selected="false" data-i18n="xtabTrail">Kontekst</button>
           </div>
 
           <div id="xrefSelectedVerse" class="xref-selected-box muted" data-i18n="xrefPrompt">
@@ -726,18 +754,18 @@
             <p class="muted" data-i18n="pfDesc">Wybierz dwie dowolne księgi Biblii (np. Rodzaju i Objawienie) — algorytm BFS w grafie 1 189 rozdziałów wskaże najsilniejszą nić powiązań między nimi.</p>
           </div>
         </div>
-        <div class="controls-row pf-controls">
-          <label class="control">
-            <span data-i18n="pfFrom">Od:</span>
-            <select id="pfBookA"></select>
-            <input type="number" id="pfChapA" min="1" max="150" value="1" class="pf-chap-input" aria-label="Rozdział początkowy" />
-          </label>
-          <label class="control">
-            <span data-i18n="pfTo">Do:</span>
-            <select id="pfBookB"></select>
-            <input type="number" id="pfChapB" min="1" max="150" value="1" class="pf-chap-input" aria-label="Rozdział końcowy" />
-          </label>
-          <button type="button" id="pfFindBtn" class="btn-primary btn-sm" data-i18n="pfBtn">Znajdź drogę</button>
+        <div class="pf-controls">
+          <div class="pf-endpoint">
+            <span class="pf-lbl" data-i18n="pfFrom">Od:</span>
+            <select id="pfBookA" aria-label="Księga początkowa"></select>
+            <select id="pfChapA" class="pf-chap-select" aria-label="Rozdział początkowy"></select>
+          </div>
+          <div class="pf-endpoint">
+            <span class="pf-lbl" data-i18n="pfTo">Do:</span>
+            <select id="pfBookB" aria-label="Księga docelowa"></select>
+            <select id="pfChapB" class="pf-chap-select" aria-label="Rozdział końcowy"></select>
+          </div>
+          <button type="button" id="pfFindBtn" class="btn-primary pf-submit-btn" data-i18n="pfBtn">Znajdź najkrótszą ścieżkę</button>
         </div>
         <div id="pfResult" class="chain-row" style="margin-top:12px"></div>
       </div>
@@ -947,6 +975,6 @@
 
   <div id="globalTip" class="global-tip hidden" role="tooltip"></div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

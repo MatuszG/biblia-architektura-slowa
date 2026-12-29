@@ -1,5 +1,5 @@
 // Minimal offline-first shell Service Worker for Biblia — Architektura Słowa
-const SHELL_CACHE = "biblia-shell-v7";
+const SHELL_CACHE = "biblia-shell-v12";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
