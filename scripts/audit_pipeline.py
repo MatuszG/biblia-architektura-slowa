@@ -349,8 +349,62 @@ def audit_frontend_html_js(graph):
     canvases_no_aria = [c for c in re.findall(r"<canvas[^>]*>", html) if "aria-label" not in c]
     if canvases_no_aria:
         fail(f"index.html canvases missing aria-label: {canvases_no_aria}")
-    if not any(x in e for e in ERRORS for x in ("styles.css", "Content-Security-Policy", "CSP script-src", "inline event handlers", "aria-live", "canvases")):
-        ok("CSS craft, dual theme, reduced-motion, touch-guard, strict CSP & canvas a11y gates passed")
+
+    # WCAG 2.1 AA mathematical token contrast check (>= 4.5:1 across Dark & Warm Vellum Light)
+    def _rel_lum(hex_c):
+        h = hex_c.lstrip("#")
+        rgb = [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+        lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+    def _contrast(c1, c2):
+        l1, l2 = _rel_lum(c1), _rel_lum(c2)
+        return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+
+    def _extract_vars(block_src):
+        return dict(re.findall(r"--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{6})\b", block_src))
+
+    m_root = re.search(r":root\s*\{(.*?)\n\}", css, re.S)
+    m_light = re.search(r'\[data-theme="light"\]\s*\{(.*?)\n\}', css, re.S)
+    if m_root and m_light:
+        for theme_name, tv in (("dark", _extract_vars(m_root.group(1))), ("light", _extract_vars(m_light.group(1)))):
+            bgs = [k for k in ("bg", "bg-elevated", "bg-card") if k in tv]
+            fgs = [k for k in ("text", "text-strong", "text-soft", "text-body", "text-muted", "gold", "blue", "purple", "pos", "neg", "info", "warn", "tag-ot", "tag-nt") if k in tv]
+            for bk in bgs:
+                for fk in fgs:
+                    ratio = _contrast(tv[bk], tv[fk])
+                    if ratio < 4.5:
+                        fail(f"WCAG AA contrast fail in {theme_name}: --{fk} ({tv[fk]}) on --{bk} ({tv[bk]}) = {ratio:.2f}:1 (< 4.5:1)")
+            if "gold" in tv and "gold-ink" in tv and _contrast(tv["gold"], tv["gold-ink"]) < 4.5:
+                fail(f"WCAG AA contrast fail in {theme_name}: --gold-ink on --gold < 4.5:1")
+
+    # Mobile bottom-sheet off-screen visibility gate & EN quote leak gate
+    if "visibility: hidden" not in css:
+        fail("styles.css missing visibility: hidden on closed mobile .xref-panel")
+    for idx_ln, ln in enumerate(js.splitlines(), 1):
+        if "„" in ln and idx_ln > 520:
+            s_ln = ln.strip()
+            if not any(g in s_ln for g in ("isPl ?", "uiLang === \"pl\"", "pl:", "isPl =", "//")):
+                # Check 3-line window for isPl ternary block
+                ctx_win = "\n".join(js.splitlines()[max(0, idx_ln - 10):idx_ln + 1])
+                if "isPl ?" not in ctx_win and "pl:" not in ctx_win:
+                    fail(f"Potential unguarded Polish quote '„' in web/app.js L{idx_ln}: {s_ln[:80]}")
+
+    if not any(x in e for e in ERRORS for x in ("styles.css", "Content-Security-Policy", "CSP script-src", "inline event handlers", "aria-live", "canvases", "WCAG AA", "Polish quote")):
+        ok("CSS craft, WCAG 2.1 AA token contrast, dual theme, reduced-motion, touch-guard, strict CSP & canvas a11y gates passed")
+
+    # GitHub Actions Node 24 runner hygiene gate
+    wf_path = os.path.join(ROOT, ".github", "workflows", "pages.yml")
+    if os.path.exists(wf_path):
+        wf = open(wf_path, "r", encoding="utf-8").read()
+        deprecated_actions = re.findall(
+            r"actions/(?:checkout@v[1-4]|setup-node@v[1-4]|setup-python@v[1-5]|configure-pages@v[1-5]|upload-pages-artifact@v[1-3]|deploy-pages@v[1-4])\b",
+            wf,
+        )
+        if deprecated_actions:
+            fail(f".github/workflows/pages.yml uses deprecated Node 20 actions: {deprecated_actions}")
+        else:
+            ok("GitHub Actions workflow verified (Node 24 native actions)")
 
 
 def main():

@@ -34,6 +34,8 @@ const I18N = {
     ariaPfChapA: "Rozdział początkowy",
     ariaPfBookB: "Księga docelowa",
     ariaPfChapB: "Rozdział końcowy",
+    ariaCanonSelect: "Wybierz tekst na mapie kanonu",
+    canonQuickPick: "Tekst:",
     ariaTheme: "Przełącz motyw jasny / ciemny",
     ariaArcCanvas: "Interaktywny wykres łukowy 1 189 rozdziałów Biblii i ich powiązań",
     ariaNetCanvas: "Graf kołowy i macierz ciepła 66×66 powiązań między księgami Biblii",
@@ -324,6 +326,8 @@ const I18N = {
     ariaPfChapA: "Starting chapter",
     ariaPfBookB: "Target book",
     ariaPfChapB: "Target chapter",
+    ariaCanonSelect: "Select text on canon map",
+    canonQuickPick: "Text:",
     ariaTheme: "Toggle light / dark theme",
     ariaArcCanvas: "Interactive arc diagram of all 1,189 Bible chapters and their cross-references",
     ariaNetCanvas: "Circular network and 66×66 heatmap matrix of Bible book connections",
@@ -877,6 +881,7 @@ function getCanvasPalette() {
 function applyTheme(mode, persist = true) {
   state.theme = mode === "light" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", state.theme);
+  $("metaThemeColor")?.setAttribute("content", state.theme === "light" ? "#f6f1e7" : "#090d16");
   if (persist) writeStorage(STORAGE_KEYS.theme, state.theme);
   const btn = $("themeBtn");
   if (btn) btn.setAttribute("aria-pressed", String(state.theme === "light"));
@@ -1152,7 +1157,11 @@ function setupDelegatedActions() {
       state.lexQuery = foldText(strong);
       switchTab("entities");
       if ($("lexSearchInput")) $("lexSearchInput").value = strong;
-      document.querySelectorAll("#lexFilterChips .chip").forEach((c) => c.classList.toggle("active", c.getAttribute("data-lex") === "all"));
+      document.querySelectorAll("#lexFilterChips .chip").forEach((c) => {
+        const isOn = c.getAttribute("data-lex") === "all";
+        c.classList.toggle("active", isOn);
+        c.setAttribute("aria-pressed", String(isOn));
+      });
       renderLexiconGrid();
       setTimeout(() => $("lexiconGrid")?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
     } else if (action === "open-book-guide") {
@@ -1170,6 +1179,7 @@ function setupDelegatedActions() {
     } else if (action === "net-select") {
       const b = parseInt(el.getAttribute("data-b"), 10);
       state.netSelectedBook = b;
+      if ($("netBookSelect")) $("netBookSelect").value = String(b);
       drawNetworkView();
       renderNetworkSidebar(b);
     } else if (action === "ent-select") {
@@ -1195,14 +1205,26 @@ function setupDelegatedActions() {
       state.auditVerdict = "all";
       state.auditQuery = "";
       if ($("auditSearchInput")) $("auditSearchInput").value = "";
-      document.querySelectorAll("#auditFilterChips .chip").forEach((c) => c.classList.toggle("active", c.getAttribute("data-group") === "all"));
-      document.querySelectorAll("#auditVerdictChips .chip").forEach((c) => c.classList.toggle("active", c.getAttribute("data-verdict") === "all"));
+      document.querySelectorAll("#auditFilterChips .chip").forEach((c) => {
+        const isOn = c.getAttribute("data-group") === "all";
+        c.classList.toggle("active", isOn);
+        c.setAttribute("aria-pressed", String(isOn));
+      });
+      document.querySelectorAll("#auditVerdictChips .chip").forEach((c) => {
+        const isOn = c.getAttribute("data-verdict") === "all";
+        c.classList.toggle("active", isOn);
+        c.setAttribute("aria-pressed", String(isOn));
+      });
       renderTranslationAudit();
     } else if (action === "reset-xfilter") {
       state.xrefFilter = "all";
       state.xrefInnerQuery = "";
       if ($("xrefInnerFilter")) $("xrefInnerFilter").value = "";
-      document.querySelectorAll("#xrefFilterChips .chip").forEach((c) => c.classList.toggle("active", c.getAttribute("data-xfilter") === "all"));
+      document.querySelectorAll("#xrefFilterChips .chip").forEach((c) => {
+        const isOn = c.getAttribute("data-xfilter") === "all";
+        c.classList.toggle("active", isOn);
+        c.setAttribute("aria-pressed", String(isOn));
+      });
       selectVerseInReader(state.readerSelectedVerse, false);
     } else if (action === "xref-show-all") {
       state.xrefShowAll = true;
@@ -1273,6 +1295,8 @@ function applyUiLang() {
   setAttr("subnavBar", "aria-label", "ariaSubNav");
   setAttr("searchScopeSelect", "aria-label", "ariaSearchScope");
   setAttr("readerBook", "aria-label", "ariaBookSelect");
+  setAttr("netBookSelect", "aria-label", "ariaBookSelect");
+  setAttr("canonBookSelect", "aria-label", "ariaCanonSelect");
   setAttr("readerChapter", "aria-label", "ariaChapSelect");
   setAttr("prevChapBtn", "title", "ariaPrevChap");
   setAttr("prevChapBtn", "aria-label", "ariaPrevChap");
@@ -1332,6 +1356,7 @@ function applyUiLang() {
     renderTopoStats();
     populateBookDropdowns();
     populateEntityQuickSelect();
+    populateCanonBookSelect();
     drawArcDiagram();
     renderArcBookDetails(state.arcSelectedBook);
     drawNetworkView();
@@ -1470,12 +1495,15 @@ function setupNavigation() {
       if (!$("notesDrawer").classList.contains("hidden")) $("notesDrawer").classList.add("hidden");
       return;
     }
-    // Focus trap inside active modal
+    // Focus trap inside active modal or open mobile bottom-sheet
     const activeModal = !$("omniboxModal").classList.contains("hidden")
       ? $("omniboxModal")
-      : (!$("helpModal").classList.contains("hidden") ? $("helpModal") : null);
+      : (!$("helpModal").classList.contains("hidden")
+        ? $("helpModal")
+        : ($("xrefPanel")?.classList.contains("sheet-open") ? $("xrefPanel") : null));
     if (e.key === "Tab" && activeModal) {
-      const focusables = activeModal.querySelectorAll('button:not([disabled]), input:not([disabled]), [href], [tabindex]:not([tabindex="-1"])');
+      const focusables = Array.from(activeModal.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'))
+        .filter((el) => el.offsetParent !== null);
       if (focusables.length > 0) {
         const first = focusables[0], last = focusables[focusables.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -1524,6 +1552,7 @@ function setupNavigation() {
   window.addEventListener("resize", () => {
     syncHeaderHeight();
     syncSearchPlaceholder();
+    if (window.innerWidth > 1020 && $("xrefPanel")?.classList.contains("sheet-open")) closeXrefSheet();
     if (state.activeTab === "arc") drawArcDiagram();
     if (state.activeTab === "network") drawNetworkView();
     if (state.activeTab === "entities") drawEntityGraph();
@@ -1681,6 +1710,10 @@ function populateBookDropdowns() {
   const opts = state.graph.books.map((b) => `<option value="${b.id}">${b.id + 1}. ${escapeHtml(bookName(b.id))} (${b.testament === "OT" ? t("ot") : t("nt")})</option>`).join("");
   $("arcBookSelect").innerHTML = `<option value="-1">${escapeHtml(t("optAllBooks"))}</option>` + opts;
   if (prevArc) $("arcBookSelect").value = prevArc;
+  if ($("netBookSelect")) {
+    $("netBookSelect").innerHTML = opts;
+    $("netBookSelect").value = String(state.netSelectedBook);
+  }
   $("readerBook").innerHTML = state.graph.books.map((b) => `<option value="${b.id}">${b.id + 1}. ${escapeHtml(bookName(b.id))}</option>`).join("");
   $("readerBook").value = String(state.readerBook);
   populateChapterDropdown(state.readerBook, state.readerChap);
@@ -1759,13 +1792,17 @@ function setupArcControls() {
   $("arcModeCanon").addEventListener("click", () => {
     state.arcMode = "canon";
     $("arcModeCanon").classList.add("active");
+    $("arcModeCanon").setAttribute("aria-pressed", "true");
     $("arcModeTimeline").classList.remove("active");
+    $("arcModeTimeline").setAttribute("aria-pressed", "false");
     drawArcDiagram();
   });
   $("arcModeTimeline").addEventListener("click", () => {
     state.arcMode = "timeline";
     $("arcModeTimeline").classList.add("active");
+    $("arcModeTimeline").setAttribute("aria-pressed", "true");
     $("arcModeCanon").classList.remove("active");
+    $("arcModeCanon").setAttribute("aria-pressed", "false");
     drawArcDiagram();
   });
   $("arcFilter").addEventListener("change", () => { arcLensMode = null; drawArcDiagram(); });
@@ -1782,9 +1819,11 @@ function setupArcControls() {
 
   // Curated 1-click Lenses
   document.querySelectorAll("#arcLenses .chip").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#arcLenses .chip").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#arcLenses .chip").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       const lens = btn.getAttribute("data-lens");
       arcLensMode = null;
       if (lens === "all") {
@@ -1836,7 +1875,7 @@ function setupArcControls() {
       tooltip.classList.remove("hidden");
       tooltip.style.left = Math.max(8, Math.min(x + 14, rect.width - 250)) + "px";
       tooltip.style.top = Math.max(8, e.clientY - rect.top - 60) + "px";
-      tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(bookName(book.id))}${escapeHtml(extraLine)}</strong><br/><span style="color:#94a3b8">${escapeHtml(bookAuthor(book.id))} · ${formatYear(book.year)}</span>`;
+      tooltip.innerHTML = `<strong class="tip-title">${escapeHtml(bookName(book.id))}${escapeHtml(extraLine)}</strong><br/><span class="tip-sub">${escapeHtml(bookAuthor(book.id))} · ${formatYear(book.year)}</span>`;
     } else tooltip.classList.add("hidden");
   });
   canvas.addEventListener("pointerleave", () => tooltip.classList.add("hidden"));
@@ -2047,7 +2086,7 @@ function renderBookPassportHtml(bIdx, activeChap = -1, compact = false) {
   const [kc, kv, kdeg] = g.key_verse || [1, 1, 0];
   const tb = g.top_bridge;
   const bridgeBtn = tb
-    ? `<button type="button" class="badge" style="cursor:pointer" data-action="jump-reader" data-b="${tb[2]}" data-c="${tb[3]}" data-v="${tb[4]}">${isPl ? "Most" : "Bridge"}: ${escapeHtml(bookShort(bIdx))} ${tb[0]}:${tb[1]} ↔ ${escapeHtml(bookShort(tb[2]))} ${tb[3]}:${tb[4]} (★ ${tb[5]})</button>`
+    ? `<button type="button" class="chip" data-action="jump-reader" data-b="${tb[2]}" data-c="${tb[3]}" data-v="${tb[4]}">${isPl ? "Most" : "Bridge"}: ${escapeHtml(bookShort(bIdx))} ${tb[0]}:${tb[1]} ↔ ${escapeHtml(bookShort(tb[2]))} ${tb[3]}:${tb[4]} (★ ${tb[5]})</button>`
     : "";
   return `
     <div class="passport-theme">${escapeHtml(isPl ? g.theme_pl : g.theme_en)}</div>
@@ -2055,7 +2094,7 @@ function renderBookPassportHtml(bIdx, activeChap = -1, compact = false) {
     ${compact ? "" : `<div class="passport-christ"><strong>${isPl ? "Oś zbawienia i Chrystus:" : "Redemptive Thread & Christ:"}</strong> ${escapeHtml(isPl ? g.christ_pl : g.christ_en)}</div>`}
     <div class="passport-outline">${outlineHtml}</div>
     <div class="passport-Key-row">
-      <button type="button" class="badge" style="cursor:pointer" data-action="jump-reader" data-b="${bIdx}" data-c="${kc}" data-v="${kv}">${isPl ? "Główny węzeł" : "Top Hub"}: ${escapeHtml(bookName(bIdx))} ${kc}:${kv} (${fmt(kdeg)})</button>
+      <button type="button" class="chip" data-action="jump-reader" data-b="${bIdx}" data-c="${kc}" data-v="${kv}">${isPl ? "Główny węzeł" : "Top Hub"}: ${escapeHtml(bookName(bIdx))} ${kc}:${kv} (${fmt(kdeg)})</button>
       ${bridgeBtn}
     </div>`;
 }
@@ -2080,7 +2119,7 @@ function renderArcBookDetails(bIdx) {
     </div>
     <p class="muted" style="margin-bottom:8px">${escapeHtml(bookAuthor(b.id))} · <strong>${formatYear(b.year)}</strong> · ${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
     ${passportHtml ? `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">${passportHtml}</div>` : ""}
-    <div class="chip-row">${topConns.map((c) => `<button type="button" class="badge" style="cursor:pointer" data-action="jump-reader" data-b="${c.i}" data-c="1" data-v="1">${escapeHtml(bookName(c.i))}: ${fmt(c.cnt)}</button>`).join("")}</div>
+    <div class="chip-row">${topConns.map((c) => `<button type="button" class="chip" data-action="jump-reader" data-b="${c.i}" data-c="1" data-v="1">${escapeHtml(bookName(c.i))}: ${fmt(c.cnt)}</button>`).join("")}</div>
   `;
 }
 
@@ -2098,7 +2137,9 @@ function setupNetworkControls() {
   $("netModeCircle").addEventListener("click", () => {
     state.netMode = "circle";
     $("netModeCircle").classList.add("active");
+    $("netModeCircle").setAttribute("aria-pressed", "true");
     $("netModeMatrix").classList.remove("active");
+    $("netModeMatrix").setAttribute("aria-pressed", "false");
     $("netThreshControl").classList.remove("hidden");
     $("matrixZoomRow").classList.add("hidden");
     $("networkCanvasWrap").classList.remove("is-matrix");
@@ -2107,16 +2148,28 @@ function setupNetworkControls() {
   $("netModeMatrix").addEventListener("click", () => {
     state.netMode = "matrix";
     $("netModeMatrix").classList.add("active");
+    $("netModeMatrix").setAttribute("aria-pressed", "true");
     $("netModeCircle").classList.remove("active");
+    $("netModeCircle").setAttribute("aria-pressed", "false");
     $("netThreshControl").classList.add("hidden");
     $("matrixZoomRow").classList.remove("hidden");
     $("networkCanvasWrap").classList.add("is-matrix");
     drawNetworkView();
   });
+  $("netBookSelect")?.addEventListener("change", (e) => {
+    const b = parseInt(e.target.value, 10);
+    if (!Number.isNaN(b) && b >= 0 && b < 66) {
+      state.netSelectedBook = b;
+      drawNetworkView();
+      renderNetworkSidebar(b);
+    }
+  });
   document.querySelectorAll("#matrixZoomRow .chip").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#matrixZoomRow .chip").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#matrixZoomRow .chip").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.matrixZoom = btn.getAttribute("data-mzoom");
       drawNetworkView();
     });
@@ -2159,7 +2212,7 @@ function setupNetworkControls() {
         tooltip.classList.remove("hidden");
         tooltip.style.left = Math.max(8, Math.min(mx + 14, rect.width - 240)) + "px";
         tooltip.style.top = Math.max(8, my - 48) + "px";
-        tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(bookName(row))} ↔ ${escapeHtml(bookName(col))}</strong><br/><span>${fmt(cnt)} ${escapeHtml(t("linksCount"))}</span>`;
+        tooltip.innerHTML = `<strong class="tip-title">${escapeHtml(bookName(row))} ↔ ${escapeHtml(bookName(col))}</strong><br/><span>${fmt(cnt)} ${escapeHtml(t("linksCount"))}</span>`;
       } else { canvas.style.cursor = "default"; tooltip.classList.add("hidden"); }
       return;
     }
@@ -2171,7 +2224,7 @@ function setupNetworkControls() {
       tooltip.classList.remove("hidden");
       tooltip.style.left = Math.max(8, Math.min(mx + 14, rect.width - 220)) + "px";
       tooltip.style.top = Math.max(8, my - 48) + "px";
-      tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(bookName(hit))}</strong><br/><span style="color:#94a3b8">${escapeHtml(bookAuthor(hit))} · ${formatYear(b.year)}</span>`;
+      tooltip.innerHTML = `<strong class="tip-title">${escapeHtml(bookName(hit))}</strong><br/><span class="tip-sub">${escapeHtml(bookAuthor(hit))} · ${formatYear(b.year)}</span>`;
     } else { canvas.style.cursor = "default"; tooltip.classList.add("hidden"); }
   });
   canvas.addEventListener("pointerleave", () => tooltip.classList.add("hidden"));
@@ -2181,11 +2234,21 @@ function setupNetworkControls() {
     if (state.netMode === "matrix") {
       const { oy, cellH, r0, r1 } = matrixGeom(rect);
       const row = r0 + Math.floor((my - oy) / cellH);
-      if (row >= r0 && row < r1) { state.netSelectedBook = row; drawNetworkView(); renderNetworkSidebar(row); }
+      if (row >= r0 && row < r1) {
+        state.netSelectedBook = row;
+        if ($("netBookSelect")) $("netBookSelect").value = String(row);
+        drawNetworkView();
+        renderNetworkSidebar(row);
+      }
       return;
     }
     const hit = hitCircle(mx, my);
-    if (hit >= 0) { state.netSelectedBook = hit; drawNetworkView(); renderNetworkSidebar(hit); }
+    if (hit >= 0) {
+      state.netSelectedBook = hit;
+      if ($("netBookSelect")) $("netBookSelect").value = String(hit);
+      drawNetworkView();
+      renderNetworkSidebar(hit);
+    }
   });
 }
 
@@ -2358,9 +2421,11 @@ function populateEntityQuickSelect() {
 
 function setupEntityControls() {
   document.querySelectorAll("#entityCategoryChips .chip").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#entityCategoryChips .chip").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#entityCategoryChips .chip").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.entCategory = btn.getAttribute("data-cat");
       drawEntityGraph();
     });
@@ -2391,7 +2456,7 @@ function setupEntityControls() {
       tooltip.classList.remove("hidden");
       tooltip.style.left = Math.max(8, Math.min(mx + 14, rect.width - 220)) + "px";
       tooltip.style.top = Math.max(8, my - 48) + "px";
-      tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(state.uiLang === "pl" ? ent.pl : ent.en)}</strong><br/><span>${fmt(ent.total)}× (${t("ot")}: ${fmt(ent.ot)} · ${t("nt")}: ${fmt(ent.nt)})</span>`;
+      tooltip.innerHTML = `<strong class="tip-title">${escapeHtml(state.uiLang === "pl" ? ent.pl : ent.en)}</strong><br/><span>${fmt(ent.total)}× (${t("ot")}: ${fmt(ent.ot)} · ${t("nt")}: ${fmt(ent.nt)})</span>`;
     } else { canvas.style.cursor = "default"; tooltip.classList.add("hidden"); }
   });
   canvas.addEventListener("pointerleave", () => tooltip.classList.add("hidden"));
@@ -2542,9 +2607,11 @@ function foldOrigText(s) {
 
 function setupLexiconControls() {
   document.querySelectorAll("#lexFilterChips .chip").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#lexFilterChips .chip").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#lexFilterChips .chip").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.lexFilter = btn.getAttribute("data-lex");
       renderLexiconGrid();
     });
@@ -2643,24 +2710,34 @@ function syncReaderBookGuide() {
 // ==================== SHAREABLE PNG CARD GENERATOR (PURE CLIENT-SIDE CANVAS) ====================
 function wrapCanvasLines(ctx, text, maxW, maxLines = 6) {
   const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
   const lines = [];
   let cur = "";
-  for (const w of words) {
+  let truncated = false;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
     const test = cur ? `${cur} ${w}` : w;
     if (ctx.measureText(test).width > maxW && cur) {
       lines.push(cur);
+      if (lines.length === maxLines) {
+        truncated = true;
+        cur = "";
+        break;
+      }
       cur = w;
-      if (lines.length === maxLines - 1) break;
     } else {
       cur = test;
     }
   }
-  if (cur) {
-    const remIdx = words.join(" ").indexOf(cur);
-    const hasMore = lines.length === maxLines - 1 && remIdx >= 0 && ctx.measureText(words.slice(lines.join(" ").split(/\s+/).filter(Boolean).length).join(" ")).width > maxW;
-    lines.push(hasMore ? cur.slice(0, Math.max(10, cur.length - 3)) + "…" : cur);
+  if (cur && lines.length < maxLines) lines.push(cur);
+  if (truncated && lines.length > 0) {
+    let last = lines[lines.length - 1].replace(/[.,;:!?…]+$/, "");
+    while (last.length > 8 && ctx.measureText(`${last}…`).width > maxW) {
+      last = last.slice(0, -1).trimEnd();
+    }
+    lines[lines.length - 1] = `${last}…`;
   }
-  return lines.slice(0, maxLines);
+  return lines;
 }
 
 function exportShareCardCanvas(drawFn, filename) {
@@ -2728,8 +2805,9 @@ async function downloadBridgePng() {
   const isPl = state.uiLang === "pl";
   const lang = isPl ? "pl_ubg" : "en_kjv";
   if (!state.biblesCache[lang]) await loadBibleEdition(lang).catch(() => {});
-  const otTxt = `„${getVerseText(lang, ob, oc, ov)}”`;
-  const ntTxt = `„${getVerseText(lang, nb, nc, nv)}”`;
+  const oq = isPl ? "„" : "“", cq = "”";
+  const otTxt = `${oq}${getVerseText(lang, ob, oc, ov)}${cq}`;
+  const ntTxt = `${oq}${getVerseText(lang, nb, nc, nv)}${cq}`;
 
   exportShareCardCanvas((ctx, P) => {
     // Connecting golden arc across centuries
@@ -2744,7 +2822,7 @@ async function downloadBridgePng() {
     ctx.fillStyle = P.gold;
     ctx.font = "600 16px Inter, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(`ST ↔ NT  ·  ~${item.years_apart} ${t("yearsApart")}  ·  ★ ${item.votes}`, P.W / 2, 152);
+    ctx.fillText(`${t("ot")} ↔ ${t("nt")}  ·  ~${item.years_apart} ${t("yearsApart")}  ·  ★ ${item.votes}`, P.W / 2, 152);
 
     const drawBox = (x, ref, tag, tagCol, body) => {
       ctx.fillStyle = P.boxBg;
@@ -2779,7 +2857,11 @@ function downloadVersePng() {
   const b = state.readerBook, c = state.readerChap, v = state.readerSelectedVerse;
   const bInfo = state.graph.books[b];
   const ref = `${bookName(b)} ${c}:${v}`;
-  const txt1 = `„${getVerseText(state.langPrimary, b, c, v)}”`;
+  const ed1 = state.editions.find((e) => e.code === state.langPrimary);
+  const isRtl1 = ed1?.rtl || (ed1?.rtl_ot && b < 39);
+  const raw1 = getVerseText(state.langPrimary, b, c, v);
+  const oq = state.uiLang === "pl" ? "„" : "“", cq = "”";
+  const txt1 = isRtl1 ? raw1 : `${oq}${raw1}${cq}`;
   const txt2 = state.langSecondary ? getVerseText(state.langSecondary, b, c, v) : "";
   const xCnt = $("xrefCountBadge")?.textContent || "0";
 
@@ -2794,10 +2876,13 @@ function downloadVersePng() {
     ctx.fillText(`${bookAuthor(b)}  ·  ${formatYear(bInfo.year)}  ·  ⇄ ${xCnt} ${t("linksCount")}`, 62, 186);
 
     ctx.fillStyle = P.textMain;
-    ctx.font = txt2 ? "400 26px Literata, Georgia, serif" : "400 31px Literata, Georgia, serif";
+    ctx.font = isRtl1
+      ? `400 ${txt2 ? 28 : 33}px 'Frank Ruhl Libre', serif`
+      : `400 ${txt2 ? 26 : 31}px Literata, Georgia, serif`;
+    ctx.textAlign = isRtl1 ? "right" : "left";
     const lines1 = wrapCanvasLines(ctx, txt1, P.W - 124, txt2 ? 5 : 7);
     let y = 252;
-    lines1.forEach((ln) => { ctx.fillText(ln, 62, y); y += txt2 ? 38 : 45; });
+    lines1.forEach((ln) => { ctx.fillText(ln, isRtl1 ? P.W - 62 : 62, y); y += txt2 ? 38 : 45; });
 
     if (txt2) {
       y += 18;
@@ -2815,16 +2900,35 @@ function downloadVersePng() {
 }
 
 // ==================== TAB 4: MULTILINGUAL READER, CONCORDANCE & INSPECTOR 360° ====================
+let lastFocusedBeforeSheet = null;
+function setSheetBackgroundInert(isInert) {
+  ["topbar", "mobileXrefBar", "siteFooter"].forEach((id) => {
+    const el = $(id);
+    if (el) el.inert = isInert;
+  });
+  document.querySelectorAll("#tab-reader .reader-toolbar, #tab-reader .reader-text-card").forEach((el) => {
+    el.inert = isInert;
+  });
+}
 function openXrefSheet() {
   if (window.innerWidth > 1020) return;
+  lastFocusedBeforeSheet = document.activeElement;
   $("xrefPanel")?.classList.add("sheet-open");
   $("xrefSheetBackdrop")?.classList.remove("hidden");
   $("mobileXrefBar")?.setAttribute("aria-expanded", "true");
+  setSheetBackgroundInert(true);
+  setTimeout(() => $("closeXrefSheetBtn")?.focus?.(), 20);
 }
 function closeXrefSheet() {
+  const wasOpen = $("xrefPanel")?.classList.contains("sheet-open");
   $("xrefPanel")?.classList.remove("sheet-open");
   $("xrefSheetBackdrop")?.classList.add("hidden");
   $("mobileXrefBar")?.setAttribute("aria-expanded", "false");
+  setSheetBackgroundInert(false);
+  if (wasOpen && lastFocusedBeforeSheet) {
+    lastFocusedBeforeSheet.focus?.();
+    lastFocusedBeforeSheet = null;
+  }
 }
 function updateMobileXrefBar() {
   const bar = $("mobileXrefBar");
@@ -2993,9 +3097,11 @@ function setupReaderControls() {
   });
 
   document.querySelectorAll("#xrefFilterChips .chip").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#xrefFilterChips .chip").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#xrefFilterChips .chip").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.xrefFilter = btn.getAttribute("data-xfilter");
       selectVerseInReader(state.readerSelectedVerse, false);
     });
@@ -3177,7 +3283,8 @@ function renderSearchResultsView() {
   const ntHits = ss.hits.length - otHits;
   const booksWithHits = ss.perBook.map((cnt, b) => ({ b, cnt })).filter((x) => x.cnt > 0).sort((a, z) => z.cnt - a.cnt);
 
-  $("searchResultsTitle").textContent = `${isPl ? "Wyniki dla" : "Results for"} „${ss.query}” (${fmt(ss.hits.length)})`;
+  const oq = isPl ? "„" : "“";
+  $("searchResultsTitle").textContent = `${isPl ? "Wyniki dla" : "Results for"} ${oq}${ss.query}” (${fmt(ss.hits.length)})`;
   $("searchResultsStats").textContent = ss.hits.length === 0
     ? ""
     : (isPl
@@ -3279,15 +3386,57 @@ function exportBackupJson() {
 function importBackupJson(e) {
   const file = e.target.files?.[0];
   if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    showToast(state.uiLang === "pl" ? "Plik jest za duży (maks. 2 MB)." : "Backup file too large (max 2 MB).");
+    e.target.value = "";
+    return;
+  }
+  const isPlainObj = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+  const validVerseKey = (k) => {
+    const m = /^(\d+):(\d+):(\d+)$/.exec(k);
+    if (!m || !state.graph?.books) return null;
+    const b = Number(m[1]), c = Number(m[2]), v = Number(m[3]);
+    if (b < 0 || b >= 66 || c < 1 || c > state.graph.books[b].chapters || v < 1 || v > 200) return null;
+    return [b, c, v];
+  };
+  const validChapKey = (k) => {
+    const m = /^(\d+):(\d+)$/.exec(k);
+    if (!m || !state.graph?.books) return false;
+    const b = Number(m[1]), c = Number(m[2]);
+    return b >= 0 && b < 66 && c >= 1 && c <= state.graph.books[b].chapters;
+  };
   const reader = new FileReader();
   reader.onload = () => {
     try {
       const data = JSON.parse(String(reader.result));
-      if (!data || typeof data !== "object") throw new Error("Invalid format");
-      if (data.bookmarks && typeof data.bookmarks === "object") { state.bookmarks = { ...state.bookmarks, ...data.bookmarks }; writeStorage(STORAGE_KEYS.bookmarks, state.bookmarks); }
-      if (data.notes && typeof data.notes === "object") { state.notes = { ...state.notes, ...data.notes }; writeStorage(STORAGE_KEYS.notes, state.notes); }
-      if (data.studyDone && typeof data.studyDone === "object") { state.studyDone = { ...state.studyDone, ...data.studyDone }; writeStorage(STORAGE_KEYS.study, state.studyDone); }
-      if (data.readChaps && typeof data.readChaps === "object") { state.readChaps = { ...state.readChaps, ...data.readChaps }; writeStorage(STORAGE_KEYS.readChaps, state.readChaps); }
+      if (!isPlainObj(data)) throw new Error("Invalid format");
+      if (isPlainObj(data.bookmarks)) {
+        for (const [k, val] of Object.entries(data.bookmarks)) {
+          const ref = validVerseKey(k);
+          if (ref && val) state.bookmarks[k] = { b: ref[0], c: ref[1], v: ref[2], ts: Number(val.ts) || Date.now() };
+        }
+        writeStorage(STORAGE_KEYS.bookmarks, state.bookmarks);
+      }
+      if (isPlainObj(data.notes)) {
+        for (const [k, val] of Object.entries(data.notes)) {
+          const ref = validVerseKey(k);
+          const txt = isPlainObj(val) && typeof val.text === "string" ? val.text.trim().slice(0, 4000) : "";
+          if (ref && txt) state.notes[k] = { b: ref[0], c: ref[1], v: ref[2], text: txt, ts: Number(val.ts) || Date.now() };
+        }
+        writeStorage(STORAGE_KEYS.notes, state.notes);
+      }
+      if (isPlainObj(data.studyDone)) {
+        for (const [k, val] of Object.entries(data.studyDone)) {
+          if (/^[a-z0-9_]{2,64}$/i.test(k) && val) state.studyDone[k] = true;
+        }
+        writeStorage(STORAGE_KEYS.study, state.studyDone);
+      }
+      if (isPlainObj(data.readChaps)) {
+        for (const [k, val] of Object.entries(data.readChaps)) {
+          if (validChapKey(k) && val) state.readChaps[k] = Number(val) || Date.now();
+        }
+        writeStorage(STORAGE_KEYS.readChaps, state.readChaps);
+      }
       updateBookmarkBadge();
       renderBookmarksDrawer();
       renderStudyPaths();
@@ -3390,8 +3539,9 @@ async function renderReaderChapter() {
     }).join("");
 
     const auditCaseForVerse = hasAudit ? state.auditIndex.get(vk) : null;
+    const isPl = state.uiLang === "pl";
     const ctxBadges = (hasAudit || hasHub)
-      ? `<span class="verse-context-badges">${hasAudit ? `<button type="button" class="v-ctx-pill is-audit" data-action="open-audit-case" data-q="${escapeHtml(auditCaseForVerse.ref_en)}" title="Otwórz w Audycie Przekładów">${state.uiLang === "pl" ? "Audyt" : "Audit"}</button>` : ""}${hasHub ? `<button type="button" class="v-ctx-pill is-hub" data-action="open-hubs-tab" title="Werset-zwornik (Top 40 Hubs)">#${state.hubIndex.get(vk).rank} Hub</button>` : ""}</span>`
+      ? `<span class="verse-context-badges">${hasAudit ? `<button type="button" class="v-ctx-pill is-audit" data-action="open-audit-case" data-q="${escapeHtml(auditCaseForVerse.ref_en)}" title="${isPl ? "Otwórz w Audycie Przekładów" : "Open in Translation Audit"}">${isPl ? "Audyt" : "Audit"}</button>` : ""}${hasHub ? `<button type="button" class="v-ctx-pill is-hub" data-action="open-hubs-tab" title="${isPl ? "Werset-zwornik (Top 40 Hubs)" : "Top-40 Bible Hub verse"}">#${state.hubIndex.get(vk).rank} Hub</button>` : ""}</span>`
       : "";
     const headLeft = `${isBm ? `<span class="verse-bm-star" title="${state.uiLang === "pl" ? "Zapisano w zakładkach" : "Bookmarked"}">★</span>` : ""}${ctxBadges}`;
     const headRight = xCount > 0 ? `<span class="verse-xref-pill">⇄ ${xCount}</span>` : "";
@@ -3613,6 +3763,36 @@ function renderComparison() {
 // ==================== TAB 6: CANON TEST (85 BOOKS + CLICKABLE PCA + FULL TABLE) ====================
 let canonPoints = [];
 
+function populateCanonBookSelect() {
+  const sel = $("canonBookSelect");
+  if (!sel || !state.canonTest) return;
+  const isPl = state.uiLang === "pl";
+  const prev = sel.value || String(state.canonSelectedIdx);
+  sel.innerHTML = `<option value="-1">${isPl ? "— Wybierz z 85 tekstów —" : "— Pick from 85 texts —"}</option>` +
+    state.canonTest.books.map((b, i) => `<option value="${i}">${i + 1}. ${escapeHtml(isPl ? b.name_pl : b.name_en)} (${b.z_score >= 0 ? "+" : ""}${b.z_score}σ)</option>`).join("");
+  if (prev && Number(prev) >= -1 && Number(prev) < state.canonTest.books.length) sel.value = prev;
+  if (state.canonSelectedIdx >= 0 && state.canonTest.books[state.canonSelectedIdx]) {
+    renderCanonSelectedBar(state.canonTest.books[state.canonSelectedIdx]);
+  }
+}
+
+function renderCanonSelectedBar(b) {
+  const bar = $("canonSelectedBar");
+  if (!bar) return;
+  if (!b) { bar.classList.add("hidden"); return; }
+  const isPl = state.uiLang === "pl";
+  const nbs = b.top_canon_neighbors.map((n) => `${isPl ? n.pl : n.en} (${(n.sim * 100).toFixed(0)}%)`).join(", ");
+  bar.classList.remove("hidden");
+  bar.innerHTML = `
+    <div>
+      <strong style="color:var(--gold)">${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong>
+      <span class="muted"> · ${escapeHtml(isPl ? b.group_label_pl : b.group_label_en)} · KJV <strong>${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</strong> / WEB <strong>${b.z_score_web >= 0 ? "+" : ""}${b.z_score_web}σ</strong></span>
+      <div class="muted" style="font-size:0.76rem">${isPl ? "Najbliżej:" : "Nearest:"} ${escapeHtml(nbs)}</div>
+    </div>
+    ${b.idx < 66 ? `<button type="button" class="btn-primary btn-sm" data-action="jump-reader" data-b="${b.idx}" data-c="1" data-v="1">${escapeHtml(t("readBookBtn"))}</button>` : ""}
+  `;
+}
+
 function setupCanonControls() {
   document.querySelectorAll("#canonGroupChips input[type=checkbox]").forEach((cb) => {
     cb.addEventListener("change", () => {
@@ -3627,10 +3807,25 @@ function setupCanonControls() {
       drawCanonMap();
     });
   });
+  $("canonBookSelect")?.addEventListener("change", (e) => {
+    const idx = parseInt(e.target.value, 10);
+    state.canonSelectedIdx = idx;
+    const b = idx >= 0 ? state.canonTest?.books[idx] : null;
+    if (b && !state.canonVisibleGroups.has(b.group)) {
+      state.canonVisibleGroups.add(b.group);
+      document.querySelectorAll("#canonGroupChips input[type=checkbox]").forEach((cb) => {
+        if (cb.value === b.group || (cb.value === "deutero" && b.group === "ot_apocrypha")) cb.checked = true;
+      });
+    }
+    renderCanonSelectedBar(b);
+    drawCanonMap();
+  });
   document.querySelectorAll("#canonTableToggle .seg-btn").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#canonTableToggle .seg-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#canonTableToggle .seg-btn").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.canonTableMode = btn.getAttribute("data-ctable");
       renderCanonTable();
     });
@@ -3657,26 +3852,17 @@ function setupCanonControls() {
       tooltip.classList.remove("hidden");
       tooltip.style.left = Math.max(8, Math.min(mx + 14, rect.width - 260)) + "px";
       tooltip.style.top = Math.max(8, my - 80) + "px";
-      tooltip.innerHTML = `<strong style="color:#e8b86d">${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong><br/><span style="color:#94a3b8">${escapeHtml(isPl ? b.group_label_pl : b.group_label_en)} · ${escapeHtml(isPl ? (b.era_pl || b.era) : (b.era_en || b.era))}</span><br/><span>KJV: <strong>${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</strong> · WEB: <strong>${b.z_score_web >= 0 ? "+" : ""}${b.z_score_web}σ</strong></span><br/><small style="color:#94a3b8">${isPl ? "Najbliżej:" : "Nearest:"} ${escapeHtml(nbs)}</small>`;
+      tooltip.innerHTML = `<strong class="tip-title">${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong><br/><span class="tip-sub">${escapeHtml(isPl ? b.group_label_pl : b.group_label_en)} · ${escapeHtml(isPl ? (b.era_pl || b.era) : (b.era_en || b.era))}</span><br/><span>KJV: <strong>${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</strong> · WEB: <strong>${b.z_score_web >= 0 ? "+" : ""}${b.z_score_web}σ</strong></span><br/><small class="tip-sub">${isPl ? "Najbliżej:" : "Nearest:"} ${escapeHtml(nbs)}</small>`;
     } else { canvas.style.cursor = "default"; tooltip.classList.add("hidden"); }
   });
   canvas.addEventListener("pointerleave", () => tooltip.classList.add("hidden"));
   canvas.addEventListener("click", (e) => {
     const rect = canvas.getBoundingClientRect();
     const best = findNearest(e.clientX - rect.left, e.clientY - rect.top);
-    const bar = $("canonSelectedBar");
-    if (!best || !bar) { bar?.classList.add("hidden"); return; }
-    const b = best.b, isPl = state.uiLang === "pl";
-    const nbs = b.top_canon_neighbors.map((n) => `${isPl ? n.pl : n.en} (${(n.sim * 100).toFixed(0)}%)`).join(", ");
-    bar.classList.remove("hidden");
-    bar.innerHTML = `
-      <div>
-        <strong style="color:var(--gold)">${escapeHtml(isPl ? b.name_pl : b.name_en)}</strong>
-        <span class="muted"> · ${escapeHtml(isPl ? b.group_label_pl : b.group_label_en)} · KJV <strong>${b.z_score >= 0 ? "+" : ""}${b.z_score}σ</strong> / WEB <strong>${b.z_score_web >= 0 ? "+" : ""}${b.z_score_web}σ</strong></span>
-        <div class="muted" style="font-size:0.76rem">${isPl ? "Najbliżej:" : "Nearest:"} ${escapeHtml(nbs)}</div>
-      </div>
-      ${b.idx < 66 ? `<button type="button" class="btn-primary btn-sm" data-action="jump-reader" data-b="${b.idx}" data-c="1" data-v="1">${escapeHtml(t("readBookBtn"))}</button>` : ""}
-    `;
+    state.canonSelectedIdx = best ? best.b.idx : -1;
+    if ($("canonBookSelect")) $("canonBookSelect").value = String(state.canonSelectedIdx);
+    renderCanonSelectedBar(best ? best.b : null);
+    drawCanonMap();
   });
 }
 
@@ -3770,12 +3956,22 @@ function drawCanonMap() {
     .map((b) => ({ b, px: pad + ((b.x + 1) / 2) * (W - pad * 2), py: pad + ((1 - b.y) / 2) * (H - pad * 2) }));
 
   canonPoints.forEach(({ b, px, py }) => {
+    const isSel = b.idx === state.canonSelectedIdx;
     ctx.fillStyle = colors[b.group] || "#fff";
     ctx.beginPath();
     if (b.group === "nt_apocrypha") { ctx.moveTo(px, py - 6.5); ctx.lineTo(px + 6, py + 5); ctx.lineTo(px - 6, py + 5); ctx.closePath(); ctx.fill(); }
     else if (b.group === "deutero" || b.group === "ot_apocrypha") { ctx.moveTo(px, py - 5.5); ctx.lineTo(px + 5.5, py); ctx.lineTo(px, py + 5.5); ctx.lineTo(px - 5.5, py); ctx.closePath(); ctx.fill(); }
     else if (b.group === "fathers") ctx.fillRect(px - 4.5, py - 4.5, 9, 9);
-    else { ctx.arc(px, py, 4.3, 0, Math.PI * 2); ctx.fill(); }
+    else { ctx.arc(px, py, isSel ? 5.8 : 4.3, 0, Math.PI * 2); ctx.fill(); }
+    if (isSel) {
+      ctx.save();
+      ctx.strokeStyle = pal.nodeRing;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.arc(px, py, 9.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
   });
 
   const placedBoxes = [];
@@ -3828,17 +4024,21 @@ function drawCanonMap() {
 // ==================== TAB 7: TRANSLATION AUDIT (22 CASES) ====================
 function setupAuditControls() {
   document.querySelectorAll("#auditFilterChips .chip").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#auditFilterChips .chip").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#auditFilterChips .chip").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.auditGroup = btn.getAttribute("data-group");
       renderTranslationAudit();
     });
   });
   document.querySelectorAll("#auditVerdictChips .chip").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.classList.contains("active")));
     btn.addEventListener("click", () => {
-      document.querySelectorAll("#auditVerdictChips .chip").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#auditVerdictChips .chip").forEach((b) => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       state.auditVerdict = btn.getAttribute("data-verdict");
       renderTranslationAudit();
     });
@@ -4171,7 +4371,7 @@ function renderOmniboxResults(raw) {
   if (ref) {
     items.push(`<button type="button" class="omni-item" data-action="jump-reader" data-b="${ref.b}" data-c="${ref.c}" data-v="${ref.v}"><span><strong>${escapeHtml(bookName(ref.b))} ${ref.c}:${ref.v}</strong></span><small>${isPl ? "Skocz do wersetu" : "Jump to verse"}</small></button>`);
   }
-  items.push(`<button type="button" class="omni-item" data-action="omni-term" data-q="${escapeHtml(q)}"><span><strong>${isPl ? "Szukaj w całej Biblii:" : "Full concordance search:"}</strong> „${escapeHtml(q)}”</span><small>${isPl ? "Pełna konkordancja" : "All 66 books"}</small></button>`);
+  items.push(`<button type="button" class="omni-item" data-action="omni-term" data-q="${escapeHtml(q)}"><span><strong>${isPl ? "Szukaj w całej Biblii:" : "Full concordance search:"}</strong> ${isPl ? "„" : "“"}${escapeHtml(q)}”</span><small>${isPl ? "Pełna konkordancja" : "All 66 books"}</small></button>`);
 
   if (state.bookGuides) {
     state.graph.books

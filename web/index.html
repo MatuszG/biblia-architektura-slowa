@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';" />
-  <meta name="theme-color" content="#e8b86d" />
+  <meta name="theme-color" id="metaThemeColor" content="#090d16" />
   <link rel="manifest" href="manifest.json" />
   <title>Biblia — Architektura Słowa | Graf Powiązań, Analiza i 15 Wydań</title>
   <meta name="description" content="Interaktywna analiza grafowa całej Biblii (341 528 powiązań), porównanie z literaturą światową, test kanonu na 85 księgach, audyt przekładów i czytnik w 15 wydaniach językowych." />
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap&subset=latin-ext,greek,hebrew" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link" data-i18n="skipToMain">Przejdź do treści</a>
@@ -203,8 +203,8 @@
           </div>
           <div class="controls-row">
             <div class="segmented" role="group">
-              <button type="button" class="seg-btn active" id="arcModeCanon" data-i18n="modeCanon">Układ kanoniczny</button>
-              <button type="button" class="seg-btn" id="arcModeTimeline" data-i18n="modeTimeline">Oś czasu (~1800 p.n.e.–95 n.e.)</button>
+              <button type="button" class="seg-btn active" id="arcModeCanon" aria-pressed="true" data-i18n="modeCanon">Układ kanoniczny</button>
+              <button type="button" class="seg-btn" id="arcModeTimeline" aria-pressed="false" data-i18n="modeTimeline">Oś czasu (~1800 p.n.e.–95 n.e.)</button>
             </div>
             <label class="control">
               <span data-i18n="filterTestament">Zakres:</span>
@@ -282,9 +282,13 @@
             </div>
             <div class="controls-row">
               <div class="segmented" role="group">
-                <button type="button" class="seg-btn active" id="netModeCircle" data-i18n="modeCircle">Graf kołowy</button>
-                <button type="button" class="seg-btn" id="netModeMatrix" data-i18n="modeMatrix">Macierz 66×66</button>
+                <button type="button" class="seg-btn active" id="netModeCircle" aria-pressed="true" data-i18n="modeCircle">Graf kołowy</button>
+                <button type="button" class="seg-btn" id="netModeMatrix" aria-pressed="false" data-i18n="modeMatrix">Macierz 66×66</button>
               </div>
+              <label class="control">
+                <span data-i18n="filterBook">Księga:</span>
+                <select id="netBookSelect" aria-label="Wybierz księgę"></select>
+              </label>
               <label class="control" id="netThreshControl">
                 <span data-i18n="edgeThresh" data-tip="netEdgeThresh">Próg:</span> <strong id="netThreshVal">150</strong>
                 <input type="range" id="netThreshSlider" min="20" max="600" step="10" value="150" />
@@ -533,9 +537,9 @@
           </div>
 
           <div class="segmented xref-mode-tabs" role="tablist">
-            <button type="button" class="seg-btn active" data-xtab="links" role="tab" aria-selected="true" data-i18n="xtabLinks">Odsyłacze</button>
-            <button type="button" class="seg-btn" data-xtab="radar" role="tab" aria-selected="false" data-i18n="xtabRadar">Rozdział</button>
-            <button type="button" class="seg-btn" data-xtab="trail" role="tab" aria-selected="false" data-i18n="xtabTrail">Kontekst</button>
+            <button type="button" id="xtabBtnLinks" class="seg-btn active" data-xtab="links" role="tab" aria-selected="true" aria-controls="xrefPaneLinks" data-i18n="xtabLinks">Odsyłacze</button>
+            <button type="button" id="xtabBtnRadar" class="seg-btn" data-xtab="radar" role="tab" aria-selected="false" aria-controls="xrefPaneRadar" data-i18n="xtabRadar">Rozdział</button>
+            <button type="button" id="xtabBtnTrail" class="seg-btn" data-xtab="trail" role="tab" aria-selected="false" aria-controls="xrefPaneTrail" data-i18n="xtabTrail">Kontekst</button>
           </div>
 
           <div id="xrefSelectedVerse" class="xref-selected-box muted" data-i18n="xrefPrompt">
@@ -559,12 +563,12 @@
           </div>
 
           <!-- Sub-view 1: Verse Cross-References -->
-          <div id="xrefPaneLinks" class="xref-pane">
+          <div id="xrefPaneLinks" class="xref-pane" role="tabpanel" aria-labelledby="xtabBtnLinks">
             <div class="xref-controls-compact">
               <div class="xref-filter-row" id="xrefFilterChips">
-                <button type="button" class="chip active" data-xfilter="all" data-i18n="xrefAll">Wszystkie</button>
-                <button type="button" class="chip" data-xfilter="OT" data-i18n="xrefOt">Tylko ST</button>
-                <button type="button" class="chip" data-xfilter="NT" data-i18n="xrefNt">Tylko NT</button>
+                <button type="button" class="chip active" aria-pressed="true" data-xfilter="all" data-i18n="xrefAll">Wszystkie</button>
+                <button type="button" class="chip" aria-pressed="false" data-xfilter="OT" data-i18n="xrefOt">Tylko ST</button>
+                <button type="button" class="chip" aria-pressed="false" data-xfilter="NT" data-i18n="xrefNt">Tylko NT</button>
               </div>
               <input type="search" id="xrefInnerFilter" class="xref-inner-filter" placeholder="Filtruj odsyłacze..." />
             </div>
@@ -572,12 +576,12 @@
           </div>
 
           <!-- Sub-view 2: Chapter Radar -->
-          <div id="xrefPaneRadar" class="xref-pane hidden">
+          <div id="xrefPaneRadar" class="xref-pane hidden" role="tabpanel" aria-labelledby="xtabBtnRadar">
             <div id="chapRadarBox" class="xref-list"></div>
           </div>
 
           <!-- Sub-view 3: Breadcrumb Trail, Study Context & Hebrew/Greek Lexicon -->
-          <div id="xrefPaneTrail" class="xref-pane hidden">
+          <div id="xrefPaneTrail" class="xref-pane hidden" role="tabpanel" aria-labelledby="xtabBtnTrail">
             <div class="xref-trail-scroll">
               <div id="trailBar" class="trail-bar"></div>
               <div id="verseExtraBadges" class="conn-list" style="margin-top:8px"></div>
@@ -692,6 +696,12 @@
                 Włączaj lub ukrywaj grupy poniżej. Kliknij lub najedź na punkt, aby zobaczyć Z-score dla obu modeli (KJV-norm i współczesny WEB) oraz najbliższych sąsiadów w kanonie.
               </p>
             </div>
+          </div>
+          <div class="controls-row" style="margin-bottom:8px">
+            <label class="control" style="flex:1;max-width:340px">
+              <span data-i18n="canonQuickPick">Tekst:</span>
+              <select id="canonBookSelect" style="flex:1;min-width:0" aria-label="Wybierz tekst na mapie kanonu"></select>
+            </label>
           </div>
           <div class="chip-row" id="canonGroupChips" style="margin-bottom:10px">
             <label class="chip-toggle"><input type="checkbox" value="canon_ot" checked /> <i class="dot" style="background:#f59e0b"></i> <span data-i18n="legCanonOt">Kanon ST (39)</span></label>
@@ -1011,6 +1021,6 @@
 
   <div id="globalTip" class="global-tip hidden" role="tooltip"></div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

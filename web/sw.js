@@ -1,5 +1,5 @@
 // Minimal offline-first shell Service Worker for Biblia — Architektura Słowa
-const SHELL_CACHE = "biblia-shell-v14";
+const SHELL_CACHE = "biblia-shell-v16";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -54,7 +54,9 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() =>
+          caches.match(req).then((m) => m || caches.match(req, { ignoreSearch: true }))
+        )
     );
   }
 });
