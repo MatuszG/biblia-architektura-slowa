@@ -7,10 +7,11 @@ Run locally or in CI (.github/workflows/pages.yml) to verify:
   2. All 66 xref files exist with zero out-of-bounds book/chapter/verse targets.
   3. Exact mathematical consistency between bible_graph.json and robustness.json.
   4. Full bilingual fields (author_en, era_en, authors_en, label_en, verdict, shared_en).
-  5. Every pointer in study_paths, entities.sample_refs, translation_compare, and
-     top_cross_testament resolves to real verses in pl_ubg, en_kjv, and orig_he_grc.
+  5. Every pointer in study_paths, entities.sample_refs, translation_compare,
+     top_cross_testament, book_guides, and orig_lexicon resolves to real verses
+     in pl_ubg, en_kjv, and orig_he_grc.
   6. Frontend HTML/JS audit: zero duplicate I18N keys, all data-i18n / data-i18n-html /
-     data-tip keys in index.html exist in app.js.
+     data-tip keys in index.html exist in app.js, strict CSP, zero inline handlers.
 """
 import os
 import re
@@ -136,7 +137,7 @@ def audit_xrefs(kjv):
         ok(f"All 66 xref shards verified ({total_links:,} stored directional edges, 0 out-of-bounds)")
 
 
-def audit_stats_and_bilingual(graph, comp, canon, audit, extra, rob, pl_ubg, kjv, orig):
+def audit_stats_and_bilingual(graph, comp, canon, audit, extra, rob, guides, lex, pl_ubg, kjv, orig):
     print("\n=== 3. Cross-File Mathematical Consistency & Bilingual Schema ===")
     # Graph vs Robustness exact match at thr=1
     thr1 = rob["graph"]["thresholds"][0]
@@ -191,10 +192,60 @@ def audit_stats_and_bilingual(graph, comp, canon, audit, extra, rob, pl_ubg, kjv
     for bridge in graph["top_cross_testament"]:
         check_ref("top_ct_ot", *bridge["ot"])
         check_ref("top_ct_nt", *bridge["nt"])
+
+    # Book Passports (66 books) & Original-Language Strong's Lexicon (48 terms)
+    g_books = guides.get("books", [])
+    if len(g_books) != 66:
+        fail(f"book_guides.json: expected 66 books, got {len(g_books)}")
+    for bi, gb in enumerate(g_books):
+        if gb.get("b") != bi:
+            fail(f"book_guides[{bi}] index mismatch: {gb.get('b')}")
+        for req_k in ("theme_pl", "theme_en", "summary_pl", "summary_en", "christ_pl", "christ_en"):
+            if not str(gb.get(req_k, "")).strip():
+                fail(f"book_guides[{bi}] missing {req_k}")
+        outline = gb.get("outline", [])
+        exp_max_ch = graph["books"][bi]["chapters"]
+        if not outline or outline[0][0] != 1 or outline[-1][1] != exp_max_ch:
+            fail(f"book_guides[{bi}] outline does not span 1..{exp_max_ch}: {outline}")
+        for oi, seg in enumerate(outline):
+            if len(seg) < 4 or not str(seg[2]).strip() or not str(seg[3]).strip() or seg[0] > seg[1]:
+                fail(f"book_guides[{bi}] invalid outline segment: {seg}")
+            if oi > 0 and seg[0] != outline[oi - 1][1] + 1:
+                fail(f"book_guides[{bi}] non-contiguous outline between {outline[oi - 1]} and {seg}")
+        kv = gb.get("key_verse")
+        if not kv or len(kv) < 3:
+            fail(f"book_guides[{bi}] missing key_verse")
+        else:
+            check_ref(f"guide_kv:{bi}", bi, kv[0], kv[1])
+        tb = gb.get("top_bridge")
+        if tb and len(tb) >= 6:
+            check_ref(f"guide_tb_src:{bi}", bi, tb[0], tb[1])
+            check_ref(f"guide_tb_tgt:{bi}", tb[2], tb[3], tb[4])
+
+    lex_terms = lex.get("terms", [])
+    if len(lex_terms) < 48:
+        fail(f"orig_lexicon.json: expected >= 48 Strong's terms, got {len(lex_terms)}")
+    seen_strong = set()
+    for lt in lex_terms:
+        st = lt.get("strong", "")
+        if not st or st in seen_strong:
+            fail(f"orig_lexicon duplicate or empty strong code: {st}")
+        seen_strong.add(st)
+        if lt.get("testament") not in ("OT", "NT"):
+            fail(f"orig_lexicon:{st} invalid testament: {lt.get('testament')}")
+        for req_k in ("lemma", "translit", "gloss_pl", "gloss_en", "desc_pl", "desc_en"):
+            if not str(lt.get(req_k, "")).strip():
+                fail(f"orig_lexicon:{st} missing {req_k}")
+        if not lt.get("roots") or lt.get("verses_count", 0) <= 0:
+            fail(f"orig_lexicon:{st} empty roots or zero verses_count")
+        for b, c, v in lt.get("sample_refs", []):
+            check_ref(f"lexicon:{st}", b, c, v)
+
     ok(
-        f"All verse pointers verified ({len(audit['cases'])} audit, "
+        f"All verse pointers & schemas verified ({len(audit['cases'])} audit, "
         f"{sum(len(s['steps']) for s in extra['study_paths'])} study steps, "
-        f"{len(extra['entities'])} entities, {len(graph['top_cross_testament'])} OT<->NT bridges)"
+        f"{len(extra['entities'])} entities, {len(graph['top_cross_testament'])} OT<->NT bridges, "
+        f"{len(g_books)} book passports, {len(lex_terms)} Strong's terms)"
     )
 
 
@@ -310,14 +361,16 @@ def main():
     audit = load_json("translation_compare.json")
     extra = load_json("extra_analytics.json")
     rob = load_json("robustness.json")
+    guides = load_json("book_guides.json")
+    lex = load_json("orig_lexicon.json")
 
-    if not all([graph, comp, canon, audit, extra, rob]):
+    if not all([graph, comp, canon, audit, extra, rob, guides, lex]):
         sys.exit(1)
 
     pl_ubg, kjv, orig = audit_editions_and_bibles(graph)
     if kjv:
         audit_xrefs(kjv)
-    audit_stats_and_bilingual(graph, comp, canon, audit, extra, rob, pl_ubg, kjv, orig)
+    audit_stats_and_bilingual(graph, comp, canon, audit, extra, rob, guides, lex, pl_ubg, kjv, orig)
     audit_frontend_html_js(graph)
 
     print("\n===========================================")

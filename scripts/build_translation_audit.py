@@ -308,6 +308,78 @@ CASES = [
         "analysis_pl": "W pierwszym zdaniu Biblii o stworzeniu człowieka Bóg używa liczby mnogiej: „naaseh” („uczyńmy”) i „betsalmenu” („na nasz obraz”), a w kolejnym wersecie (Rdz 1:27) wraca do liczby pojedynczej: „stworzył Bóg” (bara). Trad. chrześcijańska widzi tu zapowiedź wielości osób w jednym Bogu (por. J 1:1–3, Kol 1:16), judaizm — radę niebiańską lub pluralis maiestatis.",
         "analysis_en": "At humanity's creation God speaks in the plural ('naaseh' — 'let us make', 'betsalmenu' — 'in our image'), immediately followed in v. 27 by singular 'bara' ('He created'). Christians see a hint of Trinitarian plurality (cf. John 1:1–3); Jewish commentators often see the heavenly court or plural of majesty."
     },
+    {
+        "b": 22, "c": 7, "v": 14, "kind": "context", "group": "prophecy",
+        "ref_pl": "Izajasza 7:14 (↔ Mt 1:23)", "ref_en": "Isaiah 7:14",
+        "category_pl": "Emmanuel — „Bóg z nami”", "category_en": "Immanuel — 'God With Us'",
+        "change_type_pl": "Hebrajskie „almah” i greckie „parthenos” (dziewica)",
+        "change_type_en": "Hebrew 'almah' & LXX/NT Greek 'parthenos' (virgin)",
+        "nwt_pl": "„Dlatego sam Jehowa da wam znak: Oto młoda kobieta [przypis: dziewica] zajdzie w ciążę i urodzi syna, i nazwie go imieniem Immanuel.” (w Mt 1:23 NWT ma: „dziewica”)",
+        "nwt_en": "“Therefore, Jehovah himself will give you a sign: Look! The young woman will become pregnant and will give birth to a son, and she will name him Immanuel.” (Matt 1:23: “virgin”)",
+        "orig_focus": "הָעַלְמָה הָרָה ... עִמָּנוּ אֵל",
+        "analysis_pl": "Hebrajskie „almah” oznacza młodą niezamężną kobietę o nienaruszonej czci (w całym ST nigdy nie opisuje mężatki), dlatego już żydowscy tłumacze Septuaginty (~200 lat przed Chrystusem!) przetłumaczyli je jednoznacznie jako „parthenos” („dziewica”), co powtarza Mt 1:23 tłumacząc imię Immanuel: „Bóg z nami”.",
+        "analysis_en": "Hebrew 'almah' denotes an unmarried young woman of marriageable age (never used of a married wife in the OT). Jewish translators of the Septuagint (~200 BC, long before Christianity!) rendered it 'parthenos' ('virgin'), echoed in Matt 1:23 ('God with us')."
+    },
+    {
+        "b": 22, "c": 44, "v": 6, "kind": "context", "group": "prophecy",
+        "ref_pl": "Izajasza 44:6 (↔ Ap 1:17; 22:13)", "ref_en": "Isaiah 44:6",
+        "category_pl": "„Pierwszy i Ostatni” — tytuł wyłącznie JHWH", "category_en": "'First and Last' — Exclusive Title of YHWH",
+        "change_type_pl": "Fundament ST dla tytułu Chrystusa w Objawieniu",
+        "change_type_en": "OT anchor for Christ's title in Revelation",
+        "nwt_pl": "„Tak mówi Jehowa, Król Izraela i jego Wykupiciel, Jehowa Zastępów: Ja jestem pierwszy i ja jestem ostatni. Oprócz mnie nie ma żadnego Boga.”",
+        "nwt_en": "“This is what Jehovah says, the King of Israel and his Repurchaser, Jehovah of armies: I am the first and I am the last. There is no God except me.”",
+        "orig_focus": "אֲנִי רִאשׁוֹן וַאֲנִי אַחֲרוֹן וּמִבַּלְעָדַי אֵין אֱלֹהִים",
+        "analysis_pl": "W Iz 44:6 sam JHWH używa tytułu „Pierwszy i Ostatni” jako dowodu ścisłego monoteizmu („oprócz Mnie nie ma Boga”). Gdy w Ap 1:17–18 oraz 22:13 zmartwychwstały Jezus przyjmuje dokładnie ten sam tytuł, utożsamia się z jedynym Bogiem Izraela.",
+        "analysis_en": "In Isa 44:6 YHWH claims 'I am the First and I am the Last' specifically to assert exclusive monotheism ('besides Me there is no God'). When the risen Jesus claims this exact title in Rev 1:17–18 and 22:13, He identifies Himself within the unique identity of YHWH."
+    },
+    {
+        "b": 18, "c": 110, "v": 1, "kind": "context", "group": "prophecy",
+        "ref_pl": "Psalm 110:1 (↔ Mt 22:43–45)", "ref_en": "Psalm 110:1",
+        "category_pl": "Najczęściej cytowany werset ST w NT", "category_en": "Most Quoted OT Verse in the NT",
+        "change_type_pl": "„Rzekł JHWH do Pana mego (Adoni)”",
+        "change_type_en": "'YHWH said unto my Lord (Adoni)'",
+        "nwt_pl": "„Jehowa oświadczył mojemu Panu: Siądź po mojej prawicy, aż położę twoich nieprzyjaciół jako podnóżek dla twoich stóp.”",
+        "nwt_en": "“Jehovah declared to my Lord: Sit at my right hand until I place your enemies as a stool for your feet.”",
+        "orig_focus": "נְאֻם יְהוָה לַאדֹנִי שֵׁב לִימִינִי",
+        "analysis_pl": "Werset cytowany lub przywoływany w Nowym Testamencie ponad 25 razy! Sam Jezus w Mt 22:41–45 pyta faryzeuszy: skoro Dawid w Duchu nazywa Mesjasza swoim „Panem” (hebr. Adoni, gr. Kyrios), to jak Mesjasz może być wyłącznie ludzkim potomkiem Dawida? Werset ukazuje rozróżnienie Osób i wywyższenie Syna na prawicę tronu Bożego.",
+        "analysis_en": "Quoted or alluded to 25+ times in the NT! Jesus Himself asks in Matt 22:41–45: if David in the Spirit calls Messiah 'my Lord' (Adoni / Kyrios), how can Messiah be merely David's human son? It reveals both distinction of Persons and Messiah's enthronement at God's right hand."
+    },
+    {
+        "b": 42, "c": 20, "v": 28, "kind": "context", "group": "deity",
+        "ref_pl": "Jana 20:28", "ref_en": "John 20:28",
+        "category_pl": "Wyznanie Tomasza: „Pan mój i Bóg mój!”", "category_en": "Thomas's Confession: 'My Lord and My God!'",
+        "change_type_pl": "Bezpośredni zwrot „mój Bóg” skierowany do Jezusa",
+        "change_type_en": "Direct address 'my God' spoken to Jesus",
+        "nwt_pl": "„Odpowiadając, Tomasz rzekł do niego: Mój Pan i mój Bóg!”",
+        "nwt_en": "“In answer Thomas said to him: My Lord and my God!”",
+        "orig_focus": "εἶπεν αὐτῷ· ὁ κύριός μου καὶ ὁ θεός μου",
+        "analysis_pl": "Tekst grecki wyklucza traktowanie tych słów jako okrzyku zdziwienia rzuconego w powietrze: stoi tu dosłownie „rzekł Mu [eipen autō]: Ten Pan mój i ten Bóg mój” (oba tytuły z rodzajnikami określonymi!). Jezus nie koryguje Tomasza (w przeciwieństwie do aniołów w Ap 19:10; 22:9), lecz chwali jego wyznanie jako wzór wiary (w. 29), tworząc klamrę z J 1:1.",
+        "analysis_en": "Greek 'eipen autō' ('said to Him') with definite articles ('the Lord of me and the God of me') rules out a careless exclamation. Unlike angels who refuse worship (Rev 19:10; 22:9), Jesus commends Thomas's confession as true faith (v. 29), forming a literary inclusio with John 1:1."
+    },
+    {
+        "b": 53, "c": 3, "v": 16, "kind": "change", "group": "deity",
+        "ref_pl": "1 Tymoteusza 3:16", "ref_en": "1 Timothy 3:16",
+        "category_pl": "Rodziny rękopisów: ΘΣ (Bóg) vs. ΟΣ (Ten, który)", "category_en": "Manuscript Families: ΘΣ (God) vs. ΟΣ (He Who)",
+        "change_type_pl": "Różnica między Textus Receptus a kodeksami aleksandryjskimi",
+        "change_type_en": "Textus Receptus vs. Alexandrian manuscripts",
+        "nwt_pl": "„Został ujawniony w ciele, uznany za prawego w duchu...”",
+        "nwt_en": "“He was made manifest in flesh, was declared righteous in spirit...”",
+        "orig_focus": "Θεὸς ἐφανερώθη ἐν σαρκί / Ὃς ἐφανερώθη ἐν σαρκί",
+        "analysis_pl": "Wzorowy przykład uczciwej krytyki tekstu: większość późniejszych rękopisów bizantyjskich (oraz Textus Receptus, KJV, UBG) ma skrót nomina sacra ΘΣ („Bóg objawiony w ciele”), natomiast najstarsze zachowane kodeksy aleksandryjskie (Synajski, Aleksandryjski prv.) mają ΟΣ („Ten, który objawił się w ciele” — różnica jednej poziomej kreski w greckiej majuskule!). Współczesne przekłady (ESV, NIV, NASB, BT, a także NWT) idą tu za starszym odczytem ΟΣ.",
+        "analysis_en": "A model lesson in honest textual criticism: the Byzantine majority and Textus Receptus (KJV, UBG) read the nomen sacrum ΘΣ ('God was manifest in the flesh'), whereas the oldest Alexandrian uncials read ΟΣ ('He who was manifested' — differing by a single horizontal stroke in Greek capitals). Modern scholarly versions (ESV, NIV, NASB) share this reading with NWT."
+    },
+    {
+        "b": 65, "c": 1, "v": 8, "kind": "change", "group": "name",
+        "ref_pl": "Objawienie 1:8 (↔ Ap 22:12–13)", "ref_en": "Revelation 1:8",
+        "category_pl": "Alfa i Omega — wstawienie „Jehowa” w Ap 1:8", "category_en": "Alpha & Omega — Inserting 'Jehovah' in Rev 1:8",
+        "change_type_pl": "Zamiana greckiego „Kyrios ho Theos” na „Jehowa Bóg”",
+        "change_type_en": "Replacing Greek 'Kyrios ho Theos' with 'Jehovah God'",
+        "nwt_pl": "„Ja jestem Alfa i Omega — mówi Jehowa Bóg — Ten, który jest i który był, i który przychodzi, Wszechmocny.”",
+        "nwt_en": "“I am the Alpha and the Omega, says Jehovah God, the One who is and who was and who is coming, the Almighty.”",
+        "orig_focus": "Ἐγώ εἰμι τὸ Ἄλφα καὶ τὸ Ὦ, λέγει κύριος ὁ θεός",
+        "analysis_pl": "Wszystkie rękopisy greckie mają tu „Kyrios ho Theos” („Pan Bóg”). NWT wstawia „Jehowa”, aby oddzielić mówiącego w Ap 1:8 od Chrystusa — jednak na końcu tej samej księgi (Ap 22:12–13, 16) dokładnie ten sam tytuł „Alfa i Omega, Pierwszy i Ostatni, Początek i Koniec” wypowiada sam przychodzący Jezus!",
+        "analysis_en": "Every Greek manuscript reads 'Kyrios ho Theos' ('the Lord God'). NWT inserts 'Jehovah' to separate the speaker of Rev 1:8 from Christ — yet at the book's close (Rev 22:12–13, 16), the coming Jesus Himself declares: 'I am the Alpha and the Omega, the First and the Last, the Beginning and the End!'"
+    },
 ]
 
 # ---------------------------------------------------------------------------------------
@@ -387,6 +459,24 @@ FAIRNESS = {
         "NWT zachowuje treść Ps 102:25–27 i cytat w Hbr 1:10–12 — ważny most ST ↔ NT.", "NWT preserves both Ps 102:25–27 and Heb 1:10–12 — a striking OT ↔ NT bridge.", None, None),
     "Genesis 1:26": ("agrees",
         "NWT zachowuje liczbę mnogą „Uczyńmy”, zgodną z tekstem masoreckim.", "NWT preserves the plural 'Let us make', matching the Masoretic text.", None, None),
+    "Isaiah 7:14": ("debated",
+        "„Młoda kobieta” dla hebr. „almah” mają też NRSV, RSV i NJPS; „dziewica” (za LXX i Mt 1:23) mają KJV, ESV, NIV, NASB, UBG i BT.",
+        "NRSV, RSV, and NJPS also render Hebrew 'almah' as 'young woman', while KJV, ESV, NIV, NASB follow LXX/Matt 1:23 with 'virgin'.", None, None),
+    "Isaiah 44:6": ("agrees",
+        "NWT zachowuje brzmienie „pierwszy i ostatni” — kluczowy punkt odniesienia dla słów Jezusa w Ap 1:17 i 22:13.",
+        "NWT preserves 'the first and the last' — the crucial OT baseline for Jesus' words in Rev 1:17 and 22:13.", None, None),
+    "Psalm 110:1": ("agrees",
+        "NWT oddaje hebr. JHWH i Adoni podobnie jak przekłady wyróżniające PAN i Pan.",
+        "NWT distinguishes YHWH and Adoni similarly to versions printing LORD and Lord.", None, None),
+    "John 20:28": ("agrees",
+        "NWT zachowuje dosłowne wyznanie Tomasza skierowane do Jezusa: „Mój Pan i mój Bóg!”.",
+        "NWT preserves Thomas's direct confession spoken to Jesus: 'My Lord and my God!'.", None, None),
+    "1 Timothy 3:16": ("debated",
+        "Odczyt „Ten, który” (z kodeksów aleksandryjskich) stosują też ESV, NIV, NASB, NRSV i Biblia Tysiąclecia — to różnica rodzin rękopisów, nie ingerencja NWT.",
+        "ESV, NIV, NASB, and NRSV also translate 'He who' following older Alexandrian manuscripts — a genuine manuscript-family difference, not an NWT alteration.", None, None),
+    "Revelation 1:8": ("distinctive",
+        "Wstawienie „Jehowa” zamiast greckiego „Kyrios” w Ap 1:8 jest specyficzne dla NWT wśród głównych przekładów.",
+        "Inserting 'Jehovah' for Greek 'Kyrios' in Rev 1:8 is distinctive to NWT among major translations.", None, None),
 }
 
 missing = [c["ref_en"] for c in CASES if c["ref_en"] not in FAIRNESS]

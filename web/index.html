@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Frank+Ruhl+Libre:wght@400;500;700&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap&subset=latin-ext,greek,hebrew" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <a href="#mainContent" class="skip-link" data-i18n="skipToMain">Przejdź do treści</a>
@@ -43,7 +43,7 @@
           </svg>
         </button>
         <button type="button" id="helpBtn" class="icon-circle-btn help-btn" title="O projekcie i jak korzystać / About & Guide" aria-label="O projekcie i pomoc">?</button>
-        <div class="lang-switch" role="group" aria-label="Wybór języka / Language switcher">
+        <div class="lang-switch" id="langSwitchGroup" role="group" aria-label="Wybór języka">
           <button type="button" id="langBtnPl" class="flag-btn active" title="Polski" aria-label="Polski" aria-pressed="true">
             <svg viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">
               <rect width="24" height="8" fill="#ffffff"/>
@@ -121,10 +121,10 @@
         </div>
 
         <div class="hero-stats-strip">
-          <div class="hero-stat"><strong>341 528</strong><span data-i18n="hs1">powiązań między wersetami</span></div>
-          <div class="hero-stat"><strong>~1 500 lat</strong><span data-i18n="hs2">rozpiętość powstawania (~40 autorów)</span></div>
-          <div class="hero-stat"><strong>15 wydań</strong><span data-i18n="hs3">w tym hebrajski i grecki oryginał</span></div>
-          <div class="hero-stat"><strong>85 tekstów</strong><span data-i18n="hs4">w niezależnym teście kanonu</span></div>
+          <div class="hero-stat"><strong data-i18n="hsv1">341 528</strong><span data-i18n="hs1">powiązań między wersetami</span></div>
+          <div class="hero-stat"><strong data-i18n="hsv2">~1 500 lat</strong><span data-i18n="hs2">rozpiętość powstawania (~40 autorów)</span></div>
+          <div class="hero-stat"><strong data-i18n="hsv3">15 wydań</strong><span data-i18n="hs3">w tym hebrajski i grecki oryginał</span></div>
+          <div class="hero-stat"><strong data-i18n="hsv4">85 tekstów</strong><span data-i18n="hs4">w niezależnym teście kanonu</span></div>
         </div>
       </div>
 
@@ -165,6 +165,10 @@
             <p class="muted" data-i18n="dailySub">Prawdziwe połączenie z 60 najwyżej ocenianych mostów między Starym a Nowym Testamentem.</p>
           </div>
           <div class="controls-row">
+            <button type="button" id="downloadBridgePngBtn" class="btn-ghost btn-sm btn-with-icon">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span data-i18n="btnBridgePng">Karta PNG</span>
+            </button>
             <button type="button" id="shuffleDailyBtn" class="btn-ghost btn-sm btn-with-icon">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
               <span data-i18n="btnShuffleDaily">Losuj inny</span>
@@ -359,6 +363,27 @@
           <div id="entSamples" class="chip-row"></div>
         </aside>
       </div>
+
+      <!-- 48-Term Hebrew & Greek Theological Lexicon (Strong's) -->
+      <div class="card" style="margin-top:20px">
+        <div class="card-header">
+          <div>
+            <h3 data-i18n="lexSectionTitle">Leksykon 48 Kluczowych Pojęć Hebrajskich i Greckich (Strong's)</h3>
+            <p class="muted" data-i18n="lexSectionDesc">
+              Najważniejsze słowa oryginału z numeracją Stronga i dokładną liczbą wersetów w tekście masoreckim (WLC) oraz greckim (TR). Kliknij werset, aby otworzyć go równolegle z oryginałem.
+            </p>
+          </div>
+          <div class="controls-row">
+            <input type="search" id="lexSearchInput" class="audit-search-input" placeholder="Szukaj słowa (np. chesed, logos, H2617)..." />
+          </div>
+        </div>
+        <div class="chip-row" id="lexFilterChips" style="margin-bottom:14px">
+          <button type="button" class="chip active" data-lex="all" data-i18n="lexFilterAll">Wszystkie (48)</button>
+          <button type="button" class="chip" data-lex="OT" data-i18n="lexFilterOt">Hebrajski ST (24)</button>
+          <button type="button" class="chip" data-lex="NT" data-i18n="lexFilterNt">Grecki NT (24)</button>
+        </div>
+        <div id="lexiconGrid" class="lexicon-grid"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB 4: MULTILINGUAL READER ==================== -->
@@ -397,7 +422,7 @@
           </div>
 
           <div class="reader-utility-group">
-            <div class="font-size-pair" role="group" aria-label="Rozmiar tekstu">
+            <div class="font-size-pair" id="fontSizeGroup" role="group" aria-label="Rozmiar tekstu">
               <button type="button" id="fontDecBtn" class="btn-icon" title="Zmniejsz czcionkę" aria-label="Zmniejsz czcionkę">A−</button>
               <button type="button" id="fontIncBtn" class="btn-icon" title="Powiększ czcionkę" aria-label="Powiększ czcionkę">A+</button>
             </div>
@@ -420,7 +445,7 @@
             <span data-i18n="langTertiary">3:</span>
             <select id="langTertiary"></select>
           </label>
-          <label class="control diff-toggle" title="Podświetl różnice słowne między Językiem 1 i 2 (np. KJV vs YLT)">
+          <label class="control diff-toggle" id="diffModeLabel" title="Podświetl różnice słowne między Językiem 1 i 2 (np. KJV vs YLT)">
             <input type="checkbox" id="diffModeToggle" />
             <span data-i18n="diffToggle">Podświetl różnice</span>
           </label>
@@ -474,11 +499,18 @@
               <h2 id="readerHeading">Rodzaju 1</h2>
               <span id="readerMetaBadge" class="badge"></span>
             </div>
-            <button type="button" id="markReadBtn" class="btn-ghost btn-sm mark-read-btn" title="Oznacz rozdział jako przeczytany">
-              <span id="markReadIcon" aria-hidden="true">○</span>
-              <span id="markReadLabel" data-i18n="markReadIdle">Oznacz przeczytany</span>
-            </button>
+            <div class="reader-chapter-actions">
+              <button type="button" id="toggleBookGuideBtn" class="btn-ghost btn-sm btn-with-icon" aria-expanded="false" aria-controls="readerBookGuide">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v18H4.5A2.5 2.5 0 0 1 2 18.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v18h6.5a2.5 2.5 0 0 0 2.5-2.5Z"/></svg>
+                <span data-i18n="btnBookGuide">Przewodnik po księdze</span> ▾
+              </button>
+              <button type="button" id="markReadBtn" class="btn-ghost btn-sm mark-read-btn" title="Oznacz rozdział jako przeczytany">
+                <span id="markReadIcon" aria-hidden="true">○</span>
+                <span id="markReadLabel" data-i18n="markReadIdle">Oznacz przeczytany</span>
+              </button>
+            </div>
           </div>
+          <div id="readerBookGuide" class="book-passport-box hidden"></div>
           <div id="versificationBanner" class="versification-banner hidden" role="note"></div>
           <p class="muted reader-hint">
             <span data-i18n="readerHintTouch">Dotknij dowolnego wersetu, aby zbadać jego powiązania, dodać zakładkę, notatkę lub skopiować link.</span>
@@ -513,6 +545,7 @@
           <div class="verse-actions-row">
             <button type="button" id="copyVerseBtn" class="btn-ghost btn-sm" data-i18n="btnCopyVerse">Kopiuj</button>
             <button type="button" id="shareVerseBtn" class="btn-ghost btn-sm" data-i18n="btnShareLink">Link</button>
+            <button type="button" id="downloadVersePngBtn" class="btn-ghost btn-sm" data-i18n="btnVersePng">Obraz</button>
             <button type="button" id="bookmarkVerseBtn" class="btn-ghost btn-sm" data-i18n="btnBookmark">☆ Zakładka</button>
             <button type="button" id="toggleNoteEditorBtn" class="btn-ghost btn-sm" data-i18n="btnNoteToggle">✎ Notatka</button>
           </div>
@@ -543,10 +576,13 @@
             <div id="chapRadarBox" class="xref-list"></div>
           </div>
 
-          <!-- Sub-view 3: Breadcrumb Trail & Study Context -->
+          <!-- Sub-view 3: Breadcrumb Trail, Study Context & Hebrew/Greek Lexicon -->
           <div id="xrefPaneTrail" class="xref-pane hidden">
-            <div id="trailBar" class="trail-bar"></div>
-            <div id="verseExtraBadges" class="conn-list" style="margin-top:8px"></div>
+            <div class="xref-trail-scroll">
+              <div id="trailBar" class="trail-bar"></div>
+              <div id="verseExtraBadges" class="conn-list" style="margin-top:8px"></div>
+              <div id="verseLexiconBox" class="verse-lexicon-box"></div>
+            </div>
           </div>
         </aside>
       </div>
@@ -718,7 +754,7 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 data-i18n="auditTitle">Audyt Przekładów (22 przypadki)</h2>
+            <h2 data-i18n="auditTitle">Audyt Przekładów (28 przypadków)</h2>
             <p class="muted" data-i18n="auditIntro">
               Oryginał hebrajski/grecki, klasyczne przekłady (UBG, YLT, KJV) oraz NWT — z jawną oceną, czy różnica jest unikalna dla NWT, czy stanowi spór naukowy.
             </p>
@@ -728,14 +764,14 @@
           </div>
         </div>
         <div class="chip-row" id="auditFilterChips" style="margin-bottom:8px">
-          <button type="button" class="chip active" data-group="all" id="auditGrpAll">Wszystkie (22)</button>
+          <button type="button" class="chip active" data-group="all" id="auditGrpAll">Wszystkie (28)</button>
           <button type="button" class="chip" data-group="deity" data-i18n="auditDeity">Bóstwo Chrystusa</button>
           <button type="button" class="chip" data-group="name" data-i18n="auditName">Imię Boże i Duch</button>
           <button type="button" class="chip" data-group="prophecy" data-i18n="auditProphecy">Proroctwa ST ↔ NT</button>
           <button type="button" class="chip" data-group="other" data-i18n="auditOther">Krzyż i wieczność</button>
         </div>
         <div class="chip-row" id="auditVerdictChips" style="margin-bottom:14px">
-          <button type="button" class="chip active" data-verdict="all" id="auditVerAll">Wszystkie oceny (22)</button>
+          <button type="button" class="chip active" data-verdict="all" id="auditVerAll">Wszystkie oceny (28)</button>
           <button type="button" class="chip" data-verdict="distinctive" id="auditVerDist" data-tip="verdictDistinctive">Unikalne dla NWT</button>
           <button type="button" class="chip" data-verdict="debated" id="auditVerDeb" data-tip="verdictDebated">Spór naukowy</button>
           <button type="button" class="chip" data-verdict="agrees" id="auditVerAgr" data-tip="verdictAgrees">Zgodne z oryginałem</button>
@@ -975,6 +1011,6 @@
 
   <div id="globalTip" class="global-tip hidden" role="tooltip"></div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

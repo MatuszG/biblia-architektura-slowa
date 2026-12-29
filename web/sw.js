@@ -1,5 +1,5 @@
 // Minimal offline-first shell Service Worker for Biblia — Architektura Słowa
-const SHELL_CACHE = "biblia-shell-v12";
+const SHELL_CACHE = "biblia-shell-v14";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,8 @@ const SHELL_ASSETS = [
   "./data/translation_compare.json",
   "./data/extra_analytics.json",
   "./data/robustness.json",
+  "./data/book_guides.json",
+  "./data/orig_lexicon.json",
 ];
 
 self.addEventListener("install", (event) => {

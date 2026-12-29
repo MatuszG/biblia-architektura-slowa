@@ -9,11 +9,31 @@ const I18N = {
     skipToMain: "Przejdź do treści",
     ariaBrand: "Strona główna",
     ariaHelp: "O projekcie i pomoc",
+    ariaOmnibox: "Szybkie wyszukiwanie i skok (Ctrl+K)",
+    ariaLangSwitch: "Wybór języka",
+    ariaReturnDismiss: "Ukryj pasek powrotu",
     ariaMainNav: "Kategorie główne",
     ariaSubNav: "Widoki w kategorii",
     ariaSearchScope: "Zakres wyszukiwania",
     ariaBookSelect: "Wybierz księgę",
     ariaChapSelect: "Wybierz rozdział",
+    ariaPrevChap: "Poprzedni rozdział",
+    ariaNextChap: "Następny rozdział",
+    ariaFontGroup: "Rozmiar tekstu",
+    ariaFontDec: "Zmniejsz czcionkę",
+    ariaFontInc: "Powiększ czcionkę",
+    ariaBookmarksDrawer: "Moje zakładki i notatki",
+    ariaCloseNotes: "Zamknij panel zakładek",
+    ariaCloseSearch: "Zamknij wyniki wyszukiwania",
+    ariaCloseXref: "Zamknij panel odsyłaczy",
+    ariaCloseOmnibox: "Zamknij wyszukiwarkę",
+    ariaMarkRead: "Oznacz rozdział jako przeczytany",
+    titleDiffMode: "Podświetl różnice słowne między Językiem 1 i 2 (np. KJV vs YLT)",
+    ariaSearchHistCanvas: "Rozkład wyników wyszukiwania w 66 księgach Biblii",
+    ariaPfBookA: "Księga początkowa",
+    ariaPfChapA: "Rozdział początkowy",
+    ariaPfBookB: "Księga docelowa",
+    ariaPfChapB: "Rozdział końcowy",
     ariaTheme: "Przełącz motyw jasny / ciemny",
     ariaArcCanvas: "Interaktywny wykres łukowy 1 189 rozdziałów Biblii i ich powiązań",
     ariaNetCanvas: "Graf kołowy i macierz ciepła 66×66 powiązań między księgami Biblii",
@@ -52,6 +72,10 @@ const I18N = {
     heroCtaReader: "Otwórz Czytnik (15 wydań)",
     heroCtaSearch: "Szukaj w całej Biblii",
     heroCtaHow: "O projekcie i metodzie",
+    hsv1: "341 528",
+    hsv2: "~1 500 lat",
+    hsv3: "15 wydań",
+    hsv4: "85 tekstów",
     hs1: "powiązań między wersetami",
     hs2: "rozpiętość powstawania (~40 autorów)",
     hs3: "w tym hebrajski i grecki oryginał",
@@ -67,6 +91,14 @@ const I18N = {
     dailyTitle: "Werset i most dnia (ST ↔ NT)",
     dailySub: "Prawdziwe połączenie z 60 najwyżej ocenianych mostów między Starym a Nowym Testamentem.",
     btnShuffleDaily: "Losuj inny",
+    btnBridgePng: "Karta PNG",
+    lexSectionTitle: "Leksykon 48 Kluczowych Pojęć Hebrajskich i Greckich (Strong's)",
+    lexSectionDesc: "Najważniejsze słowa oryginału z numeracją Stronga i dokładną liczbą wersetów w tekście masoreckim (WLC) oraz greckim (TR). Kliknij werset, aby otworzyć go równolegle z oryginałem.",
+    lexFilterAll: "Wszystkie (48)",
+    lexFilterOt: "Hebrajski ST (24)",
+    lexFilterNt: "Grecki NT (24)",
+    btnBookGuide: "Przewodnik po księdze",
+    btnVersePng: "Obraz",
     presetsLabel: "Szybkie zestawy:",
     xrefAll: "Wszystkie",
     xrefOt: "Tylko ST",
@@ -232,7 +264,7 @@ const I18N = {
     thZscore: "Z (KJV / WEB)",
     thOtFit: "Więź ze ST",
     thNeighbors: "Najbliższe księgi",
-    auditTitle: "Audyt Przekładów (22 przypadki)",
+    auditTitle: "Audyt Przekładów (28 przypadków)",
     auditIntro: "Oryginał hebrajski/grecki, klasyczne przekłady (UBG, YLT, KJV) oraz NWT — z jawną oceną, czy dana różnica jest unikalna dla NWT, czy stanowi spór naukowy.",
     auditDeity: "Bóstwo Chrystusa",
     auditName: "Imię Boże i Duch",
@@ -267,11 +299,31 @@ const I18N = {
     skipToMain: "Skip to main content",
     ariaBrand: "Home page",
     ariaHelp: "About & Help",
+    ariaOmnibox: "Quick jump & search (Ctrl+K)",
+    ariaLangSwitch: "Language switcher",
+    ariaReturnDismiss: "Dismiss return bar",
     ariaMainNav: "Main categories",
     ariaSubNav: "Category views",
     ariaSearchScope: "Search scope",
     ariaBookSelect: "Select book",
     ariaChapSelect: "Select chapter",
+    ariaPrevChap: "Previous chapter",
+    ariaNextChap: "Next chapter",
+    ariaFontGroup: "Text size",
+    ariaFontDec: "Decrease font size",
+    ariaFontInc: "Increase font size",
+    ariaBookmarksDrawer: "My bookmarks & study notes",
+    ariaCloseNotes: "Close bookmarks drawer",
+    ariaCloseSearch: "Close search results",
+    ariaCloseXref: "Close cross-references panel",
+    ariaCloseOmnibox: "Close quick search",
+    ariaMarkRead: "Mark chapter as read",
+    titleDiffMode: "Highlight word differences between Edition 1 and Edition 2 (e.g. KJV vs YLT)",
+    ariaSearchHistCanvas: "Distribution of search hits across all 66 Bible books",
+    ariaPfBookA: "Starting book",
+    ariaPfChapA: "Starting chapter",
+    ariaPfBookB: "Target book",
+    ariaPfChapB: "Target chapter",
     ariaTheme: "Toggle light / dark theme",
     ariaArcCanvas: "Interactive arc diagram of all 1,189 Bible chapters and their cross-references",
     ariaNetCanvas: "Circular network and 66×66 heatmap matrix of Bible book connections",
@@ -310,6 +362,10 @@ const I18N = {
     heroCtaReader: "Open Reader (15 editions)",
     heroCtaSearch: "Search whole Bible",
     heroCtaHow: "About & Methodology",
+    hsv1: "341,528",
+    hsv2: "~1,500 yrs",
+    hsv3: "15 editions",
+    hsv4: "85 texts",
     hs1: "verse cross-references",
     hs2: "composition span (~40 authors)",
     hs3: "incl. Hebrew & Greek originals",
@@ -325,6 +381,14 @@ const I18N = {
     dailyTitle: "Daily Verse Bridge (OT ↔ NT)",
     dailySub: "A real link from the top 60 highest-voted Old-to-New Testament bridges.",
     btnShuffleDaily: "Shuffle",
+    btnBridgePng: "PNG Card",
+    lexSectionTitle: "Lexicon of 48 Key Hebrew & Greek Terms (Strong's)",
+    lexSectionDesc: "Foundational Hebrew (WLC) and Greek (TR) theological terms with Strong's numbers and exact verse counts. Click any sample verse to open it side-by-side with the original text.",
+    lexFilterAll: "All (48)",
+    lexFilterOt: "Hebrew OT (24)",
+    lexFilterNt: "Greek NT (24)",
+    btnBookGuide: "Book Guide",
+    btnVersePng: "PNG",
     presetsLabel: "Quick presets:",
     xrefAll: "All",
     xrefOt: "OT only",
@@ -490,7 +554,7 @@ const I18N = {
     thZscore: "Z (KJV / WEB)",
     thOtFit: "OT Bridge",
     thNeighbors: "Nearest Books",
-    auditTitle: "Translation Audit (22 Cases)",
+    auditTitle: "Translation Audit (28 Cases)",
     auditIntro: "Original Hebrew/Greek, classic translations (UBG, YLT, KJV), and NWT — explicitly labeled as NWT-distinctive or genuine scholarly debate.",
     auditDeity: "Deity of Christ",
     auditName: "Divine Name & Spirit",
@@ -594,6 +658,11 @@ const state = {
   translationAudit: null,
   extra: null,
   robustness: null,
+  bookGuides: null,
+  lexicon: null,
+  lexFilter: "all",
+  lexQuery: "",
+  bookGuideOpen: false,
   editions: [],
   biblesCache: {},
   biblesLruOrder: [],
@@ -958,13 +1027,15 @@ async function init() {
     state.dataVersion = graph.data_version || "v7";
     cleanupOldCaches(`biblia-data-${state.dataVersion}`);
 
-    const [comp, editions, canon, audit, extra, rob] = await Promise.all([
+    const [comp, editions, canon, audit, extra, rob, guides, lex] = await Promise.all([
       fetchJsonCached("data/comparison.json"),
       fetchJsonCached("data/editions.json"),
       fetchJsonCached("data/canon_test.json"),
       fetchJsonCached("data/translation_compare.json"),
       fetchJsonCached("data/extra_analytics.json"),
       fetchJsonCached("data/robustness.json"),
+      fetchJsonCached("data/book_guides.json"),
+      fetchJsonCached("data/orig_lexicon.json"),
     ]);
     state.comparison = comp;
     state.editions = editions;
@@ -972,6 +1043,8 @@ async function init() {
     state.translationAudit = audit;
     state.extra = extra;
     state.robustness = rob;
+    state.bookGuides = guides?.books || [];
+    state.lexicon = lex?.terms || [];
     buildVerseContextIndexes();
 
     // Bind Arc min slider cleanly to stored minimum (no dead zone!)
@@ -1003,6 +1076,7 @@ async function init() {
     setupArcControls();
     setupNetworkControls();
     setupEntityControls();
+    setupLexiconControls();
     setupReaderControls();
     setupCanonControls();
     setupAuditControls();
@@ -1057,6 +1131,38 @@ function setupDelegatedActions() {
       closeOmnibox();
       closeXrefSheet();
       jumpToReader(b, c, v, push);
+    } else if (action === "jump-reader-orig") {
+      const b = parseInt(el.getAttribute("data-b"), 10);
+      const c = parseInt(el.getAttribute("data-c") || "1", 10);
+      const v = parseInt(el.getAttribute("data-v") || "1", 10);
+      if (state.langPrimary !== "orig_he_grc" && state.langSecondary !== "orig_he_grc" && state.langTertiary !== "orig_he_grc") {
+        if (!state.langSecondary) state.langSecondary = "orig_he_grc";
+        else state.langTertiary = "orig_he_grc";
+        saveReaderLangs();
+        populateLanguageDropdowns();
+        syncPresetChips();
+      }
+      closeOmnibox();
+      closeXrefSheet();
+      jumpToReader(b, c, v, true);
+    } else if (action === "open-lexicon-term") {
+      const strong = el.getAttribute("data-strong") || "";
+      closeOmnibox();
+      state.lexFilter = "all";
+      state.lexQuery = foldText(strong);
+      switchTab("entities");
+      if ($("lexSearchInput")) $("lexSearchInput").value = strong;
+      document.querySelectorAll("#lexFilterChips .chip").forEach((c) => c.classList.toggle("active", c.getAttribute("data-lex") === "all"));
+      renderLexiconGrid();
+      setTimeout(() => $("lexiconGrid")?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+    } else if (action === "open-book-guide") {
+      const b = parseInt(el.getAttribute("data-b"), 10);
+      closeOmnibox();
+      state.bookGuideOpen = true;
+      jumpToReader(b, 1, 1, false).then(() => {
+        $("readerBookGuide")?.classList.remove("hidden");
+        $("toggleBookGuideBtn")?.setAttribute("aria-expanded", "true");
+      });
     } else if (action === "select-verse") {
       const v = parseInt(el.getAttribute("data-verse"), 10);
       selectVerseInReader(v);
@@ -1154,20 +1260,49 @@ function applyUiLang() {
 
   const setAttr = (id, attr, key) => { const el = $(id); if (el) el.setAttribute(attr, t(key)); };
   setAttr("brandHome", "title", "ariaBrand");
+  setAttr("omniboxBtn", "title", "ariaOmnibox");
+  setAttr("omniboxBtn", "aria-label", "ariaOmnibox");
   setAttr("themeBtn", "title", "ariaTheme");
   setAttr("themeBtn", "aria-label", "ariaTheme");
   setAttr("helpBtn", "aria-label", "ariaHelp");
   setAttr("helpBtn", "title", "ariaHelp");
+  setAttr("langSwitchGroup", "aria-label", "ariaLangSwitch");
+  setAttr("returnDismissBtn", "title", "ariaReturnDismiss");
+  setAttr("returnDismissBtn", "aria-label", "ariaReturnDismiss");
   setAttr("mainNav", "aria-label", "ariaMainNav");
   setAttr("subnavBar", "aria-label", "ariaSubNav");
   setAttr("searchScopeSelect", "aria-label", "ariaSearchScope");
   setAttr("readerBook", "aria-label", "ariaBookSelect");
   setAttr("readerChapter", "aria-label", "ariaChapSelect");
+  setAttr("prevChapBtn", "title", "ariaPrevChap");
+  setAttr("prevChapBtn", "aria-label", "ariaPrevChap");
+  setAttr("nextChapBtn", "title", "ariaNextChap");
+  setAttr("nextChapBtn", "aria-label", "ariaNextChap");
+  setAttr("fontSizeGroup", "aria-label", "ariaFontGroup");
+  setAttr("fontDecBtn", "title", "ariaFontDec");
+  setAttr("fontDecBtn", "aria-label", "ariaFontDec");
+  setAttr("fontIncBtn", "title", "ariaFontInc");
+  setAttr("fontIncBtn", "aria-label", "ariaFontInc");
+  setAttr("toggleNotesDrawerBtn", "title", "ariaBookmarksDrawer");
+  setAttr("toggleNotesDrawerBtn", "aria-label", "ariaBookmarksDrawer");
+  setAttr("diffModeLabel", "title", "titleDiffMode");
+  setAttr("closeNotesBtn", "aria-label", "ariaCloseNotes");
+  setAttr("closeSearchBtn", "aria-label", "ariaCloseSearch");
+  setAttr("markReadBtn", "title", "ariaMarkRead");
+  setAttr("closeXrefSheetBtn", "aria-label", "ariaCloseXref");
+  setAttr("closeHelpBtn", "aria-label", "helpClose");
+  setAttr("closeOmniboxBtn", "aria-label", "ariaCloseOmnibox");
+  setAttr("pfBookA", "aria-label", "ariaPfBookA");
+  setAttr("pfChapA", "aria-label", "ariaPfChapA");
+  setAttr("pfBookB", "aria-label", "ariaPfBookB");
+  setAttr("pfChapB", "aria-label", "ariaPfChapB");
   setAttr("arcCanvas", "aria-label", "ariaArcCanvas");
   setAttr("networkCanvas", "aria-label", "ariaNetCanvas");
   setAttr("entityCanvas", "aria-label", "ariaEntCanvas");
   setAttr("entSparkCanvas", "aria-label", "ariaSparkCanvas");
   setAttr("canonMapCanvas", "aria-label", "ariaCanonCanvas");
+  setAttr("searchHistCanvas", "aria-label", "ariaSearchHistCanvas");
+  Object.entries(TAB_LABELS).forEach(([tk, lk]) => setAttr(`tab-${tk}`, "aria-label", lk));
 
   const plBtn = $("langBtnPl"), enBtn = $("langBtnEn");
   if (plBtn && enBtn) {
@@ -1176,12 +1311,11 @@ function applyUiLang() {
     enBtn.classList.toggle("active", state.uiLang === "en");
     enBtn.setAttribute("aria-pressed", String(state.uiLang === "en"));
   }
-  $("bibleSearchInput").placeholder = state.uiLang === "pl"
-    ? "Werset lub słowo (np. J 3:16)..."
-    : "Verse or word (e.g. Jn 3:16)...";
+  syncSearchPlaceholder();
   $("auditSearchInput").placeholder = state.uiLang === "pl" ? "Filtruj (np. Jana, Izajasz, Bóg)..." : "Filter (e.g. John, Isaiah, God)...";
   $("verseNoteInput").placeholder = state.uiLang === "pl" ? "Twoja notatka do tego wersetu..." : "Your personal note on this verse...";
   if ($("xrefInnerFilter")) $("xrefInnerFilter").placeholder = state.uiLang === "pl" ? "Filtruj odsyłacze..." : "Filter cross-refs...";
+  if ($("lexSearchInput")) $("lexSearchInput").placeholder = state.uiLang === "pl" ? "Szukaj słowa (np. chesed, logos, H2617)..." : "Search term (e.g. chesed, logos, H2617)...";
   if ($("omniboxInput")) $("omniboxInput").placeholder = state.uiLang === "pl"
     ? "Wpisz werset (J 3:16), słowo (przymierze), motyw lub przypadek audytu..."
     : "Type a verse (John 3:16), word (covenant), motif or audit case...";
@@ -1204,18 +1338,29 @@ function applyUiLang() {
     renderNetworkSidebar(state.netSelectedBook);
     drawEntityGraph();
     renderEntitySidebar(state.entSelectedIdx);
+    renderLexiconGrid();
     renderReaderChapter();
     selectVerseInReader(state.readerSelectedVerse, false);
     renderComparison();
     renderCanonTest();
     renderTranslationAudit();
     renderStudyPaths();
+    renderCurrentQuizQuestion();
     renderHubsAndProphecies();
     renderReadingTracker();
     renderMethodology();
     hydrateTips();
     syncHeaderHeight();
   }
+}
+
+function syncSearchPlaceholder() {
+  const inp = $("bibleSearchInput");
+  if (!inp) return;
+  const compact = window.innerWidth <= 440;
+  inp.placeholder = state.uiLang === "pl"
+    ? (compact ? "Werset / słowo (J 3:16)..." : "Werset lub słowo (np. J 3:16)...")
+    : (compact ? "Search (e.g. Jn 3:16)..." : "Verse or word (e.g. Jn 3:16)...");
 }
 
 function updateDynamicCounts() {
@@ -1378,6 +1523,7 @@ function setupNavigation() {
   $("langBtnEn").addEventListener("click", () => { if (state.uiLang !== "en") { state.uiLang = "en"; applyUiLang(); } });
   window.addEventListener("resize", () => {
     syncHeaderHeight();
+    syncSearchPlaceholder();
     if (state.activeTab === "arc") drawArcDiagram();
     if (state.activeTab === "network") drawNetworkView();
     if (state.activeTab === "entities") drawEntityGraph();
@@ -1414,7 +1560,10 @@ function renderReturnBar() {
   if (state.navOriginStack.length === 0) { bar.classList.add("hidden"); return; }
   const top = state.navOriginStack[state.navOriginStack.length - 1];
   bar.classList.remove("hidden");
-  $("returnBackBtn").textContent = state.uiLang === "pl" ? `← Wróć do: ${top.label}` : `← Back to: ${top.label}`;
+  const dynLabel = (top.tab && state.graph && typeof top.b === "number")
+    ? `${t(TAB_LABELS[top.tab])} (${bookName(top.b)} ${top.c}:${top.v})`
+    : top.label;
+  $("returnBackBtn").textContent = state.uiLang === "pl" ? `← Wróć do: ${dynLabel}` : `← Back to: ${dynLabel}`;
 }
 
 function returnToPreviousView() {
@@ -1476,7 +1625,7 @@ async function jumpToReader(bIdx, chap = 1, verse = 1, pushTrail = true) {
   if (state.activeTab !== "reader") {
     const originTab = state.activeTab;
     const originLabel = `${t(TAB_LABELS[originTab])} (${bookName(bIdx)} ${chap}:${verse})`;
-    state.navOriginStack.push({ tab: originTab, label: originLabel, scrollY: window.scrollY });
+    state.navOriginStack.push({ tab: originTab, b: bIdx, c: chap, v: verse, label: originLabel, scrollY: window.scrollY });
   } else if (pushTrail) {
     const prev = [state.readerBook, state.readerChap, state.readerSelectedVerse];
     if (prev[0] !== bIdx || prev[1] !== chap || prev[2] !== verse) {
@@ -1886,6 +2035,31 @@ function drawArcDiagram() {
   $("arcCountLabel").textContent = state.uiLang === "pl" ? `Wyświetlono ${fmt(drawn)} łuków` : `Showing ${fmt(drawn)} arcs`;
 }
 
+function renderBookPassportHtml(bIdx, activeChap = -1, compact = false) {
+  const g = state.bookGuides?.[bIdx];
+  if (!g) return "";
+  const isPl = state.uiLang === "pl";
+  const outlineHtml = g.outline.map(([s, e, lp, le]) => {
+    const rng = s === e ? `${s}` : `${s}–${e}`;
+    const isAct = activeChap >= s && activeChap <= e;
+    return `<button type="button" class="passport-sec-btn ${isAct ? "active" : ""}" data-action="jump-reader" data-b="${bIdx}" data-c="${s}" data-v="1">${rng} · ${escapeHtml(isPl ? lp : le)}</button>`;
+  }).join("");
+  const [kc, kv, kdeg] = g.key_verse || [1, 1, 0];
+  const tb = g.top_bridge;
+  const bridgeBtn = tb
+    ? `<button type="button" class="badge" style="cursor:pointer" data-action="jump-reader" data-b="${tb[2]}" data-c="${tb[3]}" data-v="${tb[4]}">${isPl ? "Most" : "Bridge"}: ${escapeHtml(bookShort(bIdx))} ${tb[0]}:${tb[1]} ↔ ${escapeHtml(bookShort(tb[2]))} ${tb[3]}:${tb[4]} (★ ${tb[5]})</button>`
+    : "";
+  return `
+    <div class="passport-theme">${escapeHtml(isPl ? g.theme_pl : g.theme_en)}</div>
+    <p class="passport-summary">${escapeHtml(isPl ? g.summary_pl : g.summary_en)}</p>
+    ${compact ? "" : `<div class="passport-christ"><strong>${isPl ? "Oś zbawienia i Chrystus:" : "Redemptive Thread & Christ:"}</strong> ${escapeHtml(isPl ? g.christ_pl : g.christ_en)}</div>`}
+    <div class="passport-outline">${outlineHtml}</div>
+    <div class="passport-Key-row">
+      <button type="button" class="badge" style="cursor:pointer" data-action="jump-reader" data-b="${bIdx}" data-c="${kc}" data-v="${kv}">${isPl ? "Główny węzeł" : "Top Hub"}: ${escapeHtml(bookName(bIdx))} ${kc}:${kv} (${fmt(kdeg)})</button>
+      ${bridgeBtn}
+    </div>`;
+}
+
 function renderArcBookDetails(bIdx) {
   const box = $("arcBookDetails");
   if (bIdx < 0) { box.innerHTML = `<span class="muted">${escapeHtml(t("arcBookHint"))}</span>`; return; }
@@ -1895,6 +2069,7 @@ function renderArcBookDetails(bIdx) {
     .filter((x) => x.i !== bIdx && x.cnt > 0)
     .sort((a, z) => z.cnt - a.cnt)
     .slice(0, 6);
+  const passportHtml = renderBookPassportHtml(bIdx, -1, true);
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
       <div>
@@ -1903,7 +2078,8 @@ function renderArcBookDetails(bIdx) {
       </div>
       <button type="button" class="btn-primary btn-sm" data-action="jump-reader" data-b="${b.id}" data-c="1" data-v="1">${escapeHtml(t("readBookBtn"))}</button>
     </div>
-    <p class="muted" style="margin-bottom:10px">${escapeHtml(bookAuthor(b.id))} · <strong>${formatYear(b.year)}</strong> · ${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
+    <p class="muted" style="margin-bottom:8px">${escapeHtml(bookAuthor(b.id))} · <strong>${formatYear(b.year)}</strong> · ${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
+    ${passportHtml ? `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px">${passportHtml}</div>` : ""}
     <div class="chip-row">${topConns.map((c) => `<button type="button" class="badge" style="cursor:pointer" data-action="jump-reader" data-b="${c.i}" data-c="1" data-v="1">${escapeHtml(bookName(c.i))}: ${fmt(c.cnt)}</button>`).join("")}</div>
   `;
 }
@@ -2144,11 +2320,13 @@ function drawNetworkView() {
 
 function renderNetworkSidebar(bIdx) {
   const b = state.graph.books[bIdx];
+  const g = state.bookGuides?.[bIdx];
+  const isPl = state.uiLang === "pl";
   $("netBookTitle").textContent = bookName(bIdx);
   $("netBookMeta").innerHTML = `
-    <div style="margin-bottom:8px"><span class="badge">${b.testament === "OT" ? t("ot") : t("nt")} · ${escapeHtml(state.uiLang === "pl" ? b.category_pl : b.category_en)}</span></div>
-    <p>${escapeHtml(bookAuthor(bIdx))} · ${formatYear(b.year)}</p>
-    <p style="margin-top:3px">${b.chapters} ${state.uiLang === "pl" ? "rozdz." : "ch."} · ${fmt(b.verses)} ${state.uiLang === "pl" ? "wers." : "v."}</p>
+    <div style="margin-bottom:8px"><span class="badge">${b.testament === "OT" ? t("ot") : t("nt")} · ${escapeHtml(isPl ? b.category_pl : b.category_en)}</span></div>
+    <p>${escapeHtml(bookAuthor(bIdx))} · ${formatYear(b.year)} · ${b.chapters} ${isPl ? "rozdz." : "ch."} · ${fmt(b.verses)} ${isPl ? "wers." : "v."}</p>
+    ${g ? `<p style="margin-top:6px;font-size:0.81rem;color:var(--gold);font-weight:600">${escapeHtml(isPl ? g.theme_pl : g.theme_en)}</p><p style="margin-top:3px;font-size:0.8rem;color:var(--text-body);line-height:1.5">${escapeHtml(isPl ? g.summary_pl : g.summary_en)}</p>` : ""}
     <button type="button" class="btn-primary btn-sm" style="margin-top:10px;width:100%" data-action="jump-reader" data-b="${bIdx}" data-c="1" data-v="1">${escapeHtml(t("readBookBtn"))}</button>
   `;
   const conns = state.graph.book_matrix[bIdx]
@@ -2337,7 +2515,7 @@ function renderEntitySidebar(idx) {
   });
 
   $("entTopBooks").innerHTML = ent.top_books.map((tb) =>
-    `<button type="button" class="badge" style="cursor:pointer" data-action="jump-reader" data-b="${tb.b}" data-c="1" data-v="1">${escapeHtml(bookName(tb.b))} (${fmt(tb.count)})</button>`
+    `<button type="button" class="chip" data-action="jump-reader" data-b="${tb.b}" data-c="1" data-v="1">${escapeHtml(bookName(tb.b))} (${fmt(tb.count)})</button>`
   ).join("");
   $("entCoList").innerHTML = ent.top_co.map((co) => {
     const other = state.extra.entities[co.idx];
@@ -2350,6 +2528,290 @@ function renderEntitySidebar(idx) {
   $("entSamples").innerHTML = ent.sample_refs.map(([b, c, v]) =>
     `<button type="button" class="chip" data-action="jump-reader" data-b="${b}" data-c="${c}" data-v="${v}">${escapeHtml(bookName(b))} ${c}:${v}</button>`
   ).join("");
+}
+
+// ==================== 48-TERM HEBREW & GREEK THEOLOGICAL LEXICON (STRONG'S) ====================
+function foldOrigText(s) {
+  const map = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ", "ς": "σ" };
+  return String(s ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f\u0591-\u05C7]/g, "")
+    .toLowerCase()
+    .replace(/[ךםןףץς]/g, (ch) => map[ch] || ch);
+}
+
+function setupLexiconControls() {
+  document.querySelectorAll("#lexFilterChips .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#lexFilterChips .chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.lexFilter = btn.getAttribute("data-lex");
+      renderLexiconGrid();
+    });
+  });
+  let lexTimer = null;
+  $("lexSearchInput")?.addEventListener("input", (e) => {
+    clearTimeout(lexTimer);
+    lexTimer = setTimeout(() => {
+      state.lexQuery = foldText(e.target.value.trim());
+      renderLexiconGrid();
+    }, 120);
+  });
+}
+
+function renderLexiconGrid() {
+  const box = $("lexiconGrid");
+  if (!box || !state.lexicon) return;
+  const isPl = state.uiLang === "pl";
+  const qOrig = foldOrigText($("lexSearchInput")?.value.trim() || "");
+  const terms = state.lexicon.filter((tm) => {
+    if (state.lexFilter !== "all" && tm.testament !== state.lexFilter) return false;
+    if (state.lexQuery) {
+      const hay = foldText(`${tm.strong} ${tm.translit} ${tm.gloss_pl} ${tm.gloss_en} ${tm.desc_pl} ${tm.desc_en}`);
+      const origMatch = qOrig && (foldOrigText(tm.lemma).includes(qOrig) || tm.roots.some((r) => r.includes(qOrig)));
+      if (!hay.includes(state.lexQuery) && !origMatch) return false;
+    }
+    return true;
+  });
+
+  if (terms.length === 0) {
+    box.innerHTML = `<p class="muted">${isPl ? "Brak pasujących pojęć w leksykonie." : "No lexicon terms match your filter."}</p>`;
+    return;
+  }
+
+  box.innerHTML = terms.map((tm) => {
+    const isOt = tm.testament === "OT";
+    const samplesHtml = tm.sample_refs.map(([b, c, v]) =>
+      `<button type="button" class="chip" data-action="jump-reader-orig" data-b="${b}" data-c="${c}" data-v="${v}">${escapeHtml(bookShort(b))} ${c}:${v}</button>`
+    ).join("");
+    return `
+      <div class="lex-card">
+        <div class="lex-card-top">
+          <span class="lex-lemma-wrap">
+            <span class="lex-lemma" ${isOt ? 'dir="rtl"' : ""}>${escapeHtml(tm.lemma)}</span>
+            <span class="lex-translit">${escapeHtml(tm.translit)}</span>
+          </span>
+          <span>
+            <span class="${isOt ? "tag-ot" : "tag-nt"}">${isOt ? t("ot") : t("nt")}</span>
+            <span class="lex-strong">${escapeHtml(tm.strong)} · ${fmt(tm.verses_count)}×</span>
+          </span>
+        </div>
+        <div class="lex-gloss">${escapeHtml(isPl ? tm.gloss_pl : tm.gloss_en)}</div>
+        <p class="lex-desc">${escapeHtml(isPl ? tm.desc_pl : tm.desc_en)}</p>
+        <div class="chip-row" style="margin-top:auto;padding-top:4px">${samplesHtml}</div>
+      </div>`;
+  }).join("");
+}
+
+async function renderVerseLexiconBox(bIdx, chap, vNum) {
+  const box = $("verseLexiconBox");
+  if (!box || !state.lexicon) return;
+  if (!state.biblesCache["orig_he_grc"]) {
+    if (state.xrefTab !== "trail") { box.innerHTML = ""; return; }
+    await loadBibleEdition("orig_he_grc").catch(() => {});
+  }
+  const origTxt = getVerseText("orig_he_grc", bIdx, chap, vNum);
+  if (!origTxt) { box.innerHTML = ""; return; }
+  const folded = foldOrigText(origTxt);
+  const toks = new Set(folded.match(/[\u05d0-\u05ea\u0370-\u03ff]+/g) || []);
+  const test = bIdx < 39 ? "OT" : "NT";
+  const matched = state.lexicon.filter((tm) => tm.testament === test && tm.roots.some((r) => toks.has(r)));
+  if (matched.length === 0) { box.innerHTML = ""; return; }
+  const isPl = state.uiLang === "pl";
+  box.innerHTML = `<div class="mini-section-title" style="margin-top:6px">${isPl ? "Słowa oryginału w tym wersecie (Strong's)" : "Original-language terms in this verse (Strong's)"}</div>` +
+    matched.map((tm) => `
+      <div class="verse-lex-item">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap">
+          <span><strong style="color:var(--gold);font-size:0.98rem">${escapeHtml(tm.lemma)}</strong> · <strong>${escapeHtml(tm.translit)}</strong></span>
+          <button type="button" class="lex-strong" style="cursor:pointer;background:transparent" data-action="open-lexicon-term" data-strong="${escapeHtml(tm.strong)}">${escapeHtml(tm.strong)} →</button>
+        </div>
+        <div style="color:var(--gold);font-size:0.78rem;font-weight:600;margin:2px 0">${escapeHtml(isPl ? tm.gloss_pl : tm.gloss_en)}</div>
+        <div class="muted" style="font-size:0.77rem;line-height:1.45">${escapeHtml(isPl ? tm.desc_pl : tm.desc_en)}</div>
+      </div>`).join("");
+}
+
+function syncReaderBookGuide() {
+  const box = $("readerBookGuide");
+  if (!box) return;
+  box.classList.toggle("hidden", !state.bookGuideOpen);
+  $("toggleBookGuideBtn")?.setAttribute("aria-expanded", String(state.bookGuideOpen));
+  if (state.bookGuideOpen) {
+    box.innerHTML = renderBookPassportHtml(state.readerBook, state.readerChap, false);
+  }
+}
+
+// ==================== SHAREABLE PNG CARD GENERATOR (PURE CLIENT-SIDE CANVAS) ====================
+function wrapCanvasLines(ctx, text, maxW, maxLines = 6) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? `${cur} ${w}` : w;
+    if (ctx.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+      if (lines.length === maxLines - 1) break;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) {
+    const remIdx = words.join(" ").indexOf(cur);
+    const hasMore = lines.length === maxLines - 1 && remIdx >= 0 && ctx.measureText(words.slice(lines.join(" ").split(/\s+/).filter(Boolean).length).join(" ")).width > maxW;
+    lines.push(hasMore ? cur.slice(0, Math.max(10, cur.length - 3)) + "…" : cur);
+  }
+  return lines.slice(0, maxLines);
+}
+
+function exportShareCardCanvas(drawFn, filename) {
+  const W = 1200, H = 675;
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext("2d");
+  const isLight = state.theme === "light";
+
+  // Theme-matched Manuscript Background & Frame
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  if (isLight) {
+    bg.addColorStop(0, "#fdfaf3");
+    bg.addColorStop(1, "#f3ead8");
+  } else {
+    bg.addColorStop(0, "#0b101d");
+    bg.addColorStop(1, "#131c31");
+  }
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const gold = isLight ? "#8c520a" : "#e8b86d";
+  const border = isLight ? "rgba(140,82,10,0.34)" : "rgba(232,184,109,0.34)";
+  const textMain = isLight ? "#1c1917" : "#f1f5f9";
+  const textMuted = isLight ? "#57534e" : "#94a3b8";
+  const boxBg = isLight ? "rgba(255,255,255,0.72)" : "rgba(17,25,43,0.78)";
+
+  ctx.strokeStyle = border;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(26, 26, W - 52, H - 52);
+  ctx.lineWidth = 1;
+  ctx.strokeRect(34, 34, W - 68, H - 68);
+
+  // Header brand
+  ctx.fillStyle = gold;
+  ctx.font = "700 18px Cinzel, Georgia, serif";
+  ctx.textAlign = "left";
+  ctx.fillText(state.uiLang === "pl" ? "✦  BIBLIA — ARCHITEKTURA SŁOWA" : "✦  THE BIBLE — ARCHITECTURE OF THE WORD", 62, 74);
+
+  drawFn(ctx, { W, H, isLight, gold, border, textMain, textMuted, boxBg });
+
+  // Footer
+  ctx.fillStyle = textMuted;
+  ctx.font = "500 14px Inter, system-ui, sans-serif";
+  ctx.textAlign = "right";
+  ctx.fillText("matuszg.github.io/biblia-architektura-slowa", W - 62, H - 52);
+
+  c.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 600);
+    showToast(state.uiLang === "pl" ? "Pobrano kartę graficzną PNG!" : "PNG share card downloaded!");
+  }, "image/png");
+}
+
+async function downloadBridgePng() {
+  const list = state.graph?.top_cross_testament;
+  if (!list?.length) return;
+  const item = list[(state.dailyBridgeIdx >= 0 ? state.dailyBridgeIdx : 0) % list.length];
+  const [ob, oc, ov] = item.ot, [nb, nc, nv] = item.nt;
+  const isPl = state.uiLang === "pl";
+  const lang = isPl ? "pl_ubg" : "en_kjv";
+  if (!state.biblesCache[lang]) await loadBibleEdition(lang).catch(() => {});
+  const otTxt = `„${getVerseText(lang, ob, oc, ov)}”`;
+  const ntTxt = `„${getVerseText(lang, nb, nc, nv)}”`;
+
+  exportShareCardCanvas((ctx, P) => {
+    // Connecting golden arc across centuries
+    ctx.save();
+    ctx.strokeStyle = P.isLight ? "rgba(126,34,206,0.45)" : "rgba(168,85,247,0.55)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(P.W / 2, 210, 320, 92, 0, Math.PI, 0, false);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = P.gold;
+    ctx.font = "600 16px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`ST ↔ NT  ·  ~${item.years_apart} ${t("yearsApart")}  ·  ★ ${item.votes}`, P.W / 2, 152);
+
+    const drawBox = (x, ref, tag, tagCol, body) => {
+      ctx.fillStyle = P.boxBg;
+      ctx.strokeStyle = P.border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x, 200, 515, 385, 16) : ctx.rect(x, 200, 515, 385);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = tagCol;
+      ctx.font = "700 14px Inter, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(tag, x + 28, 240);
+
+      ctx.fillStyle = P.gold;
+      ctx.font = "700 26px Lora, Georgia, serif";
+      ctx.fillText(ref, x + 28, 276);
+
+      ctx.fillStyle = P.textMain;
+      ctx.font = "400 21px Literata, Georgia, serif";
+      const lines = wrapCanvasLines(ctx, body, 458, 8);
+      lines.forEach((ln, i) => ctx.fillText(ln, x + 28, 320 + i * 31));
+    };
+
+    drawBox(62, `${bookName(ob)} ${oc}:${ov}`, `${t("ot")} · ${formatYear(state.graph.books[ob].year)}`, P.isLight ? "#b45309" : "#f59e0b", otTxt);
+    drawBox(623, `${bookName(nb)} ${nc}:${nv}`, `${t("nt")} · ${formatYear(state.graph.books[nb].year)}`, P.isLight ? "#1d4ed8" : "#38bdf8", ntTxt);
+  }, `biblia-most-${bookShort(ob)}${oc}_${ov}-${bookShort(nb)}${nc}_${nv}.png`);
+}
+
+function downloadVersePng() {
+  const b = state.readerBook, c = state.readerChap, v = state.readerSelectedVerse;
+  const bInfo = state.graph.books[b];
+  const ref = `${bookName(b)} ${c}:${v}`;
+  const txt1 = `„${getVerseText(state.langPrimary, b, c, v)}”`;
+  const txt2 = state.langSecondary ? getVerseText(state.langSecondary, b, c, v) : "";
+  const xCnt = $("xrefCountBadge")?.textContent || "0";
+
+  exportShareCardCanvas((ctx, P) => {
+    ctx.fillStyle = P.gold;
+    ctx.font = "700 40px Lora, Georgia, serif";
+    ctx.textAlign = "left";
+    ctx.fillText(ref, 62, 152);
+
+    ctx.fillStyle = P.textMuted;
+    ctx.font = "500 17px Inter, sans-serif";
+    ctx.fillText(`${bookAuthor(b)}  ·  ${formatYear(bInfo.year)}  ·  ⇄ ${xCnt} ${t("linksCount")}`, 62, 186);
+
+    ctx.fillStyle = P.textMain;
+    ctx.font = txt2 ? "400 26px Literata, Georgia, serif" : "400 31px Literata, Georgia, serif";
+    const lines1 = wrapCanvasLines(ctx, txt1, P.W - 124, txt2 ? 5 : 7);
+    let y = 252;
+    lines1.forEach((ln) => { ctx.fillText(ln, 62, y); y += txt2 ? 38 : 45; });
+
+    if (txt2) {
+      y += 18;
+      ctx.strokeStyle = P.border;
+      ctx.beginPath(); ctx.moveTo(62, y - 16); ctx.lineTo(P.W - 62, y - 16); ctx.stroke();
+      const ed2 = state.editions.find((e) => e.code === state.langSecondary);
+      const isRtl2 = ed2?.rtl || (ed2?.rtl_ot && b < 39);
+      ctx.fillStyle = P.textMuted;
+      ctx.font = isRtl2 ? "400 26px 'Frank Ruhl Libre', serif" : "italic 22px Literata, Georgia, serif";
+      ctx.textAlign = isRtl2 ? "right" : "left";
+      const lines2 = wrapCanvasLines(ctx, txt2, P.W - 124, 4);
+      lines2.forEach((ln) => { ctx.fillText(ln, isRtl2 ? P.W - 62 : 62, y + 16); y += 34; });
+    }
+  }, `biblia-${bookShort(b)}-${c}-${v}.png`);
 }
 
 // ==================== TAB 4: MULTILINGUAL READER, CONCORDANCE & INSPECTOR 360° ====================
@@ -2458,6 +2920,16 @@ function setupReaderControls() {
       : (state.uiLang === "pl" ? "Usunięto oznaczenie rozdziału." : "Chapter unmarked."));
   });
 
+  // Book Passport toggle in Reader
+  $("toggleBookGuideBtn")?.addEventListener("click", () => {
+    state.bookGuideOpen = !state.bookGuideOpen;
+    syncReaderBookGuide();
+  });
+
+  // Shareable PNG cards
+  $("downloadBridgePngBtn")?.addEventListener("click", downloadBridgePng);
+  $("downloadVersePngBtn")?.addEventListener("click", downloadVersePng);
+
   // R-06: Collapsible Edition Picker Bar
   $("toggleLangsBtn")?.addEventListener("click", () => {
     const drawer = $("readerLangDrawer");
@@ -2484,6 +2956,7 @@ function setupReaderControls() {
       $("xrefPaneRadar").classList.toggle("hidden", tab !== "radar");
       $("xrefPaneTrail").classList.toggle("hidden", tab !== "trail");
       if (tab === "radar") renderChapterRadar();
+      if (tab === "trail") renderVerseLexiconBox(state.readerBook, state.readerChap, state.readerSelectedVerse);
     });
   });
 
@@ -2892,6 +3365,7 @@ async function renderReaderChapter() {
   $("readerHeading").textContent = `${bookName(state.readerBook)} ${state.readerChap}`;
   $("readerMetaBadge").textContent = `${bookAuthor(state.readerBook)} · ${formatYear(bInfo.year)}`;
   syncMarkReadBtn();
+  syncReaderBookGuide();
 
   const rows = [];
   for (let vNum = 1; vNum <= maxVerses; vNum++) {
@@ -2981,6 +3455,7 @@ async function selectVerseInReader(vNum, updateHash = true) {
     extraItems.push(`<div class="conn-item" role="button" tabindex="0" data-action="switch-tab" data-tab="hubs"><div><strong>${state.uiLang === "pl" ? "Ścieżka nauki" : "Study Path"}</strong><div class="muted" style="font-size:0.75rem">${escapeHtml(state.uiLang === "pl" ? spInfo.title_pl : spInfo.title_en)}</div></div><span class="badge">→</span></div>`);
   }
   if ($("verseExtraBadges")) $("verseExtraBadges").innerHTML = extraItems.join("");
+  renderVerseLexiconBox(state.readerBook, state.readerChap, vNum);
 
   const xrefs = await loadBookXrefs(state.readerBook);
   if (seq !== state._verseSeq) return;
@@ -3513,11 +3988,8 @@ function setupQuiz() {
 function renderNextQuizQuestion() {
   const list = state.graph?.top_cross_testament || [];
   if (list.length < 4 || !$("quizBody")) return;
-  const isPl = state.uiLang === "pl";
   const pick = list[Math.floor(Math.random() * list.length)];
   const [ob, oc, ov] = pick.ot, [nb, nc, nv] = pick.nt;
-  const lang = state.biblesCache[isPl ? "pl_ubg" : "en_kjv"] ? (isPl ? "pl_ubg" : "en_kjv") : state.langPrimary;
-  const ntTxt = getVerseText(lang, nb, nc, nv) || `${bookName(nb)} ${nc}:${nv}`;
 
   const choices = new Set([ob]);
   while (choices.size < 4) {
@@ -3525,40 +3997,52 @@ function renderNextQuizQuestion() {
     choices.add(randB);
   }
   const shuffled = Array.from(choices).sort(() => Math.random() - 0.5);
-  state.quizCurrent = { answerB: ob, ob, oc, ov, nb, nc, nv, answered: false };
+  state.quizCurrent = { answerB: ob, ob, oc, ov, nb, nc, nv, choices: shuffled, answered: false, chosenB: -1 };
+  renderCurrentQuizQuestion();
+}
+
+function renderCurrentQuizQuestion() {
+  const q = state.quizCurrent;
+  if (!q || !$("quizBody")) return;
+  const isPl = state.uiLang === "pl";
+  const lang = state.biblesCache[isPl ? "pl_ubg" : "en_kjv"] ? (isPl ? "pl_ubg" : "en_kjv") : state.langPrimary;
+  const ntTxt = getVerseText(lang, q.nb, q.nc, q.nv) || `${bookName(q.nb)} ${q.nc}:${q.nv}`;
+  const openQ = isPl ? "„" : "“", closeQ = "”";
 
   $("quizScoreBadge").textContent = `${state.quizScore.right} / ${state.quizScore.total}`;
   $("quizBody").innerHTML = `
-    <div class="quiz-question"><strong>${escapeHtml(bookName(nb))} ${nc}:${nv}:</strong> „${escapeHtml(ntTxt.slice(0, 175))}${ntTxt.length > 175 ? "…" : ""}”</div>
+    <div class="quiz-question"><strong>${escapeHtml(bookName(q.nb))} ${q.nc}:${q.nv}:</strong> ${openQ}${escapeHtml(ntTxt.slice(0, 175))}${ntTxt.length > 175 ? "…" : ""}${closeQ}</div>
     <p class="muted" style="font-size:0.8rem;margin-bottom:8px">${isPl ? "Z której księgi Starego Testamentu pochodzi najsilniejszy odpowiednik tego wersetu?" : "Which Old Testament book contains the strongest link to this verse?"}</p>
     <div class="quiz-options">
-      ${shuffled.map((b) => `<button type="button" class="quiz-opt" data-action="quiz-answer" data-b="${b}">${escapeHtml(bookName(b))}</button>`).join("")}
+      ${q.choices.map((b) => {
+        const cls = q.answered ? (b === q.answerB ? "is-right" : (b === q.chosenB ? "is-wrong" : "")) : "";
+        return `<button type="button" class="quiz-opt ${cls}" data-action="quiz-answer" data-b="${b}">${escapeHtml(bookName(b))}</button>`;
+      }).join("")}
     </div>
-    <div id="quizFeedback" class="muted" style="font-size:0.8rem"></div>
+    <div id="quizFeedback" class="muted" style="font-size:0.8rem">${q.answered ? renderQuizFeedbackHtml(q) : ""}</div>
   `;
 }
 
-function handleQuizAnswer(chosenB, btnEl) {
-  const q = state.quizCurrent;
-  if (!q || q.answered) return;
-  q.answered = true;
-  const isRight = chosenB === q.answerB;
-  state.quizScore.total++;
-  if (isRight) state.quizScore.right++;
-  writeStorage(STORAGE_KEYS.quiz, state.quizScore);
-  $("quizScoreBadge").textContent = `${state.quizScore.right} / ${state.quizScore.total}`;
-
-  document.querySelectorAll("#quizBody .quiz-opt").forEach((opt) => {
-    const ob = parseInt(opt.getAttribute("data-b"), 10);
-    if (ob === q.answerB) opt.classList.add("is-right");
-    else if (opt === btnEl) opt.classList.add("is-wrong");
-  });
+function renderQuizFeedbackHtml(q) {
   const isPl = state.uiLang === "pl";
-  $("quizFeedback").innerHTML = `${isRight ? (isPl ? "Dobrze!" : "Correct!") : (isPl ? "Nie tym razem." : "Not quite.")} <strong>${escapeHtml(bookName(q.ob))} ${q.oc}:${q.ov}</strong>
+  const isRight = q.chosenB === q.answerB;
+  return `${isRight ? (isPl ? "Dobrze!" : "Correct!") : (isPl ? "Nie tym razem." : "Not quite.")} <strong>${escapeHtml(bookName(q.ob))} ${q.oc}:${q.ov}</strong>
     <div class="hub-jump-row">
       <button type="button" class="btn-ghost btn-sm" data-action="jump-reader" data-b="${q.ob}" data-c="${q.oc}" data-v="${q.ov}">${isPl ? "Otwórz werset ST" : "Open OT verse"}</button>
       <button type="button" class="btn-primary btn-sm" data-action="quiz-next">${isPl ? "Następne pytanie →" : "Next question →"}</button>
     </div>`;
+}
+
+function handleQuizAnswer(chosenB) {
+  const q = state.quizCurrent;
+  if (!q || q.answered) return;
+  q.answered = true;
+  q.chosenB = chosenB;
+  const isRight = chosenB === q.answerB;
+  state.quizScore.total++;
+  if (isRight) state.quizScore.right++;
+  writeStorage(STORAGE_KEYS.quiz, state.quizScore);
+  renderCurrentQuizQuestion();
 }
 
 function renderReadingTracker() {
@@ -3689,6 +4173,26 @@ function renderOmniboxResults(raw) {
   }
   items.push(`<button type="button" class="omni-item" data-action="omni-term" data-q="${escapeHtml(q)}"><span><strong>${isPl ? "Szukaj w całej Biblii:" : "Full concordance search:"}</strong> „${escapeHtml(q)}”</span><small>${isPl ? "Pełna konkordancja" : "All 66 books"}</small></button>`);
 
+  if (state.bookGuides) {
+    state.graph.books
+      .filter((b) => foldText(`${b.pl} ${b.en} ${PL_BOOK_SHORT[b.id] || ""} ${b.osis}`).includes(fq))
+      .slice(0, 2)
+      .forEach((b) => {
+        const g = state.bookGuides[b.id];
+        if (g) {
+          items.push(`<button type="button" class="omni-item" data-action="open-book-guide" data-b="${b.id}"><span><strong>${escapeHtml(bookName(b.id))}</strong> — ${escapeHtml(isPl ? g.theme_pl : g.theme_en)}</span><small>${isPl ? "Przewodnik" : "Book Guide"}</small></button>`);
+        }
+      });
+  }
+  if (state.lexicon) {
+    const qOrig = foldOrigText(q);
+    state.lexicon
+      .filter((tm) => foldText(`${tm.strong} ${tm.translit} ${tm.gloss_pl} ${tm.gloss_en}`).includes(fq) || (qOrig.length >= 2 && foldOrigText(tm.lemma).includes(qOrig)))
+      .slice(0, 3)
+      .forEach((tm) => {
+        items.push(`<button type="button" class="omni-item" data-action="open-lexicon-term" data-strong="${escapeHtml(tm.strong)}"><span><strong>${escapeHtml(tm.lemma)} · ${escapeHtml(tm.translit)}</strong> (${escapeHtml(tm.strong)}) — ${escapeHtml(isPl ? tm.gloss_pl : tm.gloss_en)}</span><small>Strong's</small></button>`);
+      });
+  }
   if (state.extra) {
     state.extra.entities
       .map((e, idx) => ({ e, idx }))
@@ -3809,6 +4313,12 @@ function renderHome() {
     rBar.classList.add("hidden");
   }
 
+  const entCnt = state.extra?.entities.length || 72;
+  const lexCnt = state.lexicon?.length || 48;
+  const auditCnt = state.translationAudit?.cases.length || 28;
+  const otAuditCnt = state.translationAudit?.cases.filter((c) => c.b < 39).length || 9;
+  const pathCnt = state.extra?.study_paths.length || 12;
+
   const groups = [
     {
       titlePl: "1. Cały obraz", titleEn: "1. The Big Picture",
@@ -3816,7 +4326,7 @@ function renderHome() {
       items: [
         { tab: "arc", badge: "1 189", tPl: "Tęcza i Oś czasu", tEn: "Arcs & Timeline", dPl: "Połączenia między rozdziałami, soczewki 1-klik oraz łuki w czasie.", dEn: "Chapter links, 1-click lenses, and prophecies across centuries." },
         { tab: "network", badge: "66×66", tPl: "Graf 66 Ksiąg", tEn: "66-Book Graph", dPl: "Kołowa sieć i macierz ciepła z powiększeniem ćwiartek ST/NT.", dEn: "Circular network and quadrant-zoom heatmap for every book pair." },
-        { tab: "entities", badge: String(state.extra?.entities.length || 55), tPl: "Postacie i Motywy", tEn: "People & Motifs", dPl: "Dokładne zliczenia kluczowych pojęć (Bóg, Przymierze, Betlejem, Łaska…).", dEn: "Exact counts for key people, places, and theological themes." },
+        { tab: "entities", badge: String(entCnt), tPl: "Postacie i Motywy", tEn: "People & Motifs", dPl: `${entCnt} pojęcia + leksykon ${lexCnt} słów hebrajskich i greckich (Strong).`, dEn: `${entCnt} concepts + ${lexCnt}-term Hebrew & Greek Strong's lexicon.` },
       ],
     },
     {
@@ -3832,9 +4342,9 @@ function renderHome() {
       titlePl: "3. Tekst i studium", titleEn: "3. Text & Study",
       subPl: "Wejdź w sam tekst — czytaj w 15 wydaniach, porównuj i notuj.", subEn: "Dive into the text — read 15 editions, audit translations & take notes.",
       items: [
-        { tab: "reader", badge: "15", tPl: "Czytnik 360°", tEn: "360° Reader", dPl: "Do 3 przekładów, pełna konkordancja, zakresy i radar rozdziału.", dEn: "Up to 3 editions, full concordance, ranges & chapter radar." },
-        { tab: "audit", badge: String(state.translationAudit?.cases.length || 22), tPl: "Audyt Przekładów", tEn: "Translation Audit", dPl: "Oryginał vs. UBG/YLT/KJV vs. NWT — teraz także 6 przypadków ze ST.", dEn: "Original vs. UBG/YLT/KJV vs. NWT — incl. 6 OT cases." },
-        { tab: "hubs", badge: String(state.extra?.study_paths.length || 8), tPl: "Ścieżki, Quiz i Most", tEn: "Paths, Quiz & Bridge", dPl: "Znajdź Most A→B, Quiz, postęp czytania i 8 ścieżek nauki.", dEn: "Pathfinder A→B, Quiz, reading tracker & 8 study paths." },
+        { tab: "reader", badge: "15", tPl: "Czytnik 360°", tEn: "360° Reader", dPl: "Do 3 przekładów, paszporty 66 ksiąg, konkordancja i karty PNG.", dEn: "Up to 3 editions, 66 book guides, full concordance & PNG cards." },
+        { tab: "audit", badge: String(auditCnt), tPl: "Audyt Przekładów", tEn: "Translation Audit", dPl: `Oryginał vs. UBG/YLT/KJV vs. NWT — w tym ${otAuditCnt} przypadków ze ST.`, dEn: `Original vs. UBG/YLT/KJV vs. NWT — incl. ${otAuditCnt} OT cases.` },
+        { tab: "hubs", badge: String(pathCnt), tPl: "Ścieżki, Quiz i Most", tEn: "Paths, Quiz & Bridge", dPl: `Znajdź Most A→B, Quiz, postęp czytania i ${pathCnt} ścieżek nauki.`, dEn: `Pathfinder A→B, Quiz, reading tracker & ${pathCnt} study paths.` },
       ],
     },
   ];
